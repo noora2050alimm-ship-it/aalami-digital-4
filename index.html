@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالمي الرقمي – الصف الرابع</title>
+<meta name="claude:search" content="موقع دروس تفاعلية بالعربية لتقنية المعلومات للصف الرابع، الفصل الأول. كل درس تطبيق من عشر مراحل: غلاف، تعلم قبلي، أهداف، مصطلحات، قيمة وجدانية، تمهيد، محطات محتوى من الكتاب، سباق تقويم، تحدٍّ، وإعلان المجموعة الفائزة، مع لوحة تعزيز لأربع مجموعات. تصميم مرح بألوان فاتحة وبطاقات مستديرة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f3f7f7;--card:#fff;--ink:#1b2540;--mute:#64748b;--mint:#c9efe6;--soft:#eef3f5;--sun:#fff4d6;--sunb:#f4d27a;--ok:#16a34a;--bad:#e11d48;--ac:#0f8f80;--ac2:#e6f6f3}
+.t1{--ac:#0f8f80;--ac2:#e3f6f2}.t2{--ac:#8c1d40;--ac2:#fbe9ef}.t3{--ac:#2563eb;--ac2:#e8f0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-weight:800;line-height:1.25;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+a{color:inherit}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="drawers"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+/* ---------- hub ---------- */
+.hubtop{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:20}
+.hubtop .in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.hubtop b{font-family:"Baloo Bhaijaan 2";font-size:22px;margin-inline-end:auto}
+.hero{max-width:1180px;margin:22px auto 0;padding:0 18px}
+.hero .box{background:#fff;border:2px solid var(--mint);border-radius:28px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;box-shadow:0 10px 30px #0f8f8014}
+@media(max-width:760px){.hero .box{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,6vw,56px);color:var(--ink)}
+.hero h1 span{color:#0f8f80}
+.hero p{color:var(--mute);margin:8px 0 14px;font-size:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#f5f0ff;color:#5b21b6;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.pill.y{background:var(--sun);color:#92400e;border:1px solid var(--sunb)}
+.pill.g{background:#e3f6f2;color:#0f766e}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mosaic img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:20px;box-shadow:0 8px 20px #0002}
+.mosaic img:nth-child(2){transform:translateY(-14px)}
+.units{max-width:1180px;margin:auto;padding:10px 18px 40px;display:grid;gap:30px}
+.uh{display:flex;align-items:center;gap:12px;margin:18px 0 12px;flex-wrap:wrap}
+.uh h2{font-size:30px}
+.uh .n{background:var(--ac);color:#fff;border-radius:14px;padding:2px 14px;font-family:"Baloo Bhaijaan 2";font-size:20px}
+.uh small{color:var(--mute);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.lc{background:#fff;border:2px solid var(--mint);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 8px 22px #0f8f800f;transition:transform .2s}
+.lc:hover{transform:translateY(-4px)}
+.lc .im{height:130px;background:var(--ac) center 18%/cover;position:relative}
+.lc .im span{position:absolute;bottom:10px;inset-inline-start:10px;background:#fff;color:var(--ac);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+.lc .tx{padding:14px 16px 16px;display:grid;gap:8px;flex:1;align-content:start}
+.lc h3{font-size:21px}
+.lc p{margin:0;color:var(--mute);font-size:15px}
+.lc .go{margin-top:auto;display:inline-flex;gap:6px;align-items:center;justify-content:center;background:var(--ac);color:#fff;border-radius:14px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none}
+.lc .go.alt{background:var(--soft);color:var(--ink)}
+.lc .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.lc .new{position:absolute;top:10px;inset-inline-end:10px;background:#facc15;color:#422006;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.credit{max-width:1180px;margin:0 auto 30px;padding:0 18px;color:var(--mute);text-align:center;font-weight:700}
+</style>
+
+<style>
+/* ---------- lesson shell ---------- */
+.lh{position:sticky;top:0;z-index:30;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.lh .in{max-width:1180px;margin:auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.rwd{flex:none;background:var(--sun);border:2px solid var(--sunb);color:#92400e;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;min-height:40px}
+.tool{flex:none;background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px;flex:1}
+.nav button{flex:none;background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;min-height:38px;white-space:nowrap;color:#334155}
+.nav button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px #0002}
+main.ls{max-width:1060px;margin:auto;padding:26px 16px 130px}
+.st h1{text-align:center;font-size:clamp(30px,5vw,44px)}
+.st .sub{text-align:center;color:var(--mute);font-weight:700;margin:4px 0 22px;font-size:18px}
+.card{background:#fff;border:2px solid var(--mint);border-radius:26px;padding:22px;box-shadow:0 10px 28px #0f8f8012}
+.center{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.big{background:var(--ac);color:#fff;font-weight:800;font-size:19px;border-radius:999px;padding:12px 30px;box-shadow:0 8px 20px #0003;min-height:54px}
+.big.g{background:linear-gradient(180deg,#22c55e,#15803d)}
+.ghost{background:#fff;border:2px solid var(--mint);font-weight:800;border-radius:999px;padding:8px 20px}
+.lf{position:fixed;bottom:0;inset-inline:0;z-index:25;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -6px 20px #0000000d}
+.lf .in{max-width:1060px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.lf .mid{text-align:center;line-height:1.3}
+.lf .mid b{display:block;font-size:17px}.lf .mid small{color:var(--mute);font-size:13px;font-weight:700}
+.lf .mid .by{color:var(--ac)}
+.lf .prev{border:2px solid #e2e8f0;border-radius:999px;padding:6px 18px;font-weight:800;color:#475569}
+.lf .next{background:var(--ac);color:#fff;border-radius:999px;padding:6px 22px;font-weight:800}
+.lf button:disabled{opacity:.4;cursor:default}
+.prog{height:6px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--ac);transition:width .4s}
+/* cover */
+.cover{display:grid;gap:18px;justify-items:center;text-align:center}
+.cover .frame{width:100%;border-radius:30px;overflow:hidden;position:relative;background:var(--ac);box-shadow:0 14px 34px #0003}
+.cover .frame img{width:100%;display:block;max-height:460px;object-fit:cover;object-position:center 30%}
+.cover .ttl{position:absolute;top:18px;inset-inline:0;margin:auto;width:max-content;max-width:92%;background:#fffffff2;border-radius:24px;padding:12px 26px;box-shadow:0 10px 24px #0004;display:grid;gap:6px;justify-items:center}
+.cover .ttl .num{background:#7c3aed;color:#fff;border-radius:999px;padding:2px 16px;font-weight:800;font-size:16px}
+.cover .ttl h1{font-size:clamp(28px,5.4vw,50px);color:var(--ac)}
+.cover .who{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cover .who span{background:#f5f0ff;color:#4c1d95;border-radius:999px;padding:6px 16px;font-weight:800}
+.cover .who span.s{background:#fff;border:2px solid var(--mint);color:#334155;font-size:14px}
+/* goals & terms */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gl{border-radius:24px;padding:22px 16px;text-align:center;border:2px solid var(--mint);background:#effcf8;display:grid;gap:10px;justify-items:center;box-shadow:0 8px 20px #0f8f800f;animation:pop .5s both}
+.gl:nth-child(even){background:#fffbea;border-color:#f8e3a1}
+.gl i{font-style:normal;font-size:46px;line-height:1}
+.gl b{font-size:18px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.flip{perspective:900px;height:220px;padding:0;border-radius:24px;display:block;width:100%}
+.flip .in{display:block;position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;display:grid;place-items:center;align-content:center;gap:8px;padding:16px;text-align:center;border:2px solid var(--mint);background:#fff;box-shadow:0 8px 20px #0f8f8012}
+.flip .b{transform:rotateY(180deg);background:var(--ac2);border-color:var(--ac)}
+.flip i{font-style:normal;font-size:48px;line-height:1}
+.flip .f b{font-size:21px}.flip .f small{color:var(--mute);font-size:13px}
+.flip .b p{margin:0;font-weight:700}
+.flip .b .sp{background:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:800;color:var(--ac)}
+/* choices */
+.qs{font-size:20px;font-weight:800;text-align:center;margin:0 0 16px}
+.ch2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.opt{background:#fff;border:2px solid #e2e8f0;border-radius:20px;padding:16px;font-weight:800;font-size:18px;min-height:72px;transition:.2s}
+.opt:hover{border-color:var(--ac);transform:translateY(-2px)}
+.opt.r{background:#dcfce7;border-color:var(--ok)}.opt.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fbk{margin-top:14px;border-radius:16px;padding:12px 16px;font-weight:800;text-align:center}
+.fbk.r{background:#dcfce7;color:#166534}.fbk.w{background:#ffe4e6;color:#9f1239}
+.stack{display:grid;gap:18px}
+/* intro */
+.hero2{display:grid;justify-items:center;gap:10px}
+.av{width:150px;height:150px;border-radius:50%;background:#fde68a;border:6px solid #fcd34d;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 24px #f59e0b33}
+.av img{width:100%;height:100%;object-fit:cover}
+.bub{background:#fff;border:3px solid #fde68a;border-radius:24px;padding:12px 22px;font-weight:800;font-size:19px;text-align:center;max-width:560px;position:relative}
+.bub::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom-color:#fde68a;border-top:0}
+.ib{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.ic{background:#fff;border:3px solid #fde68a;border-radius:26px;padding:18px;text-align:center;display:grid;gap:10px;justify-items:center}
+.ic .e{font-size:64px;line-height:1}
+.ic p{margin:0;font-weight:800;font-size:19px}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tile{background:#fffbea;border:2px solid #fde68a;border-radius:18px;padding:8px 10px;width:104px;display:grid;justify-items:center;gap:2px;font-weight:800;font-size:14px}
+.tile i{font-style:normal;font-size:34px}
+.tile.r{background:#dcfce7;border-color:var(--ok)}.tile.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+.today{background:var(--sun);border:2px solid var(--sunb);border-radius:20px;padding:14px;text-align:center;font-weight:800;font-size:19px;margin-top:18px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.mem{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc{height:120px;perspective:700px;padding:0;border-radius:18px;display:block;width:100%}
+.mc .in{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.on .in,.mc.ok .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:grid;place-items:center;padding:8px;text-align:center;font-weight:800}
+.mc .f{background:linear-gradient(135deg,var(--ac),#334155);color:#fff;font-size:40px}
+.mc .b{background:#fff;border:3px solid var(--mint);transform:rotateY(180deg);font-size:15px;line-height:1.4}
+.mc.ok .b{background:#dcfce7;border-color:var(--ok)}
+.mstat{display:flex;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+/* stations */
+.sts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.sts button{background:#fff;border:2px solid var(--mint);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;min-height:40px}
+.sts button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sts button.lab{border-style:dashed;border-color:#f59e0b}
+.sts button.seen:not(.on)::after{content:" ✓";color:var(--ok)}
+.sp h2{text-align:center;color:var(--ac);font-size:26px;margin-bottom:14px}
+.pg{border:2px solid #e2e8f0;border-radius:18px;overflow:hidden;background:#fff;position:relative;max-width:760px;margin:auto}
+.pg img{width:100%;display:block;cursor:zoom-in}
+.pg .zm{position:absolute;top:10px;inset-inline-end:10px;background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;box-shadow:0 4px 12px #0003;min-height:38px}
+.viewer{position:fixed;inset:0;z-index:80;background:#0f172af2;overflow:auto;display:grid;justify-items:center;padding:56px 10px 20px}
+.viewer img{width:min(1100px,100%);border-radius:10px}
+.viewer button{position:fixed;top:10px;inset-inline-end:14px;background:#fff;border-radius:999px;padding:4px 18px;font-weight:800}
+.sn{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+/* race */
+.track{position:relative;background:var(--ac2);border:2px solid var(--mint);border-radius:999px;height:86px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;margin:34px 0 24px;font-size:32px}
+.track .m{opacity:.35;transition:.3s}.track .m.d{opacity:1;transform:scale(1.15)}
+.runner{position:absolute;top:-34px;font-size:40px;transition:inset-inline-start .8s cubic-bezier(.5,1.6,.5,1);transform:scaleX(-1)}
+.qc{background:#fff;border:2px solid var(--mint);border-radius:26px;padding:22px;text-align:center;box-shadow:0 10px 28px #0f8f8012}
+.qc .lv{color:var(--mute);font-weight:800;font-size:15px}
+.qc h3{font-size:24px;margin:6px 0 2px}
+.qc .en{color:var(--mute);font-size:15px;direction:ltr;margin-bottom:16px}
+.qc .e{font-size:54px;line-height:1.1}
+.bo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.bo button{background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:12px;display:grid;gap:2px;font-weight:800;font-size:18px;min-height:74px;transition:.2s}
+.bo button small{color:var(--mute);font-size:14px;font-weight:700}
+.bo button:hover{border-color:var(--ac)}
+.bo button.r{background:#dcfce7;border-color:var(--ok)}.bo button.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+.dots i{width:12px;height:12px;border-radius:999px;background:#e2e8f0;transition:.3s}
+.dots i.c{width:34px;background:var(--ac)}.dots i.d{background:#86efac}
+.res{display:grid;justify-items:center;gap:8px;text-align:center}
+.res .big2{font-size:72px;line-height:1}
+.res b{font-size:30px;font-family:"Baloo Bhaijaan 2"}
+/* winner */
+.win{background:linear-gradient(180deg,#fffbea,#effcf8);border:3px solid #fde68a;border-radius:30px;padding:28px;text-align:center;display:grid;gap:8px;justify-items:center;max-width:640px;margin:auto;box-shadow:0 14px 34px #f59e0b22}
+.win .tr{font-size:86px;line-height:1;animation:pop .8s both}
+.win h2{font-size:36px;color:var(--ac)}
+.win .pt{color:#b45309;font-weight:800;font-size:22px}
+.rank{max-width:640px;margin:22px auto 0;display:grid;gap:10px}
+.rank div{display:grid;grid-template-columns:120px 1fr 50px;align-items:center;gap:10px;font-weight:800}
+.rank span{height:22px;background:var(--soft);border-radius:999px;overflow:hidden}.rank span i{display:block;height:100%;background:var(--ac);border-radius:999px}
+</style>
+
+<style>
+/* ---------- drawers ---------- */
+.dr{position:fixed;inset:0;z-index:70;display:flex}
+.dr .sh{flex:1;background:#0f172a66}
+.dr .pn{width:min(420px,92vw);background:#fff;height:100%;overflow:auto;padding:18px;box-shadow:0 0 40px #0004;animation:slide .3s}
+@keyframes slide{from{transform:translateX(100%)}}
+.dr h2{font-size:24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dr h2 button{font-size:20px;width:44px;background:var(--soft);border-radius:50%}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr button{border:2px solid #e2e8f0;border-radius:18px;padding:10px;text-align:start;display:grid;gap:2px;background:#fff}
+.gr button b{font-size:30px;color:var(--ac);line-height:1}
+.gr button.on{border-color:var(--ac);background:var(--ac2)}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pts button{border:2px solid var(--mint);border-radius:18px;padding:10px 6px;font-weight:800;font-size:14px;display:grid;justify-items:center;background:#f7fffd}
+.pts button i{font-style:normal;font-size:26px}
+.neg{width:100%;margin-top:10px;border:2px solid #fecdd3;background:#fff1f2;color:#be123c;border-radius:18px;font-weight:800}
+.rw2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0}
+.rw2 button{border:2px solid #e2e8f0;border-radius:14px;font-weight:800}
+.tn h3{color:var(--ac);font-size:18px;margin:14px 0 4px}
+.tn ul{margin:0;padding-inline-start:20px}.tn p{margin:0}
+.toast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:92vw;background:#1b2540;color:#fff;padding:12px 22px;border-radius:999px;z-index:90;font-weight:800;transform:translateY(200px);transition:.3s}
+.toast.on{transform:none}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:95}
+.conf b{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:cf 2.4s linear forwards}
+@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+
+<style>
+/* ---------- labs ---------- */
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.lab{grid-template-columns:1fr}}
+.lab .card{padding:16px}
+.lab h3{font-size:20px;margin-bottom:8px}
+.ck{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.ck span{background:#fff;border:2px solid #e2e8f0;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800}
+.ck span.d{background:#dcfce7;border-color:var(--ok);color:#166534}.ck span.d::before{content:"✓ "}
+.stage{background:#1e293b;border-radius:20px;padding:10px}
+.photo{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff;position:relative}
+.photo svg,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .lbl{position:absolute;top:8px;inset-inline-start:8px;background:#000a;color:#fff;border-radius:999px;padding:1px 12px;font-size:14px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--ac);color:#fff;font-weight:800;border-radius:14px;padding:6px 16px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.fil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fil button{padding:5px;display:grid;gap:3px;font-size:14px;font-weight:800;background:#fff;border:2px solid #e2e8f0}
+.fil button.on{border-color:var(--ac);background:var(--ac2)}
+.fil .sw{height:46px;border-radius:10px;overflow:hidden;display:block}.fil .sw svg,.fil .sw img{width:100%;height:100%;object-fit:cover}
+.sl label{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.sl input{width:100%;accent-color:var(--ac);height:30px}
+.file{display:inline-flex;align-items:center;gap:6px;background:var(--sun);border:2px solid var(--sunb);border-radius:14px;padding:6px 14px;font-weight:800;cursor:pointer;min-height:44px}
+.file input{display:none}
+.gal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gal div{width:84px;height:63px;border-radius:8px;overflow:hidden;border:2px solid #e2e8f0}.gal svg,.gal img{width:100%;height:100%;object-fit:cover}
+.scanner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:620px){.scanner{grid-template-columns:1fr}}
+.bed{position:relative;aspect-ratio:4/3;background:#cbd5e1;border-radius:16px;overflow:hidden;border:8px solid #475569}
+.bed .paper{position:absolute;inset:12%;background:#fff;border-radius:4px;opacity:.3;transition:opacity .8s;overflow:hidden}
+.bed .paper svg{width:100%;height:100%}
+.bed .light{position:absolute;top:0;bottom:0;width:16%;background:linear-gradient(90deg,transparent,#67e8f9,transparent);inset-inline-start:-20%}
+.bed.go .light{animation:scan 1.5s linear 2}@keyframes scan{to{inset-inline-start:110%}}
+.bed.done .paper{opacity:1}
+.steps{display:grid;gap:8px}
+.steps button{text-align:start;font-weight:800;background:#fff;border:2px solid #e2e8f0;padding:6px 14px}
+.steps button.r{background:#dcfce7;border-color:var(--ok)}.steps button.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lib button{padding:4px;background:#fff;border:2px solid #e2e8f0;display:grid;gap:2px;font-size:13px;font-weight:800}
+.lib svg{width:100%;aspect-ratio:4/3;border-radius:8px}
+.board{display:flex;gap:8px;overflow-x:auto;padding:8px;background:var(--soft);border-radius:16px;min-height:96px;align-items:center;margin-top:10px}
+.board .clip{flex:none;width:104px;padding:3px;background:#fff;border:3px solid transparent;position:relative;font-size:12px;font-weight:800}
+.board .clip.on{border-color:var(--ac)}
+.board .clip svg{width:100%;aspect-ratio:4/3;border-radius:6px;display:block}
+.board .clip i{position:absolute;top:4px;inset-inline-start:4px;background:var(--ac);color:#fff;border-radius:6px;padding:0 6px;font-style:normal}
+.board em{color:var(--mute);font-style:normal;padding:0 8px;font-weight:700}
+.screen{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.screen .sc{position:absolute;inset:0}.screen .sc svg{width:100%;height:100%}
+.screen .cap{position:absolute;inset-inline:0;bottom:9%;text-align:center;color:#fff;font-family:"Baloo Bhaijaan 2";font-size:clamp(20px,4vw,34px);text-shadow:0 2px 8px #000}
+.zin{animation:zin 3s ease-out forwards}@keyframes zin{to{transform:scale(1.25)}}
+.zout{animation:zout 3s ease-out forwards}@keyframes zout{from{transform:scale(1.25)}}
+.pan{animation:pan 3s ease-in-out forwards}@keyframes pan{from{transform:scale(1.2) translateX(6%)}to{transform:scale(1.2) translateX(-6%)}}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx b{position:absolute;bottom:-10%;border-radius:50%;animation:rise 3s linear infinite}@keyframes rise{to{transform:translateY(-130%)}}
+.fx.snow b{bottom:auto;top:-10%;animation-name:fall}@keyframes fall{to{transform:translateY(1200%)}}
+.fx.stars b{bottom:auto;border-radius:2px;animation:tw 1.2s ease-in-out infinite alternate}@keyframes tw{from{opacity:.1;transform:scale(.5)}to{opacity:1;transform:scale(1.3) rotate(45deg)}}
+.pbar{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+.ed{display:grid;gap:8px}
+.ed label{display:grid;gap:4px;font-weight:800;font-size:15px}
+.ed input,.ed select,.ed textarea,.mail input,.mail textarea,.addr input,.addr select{border:2px solid #e2e8f0;border-radius:12px;padding:6px 10px;background:#fff;min-height:44px}
+.ppt{background:#e9edf3;border-radius:18px;overflow:hidden;color:#1d2433}
+.rib{background:#c4432f;display:flex;gap:2px;padding:6px 8px 0;overflow-x:auto}
+.rib button{color:#fff;border-radius:10px 10px 0 0;min-height:38px;font-weight:800;font-size:14px;padding:0 12px;flex:none}
+.rib button.on{background:#fff;color:#c4432f}
+.tools{background:#fff;padding:8px;display:flex;gap:6px;flex-wrap:wrap;min-height:58px;align-items:center;border-bottom:1px solid #cbd5e1}
+.tools button{background:#f1f5f9;font-size:14px;font-weight:800;padding:0 12px}
+.tools button.on{outline:2px solid #c4432f}
+.slide{margin:14px auto;width:92%;aspect-ratio:16/9;background:#fff;box-shadow:0 4px 14px #0002;position:relative;padding:4% 5%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4%;align-items:start;overflow:hidden}
+.slide .tt{grid-column:1/-1;font-size:clamp(20px,3.6vw,34px);color:#1d62b3;text-align:center;font-family:"Baloo Bhaijaan 2"}
+.slide .tx{font-size:clamp(11px,1.8vw,16px);line-height:1.6;font-weight:700}
+.slide .pic{justify-self:center;aspect-ratio:4/3;transition:all .3s;cursor:pointer}
+.slide .pic svg{width:100%;height:100%;display:block}
+.slide .ph{border:2px dashed #94a3b8;border-radius:8px;display:grid;place-items:center;color:#64748b;font-size:13px;aspect-ratio:4/3;width:100%;text-align:center;padding:6px;font-weight:700}
+.st-white{border:7px solid #fff;box-shadow:0 3px 10px #0005}.st-shadow{box-shadow:10px 10px 0 #0003}.st-oval{border-radius:50%;overflow:hidden;box-shadow:0 12px 10px -6px #0004}.st-round{border-radius:18px;overflow:hidden}.st-black{border:9px solid #1d2433}
+.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;background:#fff}
+.picker button{padding:4px;background:#f1f5f9;font-weight:800;font-size:13px}.picker svg{width:100%;aspect-ratio:4/3;border-radius:6px}
+.show{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;background:#e9edf3;border-radius:18px;padding:10px}
+@media(max-width:560px){.show{grid-template-columns:1fr}}
+.thumbs{display:grid;gap:8px;align-content:start}
+@media(max-width:560px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.th{background:#fff;border-radius:10px;padding:4px;border:3px solid transparent;font-size:12px;display:grid;gap:2px;font-weight:800}
+.th.on{border-color:#c4432f}
+.th .mini{aspect-ratio:16/9;border-radius:6px;color:#fff;font-weight:800;min-height:0}
+.th .mv{display:flex;gap:2px}.th .mv button{min-height:30px;flex:1;background:#f1f5f9;border-radius:6px;font-size:13px}
+.bigs{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;background:#fff}
+.sl3{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:#fff;text-align:center;padding:5%}
+.sl3 h4{font-family:"Baloo Bhaijaan 2";font-size:clamp(22px,4.5vw,44px);margin:0}
+.sl3 p{margin:0;font-size:clamp(13px,2.2vw,20px);font-weight:800}
+.t-fade{animation:tfade .9s}@keyframes tfade{from{opacity:0}}
+.t-push{animation:tpush .8s}@keyframes tpush{from{transform:translateX(-100%)}}
+.t-zoom{animation:tzoom .8s}@keyframes tzoom{from{transform:scale(.2);opacity:0}}
+.t-wipe{animation:twipe .9s}@keyframes twipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.a-appear{animation:aap .1s 1s both}@keyframes aap{from{opacity:0}}
+.a-fly{animation:afly .8s .6s both}@keyframes afly{from{transform:translateY(120%);opacity:0}}
+.a-grow{animation:agrow .8s .6s both}@keyframes agrow{from{transform:scale(0)}}
+.a-bounce{animation:abnc 1s .6s both}@keyframes abnc{0%{transform:translateY(-200%)}60%{transform:translateY(10%)}100%{transform:none}}
+.present{position:fixed;inset:0;background:#000;z-index:85;display:grid;place-items:center}
+.present .bigs{width:min(100vw,177vh);border-radius:0}
+.present .keys{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.present .keys button{background:#fff3;color:#fff;padding:0 16px;font-weight:800}
+kbd{background:#fff;border:2px solid #cbd5e1;border-bottom-width:4px;border-radius:8px;padding:0 8px;font-family:inherit;font-weight:800;direction:ltr;display:inline-block}
+.addrshow{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:clamp(20px,4vw,30px);font-weight:800;background:var(--soft);border-radius:18px;padding:14px}
+.addrshow span{border-radius:12px;padding:2px 12px;color:#fff;text-align:center}
+.addrshow small{display:block;font-size:12px;direction:rtl}
+.p1{background:#e0692a}.p2{background:#f59e0b}.p3{background:#2563eb}
+.addrin{display:flex;gap:6px;direction:ltr;flex-wrap:wrap;align-items:center;margin-top:10px}.addrin input{flex:1 1 150px}
+.rules{display:grid;gap:4px;list-style:none;padding:0;margin:10px 0 0;font-weight:800;font-size:15px}
+.rules li::before{content:"✗ ";color:var(--bad)}.rules li.y::before{content:"✓ ";color:var(--ok)}
+.insp{display:grid;gap:10px}
+.msg{background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.msg small{display:block;color:var(--mute);direction:ltr;text-align:right}
+.msg .ab{display:flex;gap:6px}.msg .ab button{border:2px solid #e2e8f0;padding:0 10px;font-weight:800;font-size:14px;background:#fff}
+.msg.r{border-color:var(--ok);background:#f0fdf4}.msg.w{border-color:var(--bad);background:#fff1f2}
+.mail{background:#fff;border:2px solid #e2e8f0;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);min-height:420px}
+@media(max-width:820px){.mail{grid-template-columns:1fr}}
+.mail .fold{background:#0f4c9c;padding:10px;display:grid;gap:6px;align-content:start}
+@media(max-width:820px){.mail .fold{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mail .fold button{background:#ffffff1f;color:#fff;text-align:start;font-weight:800;font-size:15px;padding:0 10px}
+.mail .fold button.on{background:#fff;color:#0f4c9c}
+.mail .fold .new{background:#facc15;color:#422006}
+.mail .list{border-inline-end:2px solid #e2e8f0;overflow:auto;max-height:520px}
+.mail .it{display:block;width:100%;text-align:start;border-radius:0;border-bottom:1px solid #e2e8f0;padding:10px 12px}
+.mail .it.un{font-weight:800;border-inline-start:5px solid #0f4c9c}
+.mail .it.on{background:var(--soft)}
+.mail .it small{display:block;color:var(--mute);font-weight:500}
+.mail .read{padding:14px;display:grid;gap:10px;align-content:start}
+.mail .acts{display:flex;gap:6px;flex-wrap:wrap}.mail .acts button{background:var(--soft);font-weight:800;font-size:15px;padding:0 12px}
+.mail .att{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px}
+.mail .att svg{width:90px;height:68px;border-radius:8px}
+.mail .comp{display:grid;gap:8px}
+.mail .comp label{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:6px;font-weight:800}
+.ltr{direction:ltr;text-align:left}
+.empty{color:var(--mute);padding:20px;text-align:center;font-weight:700}
+.attpick{display:flex;gap:6px;flex-wrap:wrap}.attpick button{padding:3px;width:80px;background:var(--soft)}.attpick button.on{outline:3px solid var(--ac)}.attpick svg{width:100%;aspect-ratio:4/3;border-radius:6px}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:620px){.fix{grid-template-columns:1fr}}
+</style>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('aalami4:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('aalami4:'+k,JSON.stringify(v))}catch(e){}}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+const confetti=()=>{const d=document.createElement('div');d.className='conf';const c=['#facc15','#0f8f80','#2563eb','#e11d48','#a855f7','#22c55e'];d.innerHTML=Array.from({length:70},(_,i)=>`<b style="left:${Math.random()*100}%;background:${c[i%6]};animation-delay:${Math.random()*.9}s"></b>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3400)};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const BY='أ. بدرية المشايخية';
+
+/* ---------- drawings for labs ---------- */
+const SC={
+ fort:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#8fd3f4"/><circle cx="130" cy="24" r="12" fill="#ffc531"/><path d="M0 70 40 38 70 62 100 30 160 70v50H0z" fill="#9b7a5a"/><rect y="88" width="160" height="32" fill="#e9c98b"/><rect x="46" y="54" width="68" height="40" fill="#c9965c"/><rect x="40" y="44" width="18" height="50" fill="#b9854c"/><rect x="102" y="44" width="18" height="50" fill="#b9854c"/><rect x="74" y="72" width="12" height="22" rx="6" fill="#5b3a1e"/><rect x="138" y="70" width="5" height="30" fill="#6b4a2a"/><path d="M140 72c-14-6-20 0-22 4 8-4 14-2 22-4zm0 0c14-6 20 0 22 4-8-4-14-2-22-4zm0 0c-6-12 0-16 4-18-2 8 0 12-4 18z" fill="#2a8a43"/></svg>`,
+ sea:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#ffb36b"/><circle cx="80" cy="62" r="22" fill="#ffe27a"/><rect y="62" width="160" height="34" fill="#2d7fc1"/><path d="M0 70h160M10 78h50M90 82h60" stroke="#8fd3f4" stroke-width="2"/><path d="M0 96h160v24H0z" fill="#f1d39a"/><path d="M30 88l18-14 2 14z" fill="#fff"/><path d="M48 74v14" stroke="#5b3a1e" stroke-width="2"/><path d="M24 88h30l-4 5H28z" fill="#7a4a2a"/></svg>`,
+ palm:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#bde8ff"/><rect y="84" width="160" height="36" fill="#7cc36b"/><g fill="#6b4a2a"><rect x="38" y="44" width="7" height="50"/><rect x="88" y="36" width="8" height="58"/><rect x="128" y="50" width="6" height="44"/></g><g fill="#2a8a43"><path d="M41 46c-20-8-26 0-28 6 10-6 18-3 28-6zm0 0c20-8 26 0 28 6-10-6-18-3-28-6zm0 0c-8-16 0-20 6-22-3 10 0 14-6 22z"/><path d="M92 38c-22-9-28 0-30 7 11-7 20-4 30-7zm0 0c22-9 28 0 30 7-11-7-20-4-30-7zm0 0c-9-18 0-22 7-24-4 11 0 15-7 24z"/><path d="M131 52c-16-7-21 0-23 5 8-5 15-3 23-5zm0 0c16-7 21 0 23 5-8-5-15-3-23-5z"/></g><g fill="#e0692a"><circle cx="90" cy="44" r="3"/><circle cx="95" cy="45" r="3"/></g></svg>`,
+ desert:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#ffd9a0"/><circle cx="40" cy="30" r="14" fill="#fff3c2"/><path d="M0 80c40-30 70-10 90 0s50-20 70-10v50H0z" fill="#e8a75c"/><path d="M0 100c50-20 90 0 160-12v32H0z" fill="#d68b3f"/><g fill="#7a4a2a"><path d="M100 82h22v6h-22z"/><path d="M120 82l6-10 3 2-5 9z"/><circle cx="111" cy="80" r="5"/></g><path d="M104 88v10M118 88v10" stroke="#7a4a2a" stroke-width="3"/></svg>`,
+ saturn:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#14183a"/><g fill="#fff"><circle cx="20" cy="20" r="1.5"/><circle cx="140" cy="30" r="1.2"/><circle cx="120" cy="100" r="1.5"/><circle cx="30" cy="95" r="1"/></g><ellipse cx="80" cy="60" rx="58" ry="14" fill="none" stroke="#d9b97a" stroke-width="6" transform="rotate(-15 80 60)"/><circle cx="80" cy="60" r="28" fill="#e6c27a"/><path d="M54 52h52M53 62h54M57 72h46" stroke="#c99b52" stroke-width="4"/><path d="M24 74a58 14 -15 0 0 112-31" fill="none" stroke="#d9b97a" stroke-width="6"/></svg>`,
+ school:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#bde8ff"/><rect y="92" width="160" height="28" fill="#7cc36b"/><rect x="30" y="46" width="100" height="50" fill="#fff3dc"/><path d="M24 48 80 22l56 26z" fill="#e0692a"/><g fill="#1d62b3"><rect x="40" y="58" width="16" height="12"/><rect x="104" y="58" width="16" height="12"/><rect x="72" y="70" width="16" height="26"/></g><rect x="78" y="10" width="2" height="16" fill="#555"/><path d="M80 10h14v8H80z" fill="#d9363e"/></svg>`,
+ opera:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#9fd8f5"/><rect y="92" width="160" height="28" fill="#c9b18a"/><rect x="22" y="50" width="116" height="44" fill="#f3e6cc"/><rect x="60" y="34" width="40" height="18" fill="#efe0c0"/><g fill="#c7a46a"><rect x="30" y="60" width="8" height="34"/><rect x="48" y="60" width="8" height="34"/><rect x="104" y="60" width="8" height="34"/><rect x="122" y="60" width="8" height="34"/></g><path d="M70 94V72a10 10 0 0 1 20 0v22z" fill="#8a6a3a"/></svg>`
+};
+
+/* ---------- data ---------- */
+const UNITS=[
+ {n:1,t:'t1',name:'حاسوبي',cover:'img/cover-u1.jpg',lessons:[
+  {n:'1.1',t:'كيفية عمل الحاسوب',d:'المكونات المادية والبرمجيات، وكيف يعالج الحاسوب البيانات.',links:[['افتح الدرس','https://computer-adventure-rtl.lovable.app/']]},
+  {n:'1.2',t:'أجهزة الوسائط المتعددة',d:'أجهزة الإدخال والإخراج للصوت والصورة والفيديو.',links:[['افتح الدرس','https://tested-smart-learn-quest.base44.app/']]},
+  {n:'1.3',t:'التعامل مع الوسائط المتعددة',d:'تسجيل مقطع صوتي، وعرض الصور وقصها وتدويرها.',links:[['افتح الدرس','https://media-quest-kids.base44.app/']]},
+  {n:'1.4',t:'تطبيق التأثيرات على الصور',id:'effects'},
+  {n:'1.5',t:'إنشاء فيديو',id:'video'}]},
+ {n:2,t:'t2',name:'لنعرض أفكارنا',cover:'img/cover-u2.jpg',lessons:[
+  {n:'2.1',t:'العروض التقديمية',d:'التخطيط لعرض تقديمي وإنشاؤه وتحريره.',links:[['الجزء الأول','https://lumpy-present-master-flow.base44.app'],['الجزء الثاني','https://oman-creative-hub.base44.app']]},
+  {n:'2.2',t:'التعامل مع الصور',id:'images'},
+  {n:'2.3',t:'التأثيرات الانتقالية والحركية',id:'transitions'},
+  {n:'2.4',t:'المشروع',d:'عرض تقديمي جماعي عن الغذاء الصحي، يطبّق فيه الطلاب مهارات الوحدة.',links:[]}]},
+ {n:3,t:'t3',name:'عالمي المتصل',cover:'img/cover-u3.jpg',lessons:[
+  {n:'3.1',t:'البريد الإلكتروني',id:'email'},
+  {n:'3.2',t:'التواصل عبر البريد الإلكتروني',id:'communicate'}]}
+];
+const pg=n=>'img/p-'+String(n).padStart(3,'0')+'.jpg';
+const L={
+effects:{u:1,n:'1.4',title:'تطبيق التأثيرات على الصور',short:'التأثيرات على الصور',tool:'Microsoft Photos · Windows Scan',
+ desc:'يتعرّف الطالب كيف يحرّر الصور باستخدام تطبيق الصور (Microsoft Photos) من خلال تطبيق عوامل التصفية وضبط الإضاءة والألوان، وكيف يمسح الصور ضوئيًا باستخدام تطبيق الماسح الضوئي لويندوز (Windows Scan) والأجهزة الذكية.',
+ prior:{t:'ماذا نتذكر عن الوسائط المتعددة؟',s:'مراجعة سريعة لدرس «التعامل مع الوسائط المتعددة»',pairs:[['🎙️ Sound Recorder','تسجيل الصوت'],['✂️ قص Crop','الاحتفاظ بجزء من الصورة'],['🔄 تدوير Rotate','تغيير اتجاه الصورة'],['🖼️ Microsoft Photos','عرض الصور وتحريرها']]},
+ goals:[['✨','تطبيق التأثيرات على الصور.'],['☀️','تغيير الإضاءة واللون في الصور.'],['🖨️','مسح الصور ضوئيًا باستخدام تطبيق الماسح الضوئي.']],
+ terms:[['🎨','عوامل التصفية','Filters','تأثيرات جاهزة تغيّر ألوان الصورة ومظهرها بنقرة واحدة.'],['🎚️','تعديل','Adjustment','أدوات نضبط بها الإضاءة والألوان في الصورة بأنفسنا.'],['👁️','معاينة','Preview','رؤية الصورة قبل مسحها أو حفظها للتأكد منها.'],['🖨️','مسح','Scan','تحويل صورة أو رسمة ورقية إلى صورة رقمية على الحاسوب.']],
+ value:{t:'صورتي أمانة',items:[
+  {q:'عدّلت مريم صورة صديقتها وأضافت لها ألوانًا مضحكة. ماذا تفعل بعد ذلك؟',o:[['📤','ترسلها إلى كل الصف ليضحكوا',0],['🙋‍♀️','تُري صديقتها الصورة أولًا وتستأذنها',1]],ok:'أحسنت! صورة صديقتك أمانة، ولا ننشرها دون إذنها.',no:'فكّر مرة أخرى: كيف ستشعر صديقتك إذا انتشرت صورتها دون علمها؟'},
+  {q:'وجد سالم صورة جميلة على الإنترنت ويريد تعديلها ووضعها في مشروعه.',o:[['🗣️','يقول إنه هو من صوّرها',0],['📝','يكتب مصدر الصورة بأمانة',1]],ok:'رائع! الأمانة تعني أن نذكر مصدر ما نأخذه من الآخرين.',no:'ليست هذه الإجابة الأمينة، حاول مرة أخرى.'}]},
+ intro:{av:'girl',say:'صوّرت قلعة جميلة لكن صورتي داكنة 😟 وعندي رسمة على ورقة أريدها في الحاسوب! هل تساعدني؟',
+  cards:[{e:'🌑',img:'fort',dark:1,q:'صورتي داكنة... ماذا أحتاج؟',o:[['☀️','زيادة الإضاءة',1],['🗑️','حذف الصورة',0],['🔍','تكبير الصورة',0]]},{e:'📝',q:'رسمتي على ورقة... كيف أنقلها إلى الحاسوب؟',o:[['🖨️','الماسح الضوئي',1],['🎧','السماعات',0],['⌨️','لوحة المفاتيح',0]]}],
+  today:'اليوم سنتعلم كيف نطبّق التأثيرات على الصور ونمسحها ضوئيًا.'},
+ stations:[['🎨','عوامل التصفية',43],['☀️','تغيير الإضاءة',44],['🌈','تغيير اللون',45],['🧪','جرّب: مختبر الصور','effects'],['🖨️','مسح صورة',46],['💾','حفظ الصورة الممسوحة',47],['🧪','جرّب: امسح رسمتك','scan'],['📱','المسح بالأجهزة الذكية',48],['🔌','نقل الصور إلى الحاسوب',49]],
+ race:{t:'سباق أبطال الصور',m:['🎨','☀️','🖨️','👁️'],q:[
+  ['أي أداة تغيّر مظهر الصورة بنقرة واحدة؟','Which tool changes a photo’s look in one click?',[['Filters','عوامل التصفية',1],['Scan','مسح',0],['Undo','تراجع',0]]],
+  ['صورتي داكنة. ماذا أغيّر؟','My photo is dark. What do I change?',[['Brightness','السطوع (الإضاءة)',1],['Crop','قص',0],['Rotate','تدوير',0]]],
+  ['ما التطبيق الذي ننقل به رسمة ورقية إلى الحاسوب؟','Which app moves a paper drawing to the computer?',[['Windows Scan','الماسح الضوئي',1],['Sound Recorder','مسجّل الصوت',0],['Paint','الرسام',0]]],
+  ['قبل المسح ننقر هذا الزر لنرى الصورة:','Before scanning we click this button to see the picture:',[['Preview','معاينة',1],['Scan','مسح',0],['Save','حفظ',0]]]]},
+ chal:{t:'تحدي التأثيرات',q:[
+  ['🔌','كيف يتم توصيل جهاز ذكي بجهاز الحاسوب؟','How do we connect a smart device to the computer?',[['USB cable','عبر سلك USB',1],['Printer','باستخدام طابعة',0],['Speakers','بالسماعات',0]]],
+  ['🖼️','ما الذي يمكنك فعله بعد نقل الصورة إلى الحاسوب؟','What can you do after moving the photo to the computer?',[['Edit','تعديل الصورة',0],['Print','طباعة الصورة',0],['All','جميع ما سبق',1]]],
+  ['💾','أي نوع ملف نختاره للصورة الممسوحة؟','Which file type do we choose for the scanned picture?',[['JPEG','صورة',1],['MP3','صوت',0],['MP4','فيديو',0]]],
+  ['⚫','ما الأداة التي تحوّل الصورة الملونة إلى أبيض وأسود؟','Which tool turns a colour photo black and white?',[['B&W Filter','عامل تصفية أبيض وأسود',1],['Preview','معاينة',0],['Scan','مسح',0]]],
+  ['📄','لحفظ الصورة المعدّلة دون تغيير الأصلية نختار:','To keep the original, we choose:',[['Save as copy','حفظ كنسخة',1],['Delete','حذف',0],['Undo','تراجع',0]]]]},
+ teach:{warm:['هل سبق أن عدّلت صورة على هاتف أو حاسوب؟ ماذا غيّرت فيها؟','ما الذي يجعل الصورة جميلة وواضحة؟','كيف ننقل رسمة من دفترك إلى الحاسوب؟'],chal:['قد يطبّق بعض الطلاب عوامل تصفية كثيرة دون مقارنة الصورة قبل التعديل وبعده؛ استخدم زر «قبل/بعد» في المختبر.','قد يخلط بعض الطلاب بين «معاينة» و«مسح» في تطبيق الماسح الضوئي.'],close:['ما الأدوات التي ستستخدمها لتحسين صورة داكنة أو غير واضحة؟','ما الأداة المستخدمة لتحويل صورة ملونة إلى أبيض وأسود؟','كيف يمكننا مسح صورة ضوئيًا باستخدام تطبيق الماسح الضوئي؟','كيف يمكننا المسح باستخدام الأجهزة الذكية؟']}},
+
+video:{u:1,n:'1.5',title:'إنشاء فيديو',short:'إنشاء فيديو',tool:'Microsoft Photos Legacy',
+ desc:'يوظّف الطالب المهارات السابقة في إنشاء وتحرير الصور والمقاطع الصوتية، من خلال إنشاء قصة متحركة تحتوي على صور ونصوص وبعض المؤثرات البصرية لجذب المشاهدين.',
+ prior:{t:'ماذا نتذكر عن تحرير الصور؟',s:'مراجعة سريعة لدرس «تطبيق التأثيرات على الصور»',pairs:[['🎨 Filters','عوامل التصفية'],['☀️ Brightness','الإضاءة (السطوع)'],['🖨️ Scan','مسح الصور الورقية'],['👁️ Preview','المعاينة قبل المسح']]},
+ goals:[['🎬','إنشاء وتحرير مقطع فيديو.'],['🌐','حفظ القصة ومشاركتها مع الآخرين عبر الإنترنت.']],
+ terms:[['🌟','تأثيرات ثلاثية الأبعاد','3D Effects','مؤثرات بصرية مثل الفقاعات والأضواء الملونة نضيفها إلى صورة في الفيديو.'],['🏃','حركة','Motion','تحريك الصورة في الفيديو بالتكبير أو التصغير أو التحريك.'],['📤','تصدير','Export','حفظ الفيديو ملفًا نهائيًا يمكن مشاهدته ومشاركته.']],
+ value:{t:'أصنع محتوى مفيدًا',items:[
+  {q:'صنع أحمد فيديو فيه صور زملائه في الرحلة ويريد نشره.',o:[['📤','ينشره فورًا على الإنترنت',0],['🙋‍♂️','يستأذن زملاءه ومعلمته أولًا',1]],ok:'أحسنت! نستأذن قبل نشر صور الآخرين.',no:'تذكّر: لكل شخص حق في صورته، حاول مرة أخرى.'},
+  {q:'تبحث سارة عن موسيقى خلفية لفيلمها.',o:[['🎵','تستخدم مقاطع مجانية مسموحًا باستخدامها',1],['🎶','تأخذ أي مقطع يعجبها',0]],ok:'رائع! نحترم حقوق أصحاب الأعمال ونستخدم المسموح به.',no:'ليس كل مقطع مسموحًا باستخدامه، فكّر مرة أخرى.'}]},
+ intro:{av:'boy',say:'أريد أن أصنع فيلمًا قصيرًا عن رحلتي 🎥 من صوري! هل تساعدني؟',
+  cards:[{e:'🖼️',q:'لدي صور كثيرة... أين أرتبها؟',o:[['🎞️','لوحة القصة',1],['🗑️','سلة المحذوفات',0],['🖨️','الطابعة',0]]},{e:'❓',q:'أريد أن يعرف المشاهد موضوع الفيلم.',o:[['🔤','أضيف نصًا',1],['🔇','أحذف الصوت',0],['⬛','شاشة سوداء',0]]}],
+  today:'اليوم سنتعلم كيف ننشئ فيديو ونضيف إليه الحركة والنصوص والمؤثرات.'},
+ stations:[['🎬','إنشاء مقطع فيديو',52],['🎞️','لوحة القصة',53],['🌟','تأثيرات ثلاثية الأبعاد',54],['✨','تطبيق التأثير',55],['🏃','تأثيرات حركية',56],['🎵','تأثيرات صوتية',57],['🔤','إضافة نص',58],['📤','حفظ ومشاركة',59],['🧪','جرّب: اصنع فيلمك','video'],['📱','برامج أخرى',62]],
+ race:{t:'سباق صنّاع الأفلام',m:['🎞️','🌟','🏃','📤'],q:[
+  ['أين نرتّب الصور لنصنع منها قصة؟','Where do we arrange photos to make a story?',[['Storyboard','لوحة القصة',1],['Inbox','علبة الوارد',0],['Recycle Bin','سلة المحذوفات',0]]],
+  ['لإضافة فقاعات وأضواء ملونة نستخدم:','To add bubbles and coloured lights we use:',[['3D Effects','تأثيرات ثلاثية الأبعاد',1],['Text','نص',0],['Crop','قص',0]]],
+  ['للتكبير والتحريك في الصورة نستخدم:','To zoom and move a photo we use:',[['Motion','حركة',1],['Export','تصدير',0],['Scan','مسح',0]]],
+  ['لحفظ الفيديو النهائي نختار:','To save the final video we choose:',[['Export','تصدير',1],['Undo','تراجع',0],['Delete','حذف',0]]]]},
+ chal:{t:'تحدي الفيديو',q:[
+  ['🎥','يرغب طالب في جعل فيديو أكثر إثارة للاهتمام. ما الذي ينبغي إضافته؟','How can a student make a video more exciting?',[['Music','موسيقى خلفية',0],['Text','نص',0],['All','جميع ما سبق',1]]],
+  ['💬','يريد طالب شرح موضوع الفيديو. ماذا يستخدم؟','A student wants to explain the topic. What should he use?',[['Motion','تأثير حركة',0],['Text','نص',1],['3D','تأثيرات ثلاثية الأبعاد',0]]],
+  ['💻','أي تطبيق نستخدم لإنشاء الفيديو في هذا الدرس؟','Which app do we use to make the video?',[['Photos Legacy','تطبيق الصور القديم',1],['Sound Recorder','مسجّل الصوت',0],['Windows Scan','الماسح الضوئي',0]]],
+  ['🌟','يمكن تطبيق التأثير ثلاثي الأبعاد على:','A 3D effect can be applied to:',[['One photo','صورة معيّنة في الفيديو',1],['Sound only','الصوت فقط',0],['Nothing','لا شيء',0]]],
+  ['📤','أي جودة يُنصح بها عند تصدير الفيديو؟','Which quality is recommended when exporting?',[['High 1080p','عالية',1],['Low 540p','منخفضة',0],['None','بدون',0]]]]},
+ teach:{warm:['ما الفيلم أو المقطع الذي شاهدته مؤخرًا وأعجبك؟ لماذا؟','كيف يمكن أن نروي قصة باستخدام الصور فقط؟'],chal:['عند إنشاء فيديو باستخدام تطبيق الصور القديم (Photo Legacy) قد يجد بعض الطلاب صعوبة في العثور على الصور؛ تأكّد أن المجلد يحتوي على الصور التي سيستخدمونها.','قد يعتقد الطلاب أن التأثير ثلاثي الأبعاد يُطبَّق على كل الفيديو؛ اشرح أنه يمكن تطبيقه على جزء (صورة) معيّن.'],close:['ما أهمية استخدام أكثر من تأثير (النص والحركة والموسيقى) في الفيديو؟','كيف نحفظ الفيديو ونشاركه مع الآخرين؟'],extra:'نشاط إثرائي من الكتاب: أنشئ فيلمًا توعويًا للمحافظة على نظافة بيئتك.'}},
+
+images:{u:2,n:'2.2',title:'التعامل مع الصور',short:'التعامل مع الصور',tool:'Microsoft PowerPoint',
+ desc:'يتعرّف الطالب كيف يُدرج صورًا في العرض التقديمي، ويحرّرها وينسّقها.',
+ prior:{t:'ماذا نتذكر عن العروض التقديمية؟',s:'مراجعة سريعة لدرس «العروض التقديمية»',pairs:[['📊 PowerPoint','برنامج العروض التقديمية'],['🖼️ شريحة Slide','صفحة في العرض التقديمي'],['🔤 WordArt','نص ملوّن بشكل منفصل'],['💾 حفظ Save','الاحتفاظ بالعرض لفتحه لاحقًا']]},
+ goals:[['🖼️','إدراج صورة في العرض التقديمي.'],['↔️','تغيير حجم الصورة.'],['🎨','تنسيق الصورة.']],
+ terms:[['📂','فتح','Open','فتح ملف عرض تقديمي محفوظ على الحاسوب.'],['➕','إدراج صورة','Insert Picture','إضافة صورة من الحاسوب إلى الشريحة.'],['🎨','تنسيق صورة','Picture Format','تبويب نغيّر منه شكل الصورة بالأنماط والإطارات.']],
+ value:{t:'أحترم جهود الآخرين',items:[
+  {q:'رسم زميلك لوحة جميلة، وتريد وضعها في عرضك التقديمي.',o:[['🗣️','أضعها وأقول إنني رسمتها',0],['🙋','أستأذنه وأكتب اسمه تحتها',1]],ok:'أحسنت! نحترم جهود زملائنا وننسب العمل لصاحبه.',no:'هذا ليس عدلًا مع زميلك، حاول مرة أخرى.'},
+  {q:'تختار صورًا لعرضك عن الكواكب.',o:[['🪐','أختار صورًا مناسبة لموضوعي',1],['🤪','أختار أي صور مضحكة',0]],ok:'رائع! الصور المناسبة توضّح أفكارك.',no:'الصور غير المناسبة تشتّت الجمهور، فكّر مرة أخرى.'}]},
+ intro:{av:'girl',say:'عرضي التقديمي عن الكواكب كله كتابة 😕 كيف أجعله أجمل؟',
+  cards:[{e:'📃',q:'ماذا أضيف إلى الشريحة؟',o:[['🖼️','صورة مناسبة',1],['📝','نص أطول',0],['⬜','لا شيء',0]]},{e:'😮',img:'saturn',q:'الصورة كبيرة وغطّت النص!',o:[['↘️','أصغّر حجمها',1],['🗑️','أحذف النص',0],['🖨️','أطبعها',0]]}],
+  today:'اليوم سنتعلم كيف ندرج الصور في العرض التقديمي ونغيّر حجمها وننسّقها.'},
+ stations:[['📂','فتح العرض التقديمي',86],['➕','إدراج الصور',87],['🪐','اختيار الصورة',88],['↔️','تغيير حجم الصورة',89],['🎨','تنسيق الصورة',90],['🧪','جرّب: صمّم شريحتك','ppt']],
+ race:{t:'سباق مصممي الشرائح',m:['📂','➕','↔️','🎨'],q:[
+  ['لفتح ملف عرض تقديمي محفوظ نختار:','To open a saved presentation we choose:',[['File › Open','ملف › فتح',1],['Slide Show','عرض الشرائح',0],['Delete','حذف',0]]],
+  ['من أي تبويب ندرج صورة؟','Which tab do we insert a picture from?',[['Insert','إدراج',1],['Design','تصميم',0],['View','عرض',0]]],
+  ['لتغيير حجم الصورة دون أن تتشوّه نسحب:','To resize without stretching we drag:',[['Corner handle','مقبض الزاوية',1],['Title bar','شريط العنوان',0],['Text','النص',0]]],
+  ['لإضافة إطار أبيض حول الصورة نستخدم:','To add a white frame we use:',[['Picture Styles','أنماط الصور',1],['WordArt','نص ملوّن',0],['Font','الخط',0]]]]},
+ chal:{t:'تحدي الشرائح',q:[
+  ['🔤','يمكن تغيير مظهر النص بتغيير نوع …','We can change how text looks by changing the …',[['Font','الخط',1],['Picture','الصورة',0],['Slide','الشريحة',0]]],
+  ['🌈','النمط الذي يعرض نصًا ملونًا بشكل منفصل هو:','The style that shows coloured text is:',[['WordArt','نص فني',1],['Picture Styles','أنماط الصور',0],['Open','فتح',0]]],
+  ['🖼️','إضافة إلى النص، قد تحتوي الشريحة على …','Besides text, a slide can contain …',[['Pictures','صور',1],['Emails','رسائل بريد',0],['Scanners','ماسحات',0]]],
+  ['🎨','يمكن تنسيق الصورة بواسطة …','A picture can be formatted with …',[['Picture Styles','أنماط الصور',1],['Sound Recorder','مسجّل الصوت',0],['Inbox','علبة الوارد',0]]],
+  ['👆','يظهر تبويب «تنسيق الصورة» عندما:','The Picture Format tab appears when:',[['Select picture','نحدّد الصورة بالنقر عليها',1],['Close app','نغلق البرنامج',0],['Type title','نكتب العنوان',0]]]]},
+ teach:{warm:['لماذا نضيف صورًا إلى العروض التقديمية؟','هل تتذكر عرضًا أعجبك بسبب صوره؟'],chal:['قد يواجه بعض الطلاب صعوبة في العثور على ملف العرض التقديمي المحفوظ وفتحه، وقد لا يكونون حفظوه بشكل صحيح في الدرس السابق؛ احتفظ بنسخة احتياطية من الملف على حاسوبك.'],close:['ما خطوات إدراج صورة في الشريحة؟','كيف نغيّر حجم الصورة؟','اذكر نمطًا من أنماط الصور جرّبته اليوم.'],extra:'نشاط إثرائي من الكتاب: أنشئ شريحة جديدة عن كوكبك المفضل فيها عنوان ونص قصير وصورة منسّقة.'}},
+
+transitions:{u:2,n:'2.3',title:'التأثيرات الانتقالية والحركية',short:'التأثيرات الانتقالية والحركية',tool:'Microsoft PowerPoint',
+ desc:'يتعرّف الطالب كيف يستخدم التأثيرات الانتقالية والحركية لجعل عروضه أكثر جاذبية، وكيف يعيد ترتيب الشرائح، ويتعلّم ممارسات العرض التقديمي الجيدة وإرشادات تقديم عرض ناجح.',
+ prior:{t:'ماذا نتذكر عن الصور في العرض؟',s:'مراجعة سريعة لدرس «التعامل مع الصور»',pairs:[['➕ Insert Picture','إدراج صورة'],['🎨 Picture Format','تنسيق صورة'],['↘️ مقبض الزاوية','تغيير الحجم دون تشويه'],['🖼️ Picture Styles','إطارات وأنماط للصورة']]},
+ goals:[['🔄','تطبيق التأثيرات الانتقالية والحركية في العرض التقديمي.'],['🔀','إعادة ترتيب شرائح العرض التقديمي.'],['👍','اتباع ممارسات العرض التقديمي الجيدة.'],['🎤','تقديم العرض التقديمي.'],['🌟','تطبيق مهارات العرض التقديمي الجيد.']],
+ terms:[['🔄','تأثيرات انتقالية','Transitions','تأثير يحدث عند الانتقال من شريحة إلى أخرى.'],['✨','تأثيرات حركية','Animations','حركة تظهر على النص أو الصور داخل الشريحة.'],['🖼️','شريحة','Slide','صفحة واحدة من صفحات العرض التقديمي.'],['🎤','تقديم','Present','عرض الشرائح والتحدث عنها أمام الجمهور.'],['📊','عرض تقديمي','Presentation','مجموعة شرائح نعرض بها أفكارنا.']],
+ value:{t:'أنا مقدّم واثق',items:[
+  {q:'أخطأتَ أثناء تقديم عرضك أمام الصف.',o:[['😊','أبتسم وأكمل بهدوء',1],['😢','أتوقف ولا أكمل العرض',0]],ok:'أحسنت! المهم كيف نتعامل مع الموقف ونستمر، ونتعلّم من أخطائنا.',no:'كلنا نخطئ، والمقدّم الجيد يكمل بثقة. حاول مرة أخرى.'},
+  {q:'زميلك يقدّم عرضه الآن وأنت من الجمهور.',o:[['👂','أستمع إليه وأشجّعه',1],['💬','أتحدث مع صديقي',0]],ok:'رائع! الجمهور الجيد يحترم المتحدث.',no:'كيف ستشعر لو تحدث الجمهور أثناء عرضك؟ فكّر مرة أخرى.'}]},
+ intro:{av:'boy',say:'سأقدّم عرضي أمام الصف غدًا 😬 وأريده مشوّقًا! هل تساعدني؟',
+  cards:[{e:'🖼️➡️🖼️',q:'كيف تنتقل الشرائح بشكل جميل؟',o:[['🔄','تأثير انتقالي',1],['🗑️','أحذف الشرائح',0],['🔇','بدون شيء',0]]},{e:'📃',q:'شريحة فيها كلام كثير جدًا!',o:[['✂️','أختصر النص',1],['🔠','أصغّر الخط جدًا',0],['➕','أضيف كلامًا أكثر',0]]}],
+  today:'اليوم سنتعلم كيف نضيف التأثيرات الانتقالية والحركية ونقدّم عرضًا ناجحًا.'},
+ stations:[['🔄','التأثيرات الانتقالية',94],['📑','تطبيق الانتقال على الكل',95],['✨','التأثيرات الحركية',96],['👁️','معاينة الحركة',97],['🔀','ترتيب الشرائح',98],['🧪','جرّب: حرّك عرضك','show'],['👍','ممارسات العرض الجيد',99],['🖼️','لا تكثر النصوص',100],['🧪','جرّب: صحّح الشريحة','fix'],['🎤','تقديم العرض',101],['🌟','كن مقدّمًا جيدًا',102],['😊','نصائح المقدّم',103]],
+ race:{t:'سباق مفاتيح العرض',m:['▶️','⏭️','⏮️','⏹️'],q:[
+  ['لتشغيل العرض من أول شريحة نضغط:','To start the slide show from the beginning press:',[['F5','',1],['Esc','',0],['Enter','',0]]],
+  ['للانتقال إلى الشريحة التالية نضغط:','To go to the next slide press:',[['Enter','',1],['Backspace','',0],['F5','',0]]],
+  ['للرجوع إلى الشريحة السابقة نضغط:','To go back to the previous slide press:',[['Backspace','',1],['Enter','',0],['F5','',0]]],
+  ['لإيقاف العرض التقديمي نضغط:','To stop the slide show press:',[['Esc','',1],['Enter','',0],['Space','',0]]]]},
+ chal:{t:'تحدي المقدّم الجيد',q:[
+  ['🔄','التأثير الذي يحدث عند الانتقال من شريحة إلى أخرى هو:','The effect between two slides is:',[['Transition','تأثير انتقالي',1],['Animation','تأثير حركي',0],['WordArt','نص فني',0]]],
+  ['✨','من أي تبويب نضيف التأثيرات الحركية؟','Which tab adds animations?',[['Animations','حركات',1],['Design','تصميم',0],['Insert','إدراج',0]]],
+  ['📝','هل يُعدّ حفظ محتوى عرضك كلمة كلمة عملًا جيدًا؟','Is memorising every word a good idea?',[['No','كلا؛ لن تتحدث بطريقة طبيعية',1],['Yes','نعم؛ لن تحتاج ملاحظاتك',0]]],
+  ['😊','ما الصفة التي تجعلك مقدّمًا جيدًا؟','What makes a good presenter?',[['Friendly','أن تكون ودودًا وواثقًا',1],['One person','أن تنظر إلى شخص واحد فقط',0],['Read slides','أن تقرأ كل شيء من الشاشة',0]]],
+  ['🙂','هل يعني ارتكاب خطأ أنك مقدّم سيئ؟','Does a mistake make you a bad presenter?',[['No','كلا؛ المهم أن تستمر وتتعلّم',1],['Yes','نعم؛ المقدّم الجيد لا يخطئ',0]]]]},
+ teach:{warm:['ما الذي يجعلك تنتبه لعرض تقديمي حتى نهايته؟','هل شاهدت شرائح «تتحرك» أو تظهر بطرق جميلة؟'],chal:['قد يخلط الطلاب بين التأثيرات الانتقالية (بين الشرائح) والتأثيرات الحركية (على النص والصور داخل الشريحة).','قد يبالغ بعض الطلاب في عدد التأثيرات؛ ذكّرهم بأن الأقل هو الأفضل.'],close:['ما الفرق بين التأثير الانتقالي والتأثير الحركي؟','كيف نعيد ترتيب الشرائح؟','اذكر صفتين للمقدّم الجيد.']}},
+
+email:{u:3,n:'3.1',title:'البريد الإلكتروني',short:'البريد الإلكتروني',tool:'Microsoft Mail Application',
+ desc:'يتعرّف الطالب مفهوم البريد الإلكتروني ومزايا استخدامه، ومكونات عنوان البريد الإلكتروني، والاستخدام الآمن لرسائل البريد الإلكتروني.',
+ prior:{t:'ماذا نتذكر عن العروض التقديمية؟',s:'مراجعة سريعة لدرس «التأثيرات الانتقالية والحركية»',pairs:[['🔄 Transitions','بين الشرائح'],['✨ Animations','على النص والصور'],['▶️ F5','تشغيل العرض'],['⏹️ Esc','إيقاف العرض']]},
+ goals:[['📧','التعرف إلى مفهوم البريد الإلكتروني.'],['⭐','التعرف إلى مزايا إرسال رسالة بريد إلكتروني.'],['@','تحديد مكونات عنوان البريد الإلكتروني.'],['📋','اتباع إرشادات استخدام البريد الإلكتروني.'],['⚠️','التعرف إلى رسائل البريد الإلكتروني الخطيرة.']],
+ terms:[['📧','البريد الإلكتروني','Email','وسيلة لإرسال واستقبال الرسائل عبر الإنترنت، ويمكن أن نرفق بها ملفات.'],['🗑️','رسائل البريد العشوائية','Spam Email','رسائل غير مرغوب فيها تصل إلى صندوق بريدك، وقد تحاول خداعك.'],['🎣','رسائل البريد الاحتيالية','Phishing','رسائل خطيرة تتظاهر بأنها من جهة موثوقة لتسرق معلوماتك الشخصية.']],
+ value:{t:'أحمي بياناتي',items:[
+  {q:'وصلتك رسالة من شخص لا تعرفه: «مبروك! فزت بجائزة، أرسل اسمك وعنوان بيتك».',o:[['🛡️','أتجاهلها وأخبر والديّ أو معلمتي',1],['📨','أرسل بياناتي لأحصل على الجائزة',0]],ok:'أحسنت! بياناتك الشخصية كنز، لا نعطيها لمجهول.',no:'هذه رسالة احتيالية! فكّر مرة أخرى.'},
+  {q:'تكتب رسالة إلى معلمتك.',o:[['🙂','أبدأ بالتحية وأكتب بأدب',1],['🔠','أكتب بأحرف كبيرة وبدون تحية',0]],ok:'رائع! الأدب في الرسائل من قواعد استخدام البريد الإلكتروني.',no:'تذكّر قواعد كتابة الرسالة المهذبة، حاول مرة أخرى.'}]},
+ intro:{av:'boy',say:'أريد أن أرسل ملف عرضي التقديمي إلى صديقي في مدينة أخرى 🌍 هل يمكنك مساعدتي؟',
+  cards:[{e:'🚀',q:'كيف أرسله بسرعة؟',o:[['📧','البريد الإلكتروني',1],['📮','البريد العادي',0],['🚶','أذهب إليه',0]]},{e:'🤔',q:'ماذا أحتاج لأرسل إليه؟',o:[['@','عنوان بريده الإلكتروني',1],['🏠','عنوان بيته',0],['☎️','هاتف المنزل',0]]}],
+  today:'اليوم سنتعرّف إلى البريد الإلكتروني ومزاياه ونتعلّم كيف نستخدمه بأمان.'},
+ stations:[['📧','ما البريد الإلكتروني؟',117],['⭐','مزايا البريد الإلكتروني',118],['@','عنوان البريد الإلكتروني',119],['🧪','جرّب: ابنِ عنوانك','addr'],['📋','قواعد استخدام البريد',120],['✍️','عبارات ختامية',121],['🛡️','الاستخدام الآمن',122],['🧪','جرّب: مفتش البريد','insp']],
+ race:{t:'سباق حرّاس البريد',m:['📧','@','🛡️','🎣'],q:[
+  ['أي عنوان بريد إلكتروني صحيح؟','Which email address is correct?',[['qais@omantel.com','',1],['om.qais@omantel','',0],['omantel.qais@om','',0]]],
+  ['ما الرمز الذي يفصل اسم المستخدم عن اسم الجهة؟','Which symbol separates the user name and the domain?',[['@','',1],['#','',0],['&','',0]]],
+  ['رسالة إعلانية غير مرغوب فيها تُسمّى:','An unwanted advertising message is called:',[['Spam','رسالة عشوائية',1],['Reply','رد',0],['Inbox','علبة الوارد',0]]],
+  ['رسالة تطلب كلمة المرور الخاصة بك تُسمّى:','A message asking for your password is:',[['Phishing','رسالة احتيالية',1],['Subject','الموضوع',0],['Send','إرسال',0]]]]},
+ chal:{t:'تحدي البريد الآمن',q:[
+  ['📤','أيّ مما يأتي يمكن إرساله عبر البريد الإلكتروني؟','Which can be sent by email?',[['Presentation','عرض تقديمي',1],['Gift','هدية مغلّفة',0],['Plant','نبتة',0]]],
+  ['📥','أيّ رسالة يمكنك أن تردّ عليها؟','Which email can you reply to?',[['Friend','رسالة من صديق تعرفه',1],['Stranger','رسالة من عنوان غير معروف',0],['Asks info','رسالة تطلب معلوماتك الشخصية',0]]],
+  ['👤','اسم المستخدم في عنوان البريد هو الجزء:','The user name is the part:',[['Before @','قبل الرمز @',1],['After @','بعد الرمز @',0]]],
+  ['↩️','ماذا يحدث إذا أرسلت رسالة إلى عنوان غير موجود؟','What happens if the address doesn’t exist?',[['Returns','تعود الرسالة إليك',1],['Random','تصل إلى شخص عشوائي',0],['Printed','تُطبع',0]]],
+  ['✍️','أي عبارة مناسبة لختام رسالة إلى معلمتك؟','Which closing suits a message to your teacher?',[['Regards','مع خالص التحية',1],['Bye!!!','باي!!!',0],['Nothing','لا شيء',0]]]]},
+ teach:{warm:['ما الطريقة التي تتواصلون بها مع أصدقائكم؟','كيف يمكنكم إرسال رسالة من جهاز الحاسوب؟','هل سبق لكم أن رأيتم عنوان بريد إلكتروني؟'],chal:['قد لا يفهم الطلاب كيف تتصل أجهزة الحاسوب لتبادل الرسائل، وليس ذلك شرطًا لفهم إرسال الرسائل واستقبالها.','قد يواجه بعض الطلاب صعوبة في فهم مكونات عنوان البريد الإلكتروني.','قد يتجاهل بعض الطلاب المخاطر وقد لا يعرفون البيانات الشخصية وأهميتها.'],close:['ماذا ستفعل لو أرسل لك شخص مجهول رسالة؟','هل ترسل صورتك إلى شخص مجهول عبر البريد الإلكتروني؟','هل ستفتح رسائل من أشخاص غير معروفين؟']}},
+
+communicate:{u:3,n:'3.2',title:'التواصل عبر البريد الإلكتروني',short:'التواصل عبر البريد',tool:'Microsoft Mail Application',
+ desc:'يتعرّف الطالب كيف ينشئ رسالة بريد إلكتروني جديدة، ويفتح ويقرأ رسالة واردة، ويرد على الرسائل ويرفق صورة بها ويحفظ الصورة المرفقة.',
+ prior:{t:'ماذا نتذكر عن البريد الإلكتروني؟',s:'مراجعة سريعة لدرس «البريد الإلكتروني»',pairs:[['📧 Email','البريد الإلكتروني'],['🗑️ Spam','رسائل عشوائية'],['🎣 Phishing','رسائل احتيالية'],['@','يفصل اسم المستخدم عن الجهة']]},
+ goals:[['💻','فتح تطبيق البريد الإلكتروني (Mail Application).'],['📨','إنشاء وإرسال رسالة عبر البريد الإلكتروني.'],['📖','فتح وقراءة رسالة بريد إلكتروني.'],['↩️','الرد على رسالة بريد إلكتروني.'],['📎','إرفاق صورة برسالة البريد الإلكتروني.'],['💾','حفظ صورة من رسالة مستلمة على جهاز الحاسوب.']],
+ terms:[['📝','الموضوع','Subject','عنوان قصير يوضّح فكرة الرسالة.'],['➤','إرسال','Send','الزر الذي يوصل رسالتك إلى المستلم.'],['📥','علبة الوارد','Inbox','المكان الذي تظهر فيه الرسائل التي تصلك.'],['↩️','الرد','Reply','كتابة رسالة جوابًا على رسالة وصلتك.'],['📎','مُرفَق','Attachment','ملف أو صورة نضيفها إلى الرسالة.']],
+ value:{t:'أتواصل بلطف',items:[
+  {q:'وصلتك رسالة من صديقك يسأل عن واجب الرياضيات.',o:[['😊','أرد عليه بأدب وأساعده',1],['🙈','أتجاهل رسالته',0]],ok:'أحسنت! التعاون واللطف من أخلاق المتواصل الجيد.',no:'صديقك يحتاج مساعدتك، فكّر مرة أخرى.'},
+  {q:'معك صورة لزميلتك في المدرسة، وصديقتك تطلب أن ترسليها لها.',o:[['📤','أرسلها مباشرة',0],['🙋‍♀️','أستأذن زميلتي أولًا',1]],ok:'رائع! نستأذن قبل إرسال صور الآخرين.',no:'صورة زميلتك ليست ملكك، حاولي مرة أخرى.'}]},
+ intro:{av:'girl',say:'زرت دار الأوبرا السلطانية 🎭 وأريد أن أرسل صورتها لصديقتي مريم!',
+  cards:[{e:'✉️',q:'أين أكتب عنوان بريد مريم؟',o:[['➡️','إلى (To)',1],['📝','الموضوع',0],['✍️','نص الرسالة',0]]},{e:'🖼️',img:'opera',q:'كيف أضيف الصورة إلى الرسالة؟',o:[['📎','إرفاق',1],['🗑️','حذف',0],['↩️','رد',0]]}],
+  today:'اليوم سنتعلم كيف نرسل الرسائل ونقرؤها ونرد عليها ونرفق بها الصور.'},
+ stations:[['💻','التواصل عبر البريد',125],['📂','فتح تطبيق البريد',126],['📨','إرسال رسالة',127],['✍️','كتابة الرسالة',128],['📖','قراءة رسالة جديدة',129],['↩️','الرد على رسالة',130],['📎','المرفقات',131],['💾','حفظ الملف المرفق',132],['🧪','جرّب: تطبيق البريد','mail']],
+ race:{t:'سباق أزرار البريد',m:['📎','📥','↩️','➤'],q:[
+  ['لإرفاق صورة برسالة البريد نضغط:','To attach a picture we click:',[['📎 Attach','إرفاق',1],['🗑️ Delete','حذف',0],['↩️ Reply','رد',0]]],
+  ['للاطلاع على جميع الرسائل التي تلقيتها نفتح:','To see all messages you received open:',[['📥 Inbox','علبة الوارد',1],['➤ Send','إرسال',0],['🗑️ Delete','حذف',0]]],
+  ['للرد على رسالة بريد إلكتروني نضغط:','To answer an email we click:',[['↩️ Reply','رد',1],['📎 Attach','إرفاق',0],['📥 Inbox','علبة الوارد',0]]],
+  ['لإرسال الرسالة بعد كتابتها نضغط:','To send the message after writing it:',[['➤ Send','إرسال',1],['🗑️ Delete','حذف',0],['📥 Inbox','علبة الوارد',0]]]]},
+ chal:{t:'تحدي المراسلة',q:[
+  ['📝','«زيارتي إلى صلالة» نكتبها في خانة:','“My visit to Salalah” goes in:',[['Subject','الموضوع',1],['To','إلى',0],['From','من',0]]],
+  ['👤','عنوان المرسل ahmed@edu.moe.om يظهر في خانة:','The sender address appears in:',[['From','من',1],['To','إلى',0],['Subject','الموضوع',0]]],
+  ['📮','عنوان صديقتك التي سترسل إليها نكتبه في:','Your friend’s address goes in:',[['To','إلى',1],['From','من',0],['Subject','الموضوع',0]]],
+  ['↩️','عندما نضغط «رد»، خانة «إلى»:','When we press Reply, the “To” box:',[['Auto filled','تُملأ تلقائيًا بعنوان المرسل',1],['Stays empty','تبقى فارغة',0]]],
+  ['💾','لحفظ صورة مرفقة على الحاسوب نختار:','To save an attached picture we choose:',[['Save as','حفظ باسم',1],['Delete','حذف',0],['Reply','رد',0]]]]},
+ teach:{warm:['لو أردت أن تُري صديقك صورة من رحلتك وهو في مدينة أخرى، كيف ترسلها؟','ما الذي نكتبه على الظرف عند إرسال رسالة ورقية؟ وما الذي يقابله في البريد الإلكتروني؟'],chal:['قد ينسى بعض الطلاب كتابة الموضوع أو يكتبون العنوان بشكل غير صحيح؛ يتحقق محاكي البريد من ذلك ويُظهر تنبيهًا.','قد يخلط الطلاب بين «من» (From) و«إلى» (To).'],close:['ما خطوات إرسال رسالة بريد إلكتروني جديدة؟','كيف نرفق صورة؟','كيف نحفظ صورة وصلتنا في رسالة؟'],extra:'نشاط إثرائي من الكتاب: أرسل رسالة بريد إلكتروني إلى صديقك تخبره فيها عن مكان زرته، وأرفق صورة له.'}}
+};
+const SECS=[['🏠','الرئيسية'],['🧠','التعلم القبلي'],['🎯','أهداف الدرس'],['📖','المصطلحات'],['❤️','القيمة الوجدانية'],['🚀','التمهيد'],['📚','محتوى الدرس'],['📝','التقويم الختامي'],['🏆','التحدي'],['🎉','إعلان الفائز']];
+
+/* ---------- reward board ---------- */
+const GN=['المجموعة الأولى','المجموعة الثانية','المجموعة الثالثة','المجموعة الرابعة'];
+let RB=store.get('board',{p:[0,0,0,0],sel:0,hist:[]});
+const saveRB=()=>store.set('board',RB);
+function board(){const d=$('#drawers');d.innerHTML=`<div class="dr"><div class="pn" role="dialog" aria-label="لوحة التعزيز"><h2>⭐ لوحة التعزيز<button id="xb" aria-label="إغلاق">✕</button></h2>
+ <div class="gr">${GN.map((g,i)=>`<button data-g="${i}" class="${RB.sel===i?'on':''}">${g}<b>${RB.p[i]}</b></button>`).join('')}</div>
+ <p style="font-weight:800;margin:14px 0 0">إضافة نقطة لـ ${GN[RB.sel]}:</p>
+ <div class="pts">${[['🤝','التعاون والعمل الجماعي'],['🙋','المشاركة والتفاعل'],['🤫','الهدوء والانضباط'],['🎯','إنجاز المهمة']].map(x=>`<button data-a="1"><i>${x[0]}</i>${x[1]} +1</button>`).join('')}</div>
+ <button class="neg" data-a="-1">⚠️ عدم الالتزام بقوانين الحصة −1</button>
+ <div class="rw2"><button id="un" ${RB.hist.length?'':'disabled'}>↶ تراجع</button><button id="rs">إعادة تعيين</button></div></div><div class="sh"></div></div>`;
+ const close=()=>d.innerHTML='';$('.sh',d).onclick=close;$('#xb').onclick=close;
+ $$('[data-g]',d).forEach(b=>b.onclick=()=>{RB.sel=+b.dataset.g;saveRB();board()});
+ $$('[data-a]',d).forEach(b=>b.onclick=()=>{const v=+b.dataset.a;RB.p[RB.sel]=Math.max(0,RB.p[RB.sel]+v);RB.hist.push([RB.sel,v]);saveRB();board();toast(v>0?`⭐ +1 ${GN[RB.sel]}`:`−1 ${GN[RB.sel]}`)});
+ $('#un').onclick=()=>{const h=RB.hist.pop();if(h){RB.p[h[0]]=Math.max(0,RB.p[h[0]]-h[1])}saveRB();board()};
+ $('#rs').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){RB.p=[0,0,0,0];RB.hist=[];saveRB();board();toast('تمت إعادة تعيين النقاط')}else{b.dataset.c=1;b.textContent='اضغط مرة أخرى للتأكيد';b.style.borderColor='#e11d48'}};
+}
+function guide(d){const x=$('#drawers');x.innerHTML=`<div class="dr"><div class="pn tn ${UNITS[d.u-1].t}" role="dialog" aria-label="دليل المعلم"><h2>📘 دليل المعلم<button id="xb" aria-label="إغلاق">✕</button></h2>
+ <h3>وصف الدرس</h3><p>${d.desc}</p><h3>التطبيق المستخدم</h3><p dir="ltr" style="text-align:right">${d.tool}</p>
+ <h3>التمهيد: أسئلة مقترحة</h3><ul>${d.teach.warm.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h3>التحديات المتوقعة</h3><ul>${d.teach.chal.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h3>غلق الدرس والتقويم</h3><ul>${d.teach.close.map(t=>`<li>${t}</li>`).join('')}</ul>
+ ${d.teach.extra?`<h3>نشاط إثرائي</h3><p>${d.teach.extra}</p>`:''}
+ <p style="margin-top:16px;color:var(--mute);font-weight:800">إعداد: ${BY}</p></div><div class="sh"></div></div>`;
+ const close=()=>x.innerHTML='';$('.sh',x).onclick=close;$('#xb').onclick=close}
+
+/* ---------- hub ---------- */
+function hub(){document.title='عالمي الرقمي – الصف الرابع';
+ $('#app').innerHTML=`<header class="hubtop"><div class="in"><b>💻 موقع تقنية المعلومات — الصف الرابع</b><button class="rwd" id="rb">⭐ لوحة التعزيز</button></div></header>
+ <section class="hero"><div class="box"><div><span class="pill">الفصل الدراسي الأول</span><h1 style="margin-top:10px">عالمي <span>الرقمي</span></h1><p>دروس تفاعلية لمنهج تقنية المعلومات للصف الرابع: نتعلّم، نجرّب، ونتنافس في مجموعات لنصبح أبطال التقنية.</p>
+ <div class="pills"><span class="pill">👩🏻‍🏫 إعداد: ${BY}</span><span class="pill y">مديرة المدرسة: أ. منى الراسبية</span><span class="pill g">مدرسة رياض الشرقية للصفوف 1-4</span></div></div>
+ <div class="mosaic">${UNITS.map(u=>`<img src="${u.cover}" alt="غلاف الوحدة ${u.n}: ${u.name}">`).join('')}</div></div></section>
+ <div class="units">${UNITS.map(u=>`<section class="${u.t}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length} دروس</small></div><div class="grid">${u.lessons.map(l=>{
+  const im=`<div class="im" style="background-image:url(${u.cover})"><span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
+  if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
+  return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
+ <p class="credit">إعداد: ${BY} · مديرة المدرسة: أ. منى الراسبية · مدرسة رياض الشرقية للصفوف 1-4 – جنوب الشرقية</p>`;
+ $$('.lc em').forEach(e=>e.style.fontStyle='normal');$('#rb').onclick=board;scrollTo(0,0)}
+
+/* ---------- lesson ---------- */
+let D,K,sec=0;
+function lesson(id){D=L[id];K=id;sec=0;const u=UNITS[D.u-1];document.title=D.title+' – الدرس '+D.n;
+ $('#app').innerHTML=`<div class="${u.t}"><header class="lh"><div class="in"><button class="rwd" id="rb">⭐ لوحة التعزيز</button><nav class="nav" id="nav">${SECS.map((s,i)=>`<button data-s="${i}">${s[0]} ${s[1]}</button>`).join('')}</nav><button class="tool" id="gd" title="دليل المعلم">📘</button><a class="tool" href="#" title="كل الدروس">🏠</a></div><div class="prog"><i id="pr"></i></div></header>
+ <main class="ls" id="main"></main>
+ <footer class="lf"><div class="in"><button class="prev" id="pv">‹ السابق</button><div class="mid"><small>المرحلة</small><b id="ct"></b><small class="by">إعداد: ${BY}</small></div><button class="next" id="nx">التالي ›</button></div></footer></div>`;
+ $('#rb').onclick=board;$('#gd').onclick=()=>guide(D);
+ $$('#nav button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
+ $('#pv').onclick=()=>go(sec-1);$('#nx').onclick=()=>go(sec+1);
+ go(0)}
+function go(i){if(i<0||i>9)return;sec=i;$$('#nav button').forEach((b,j)=>b.classList.toggle('on',j===i));const on=$(`#nav [data-s="${i}"]`);on&&on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ $('#ct').textContent=`${i+1} من 10`;$('#pr').style.width=((i+1)*10)+'%';$('#pv').disabled=i===0;$('#nx').disabled=i===9;
+ const m=$('#main');m.innerHTML=`<section class="st">${R[i]()}</section>`;(I[i]||(()=>{}))(m);scrollTo({top:0})}
+
+const R=[],I=[];
+/* 0 cover */
+R[0]=()=>{const u=UNITS[D.u-1];return `<div class="cover"><div class="frame"><img src="${u.cover}" alt=""><div class="ttl"><span class="num">الدرس ${D.n}</span><h1>${D.title}</h1></div></div>
+ <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مديرة المدرسة: أ. منى الراسبية</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span></div>
+ <button class="big g" id="st">🚀 ابدأ رحلة التعلم</button></div>`};
+I[0]=m=>$('#st',m).onclick=()=>go(1);
+/* 1 prior: memory game */
+R[1]=()=>`<h1>${D.prior.t} 🧠</h1><p class="sub">${D.prior.s}</p><div class="card"><h3 style="text-align:center;color:var(--ac);margin-bottom:10px">🎮 لعبة الأزواج: اقلب بطاقتين متطابقتين</h3><div class="mstat"><span class="pill g" id="mv">المحاولات: 0</span><span class="pill y" id="mp">الأزواج: 0 / ${D.prior.pairs.length}</span><button class="ghost" id="mr">🔄 العب من جديد</button></div><div class="mem" id="mem"></div></div><div class="center"><button class="big" id="dn">✅ أنهيت المراجعة</button></div>`;
+I[1]=m=>{const P=D.prior.pairs;const start=()=>{const cards=shuffle(P.flatMap((p,i)=>[[p[0],i],[p[1],i]]));$('#mem').innerHTML=cards.map(c=>`<button class="mc" data-k="${c[1]}"><span class="in"><span class="f">❓</span><span class="b">${c[0]}</span></span></button>`).join('');let open=[],moves=0,got=0,lock=0;
+  $$('.mc').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('on')||c.classList.contains('ok'))return;c.classList.add('on');open.push(c);if(open.length===2){moves++;$('#mv').textContent='المحاولات: '+moves;const[a,b]=open;if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');got++;$('#mp').textContent=`الأزواج: ${got} / ${P.length}`;open=[];if(got===P.length){confetti();toast('أحسنت! أكملت المراجعة 🎉')}}else{lock=1;setTimeout(()=>{a.classList.remove('on');b.classList.remove('on');open=[];lock=0},900)}}})};start();$('#mr').onclick=start;$('#dn').onclick=()=>{toast('رائع! هيا ننتقل إلى أهداف الدرس');setTimeout(()=>go(2),700)}};
+/* 2 goals */
+R[2]=()=>`<h1>ماذا سأتعلم اليوم؟ 🎯</h1><p class="sub">في نهاية الدرس أستطيع أن...</p><div class="cards3">${D.goals.map((g,i)=>`<div class="gl" style="animation-delay:${i*.12}s"><i>${g[0]}</i><b>${g[1]}</b></div>`).join('')}</div>`;
+/* 3 terms */
+R[3]=()=>`<h1>مصطلحاتي الجديدة 📖</h1><p class="sub">اضغط البطاقة لمعرفة المعنى والاستماع إلى النطق</p><div class="cards3">${D.terms.map(t=>`<button class="flip" data-en="${t[2]}"><span class="in"><span class="f"><i>${t[0]}</i><b>${t[1]} (${t[2]})</b><small>اضغط لمعرفة المعنى</small></span><span class="b"><i>${t[0]}</i><p>${t[3]}</p><span class="sp">🔊 ${t[2]}</span></span></span></button>`).join('')}</div>`;
+I[3]=m=>$$('.flip',m).forEach(f=>f.onclick=()=>{f.classList.toggle('on');if(f.classList.contains('on'))speak(f.dataset.en)});
+/* 4 value */
+R[4]=()=>`<h1>${D.value.t} ❤️</h1><p class="sub">ماذا تفعل لو كنت مكانه؟</p><div class="stack">${D.value.items.map((v,i)=>`<div class="card" data-v="${i}"><p class="qs">${v.q} 🤔</p><div class="ch2">${v.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]} ${o[1]}</button>`).join('')}</div><div class="fbk hide"></div></div>`).join('')}</div>`;
+I[4]=m=>$$('[data-v]',m).forEach(c=>{const v=D.value.items[c.dataset.v];$$('.opt',c).forEach(b=>b.onclick=()=>{const r=v.o[b.dataset.j][2];$$('.opt',c).forEach(x=>x.classList.remove('r','w'));b.classList.add(r?'r':'w');const f=$('.fbk',c);f.className='fbk '+(r?'r':'w');f.textContent=(r?'🌟 ':'💭 ')+(r?v.ok:v.no);if(r)confetti()})});
+/* 5 intro */
+R[5]=()=>{const t=D.intro;return `<h1>🚀 هيا نكتشف!</h1><div class="hero2" style="margin-top:14px"><div class="av"><img src="img/${t.av}.png" alt=""></div><div class="bub">${t.say}</div></div>
+ <div class="ib">${t.cards.map((c,i)=>`<div class="ic" data-c="${i}">${c.img?`<div style="width:150px;height:110px;border-radius:16px;overflow:hidden;${c.dark?'filter:brightness(.4)':''}">${SC[c.img]}</div>`:`<div class="e">${c.e}</div>`}<p>${c.q}</p><div class="tiles">${c.o.map((o,j)=>`<button class="tile" data-j="${j}"><i>${o[0]}</i>${o[1]}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="today">«${t.today}»</div><div class="center"><button class="big" id="lg">🚀 هيا نبدأ</button></div>`};
+I[5]=m=>{$$('.ic',m).forEach(c=>{const C=D.intro.cards[c.dataset.c];$$('.tile',c).forEach(b=>b.onclick=()=>{const r=C.o[b.dataset.j][2];$$('.tile',c).forEach(x=>x.classList.remove('r','w'));b.classList.add(r?'r':'w');if(r){toast('إجابة صحيحة! 👏');const d=c.querySelector('div[style]');if(d&&C.dark)d.style.filter='none'}})});$('#lg',m).onclick=()=>go(6)};
+/* 6 content */
+let stn=0;
+R[6]=()=>`<h1>محتوى الدرس 📚</h1><p class="sub">تنقّل بين المحطات، وجرّب بنفسك في محطات 🧪</p><div class="sts" id="sts">${D.stations.map((s,i)=>`<button data-i="${i}" class="${typeof s[2]==='string'?'lab':''}">${s[0]} المحطة ${i+1}</button>`).join('')}</div><div class="card sp" id="sp"></div><div class="sn"><button class="ghost" id="sb">‹ المحطة السابقة</button><button class="big" style="min-height:44px;font-size:16px;padding:6px 20px" id="sf">المحطة التالية ›</button></div>`;
+I[6]=m=>{stn=0;const seen=new Set();const show=i=>{stn=i;seen.add(i);const s=D.stations[i];$$('#sts button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('seen',seen.has(j))});$('#sb').disabled=i===0;$('#sf').textContent=i===D.stations.length-1?'إلى التقويم الختامي ›':'المحطة التالية ›';
+  const sp=$('#sp');if(typeof s[2]==='number'){sp.innerHTML=`<h2>${s[0]} ${s[1]}</h2><div class="pg"><img src="${pg(s[2])}" alt="صفحة الكتاب: ${s[1]}"><button class="zm">🔍 تكبير</button></div>`;const open=()=>{const v=document.createElement('div');v.className='viewer';v.innerHTML=`<button>✕ إغلاق</button><img src="${pg(s[2])}" alt="">`;v.onclick=e=>{if(e.target.tagName!=='IMG')v.remove()};document.body.append(v)};$('img',sp).onclick=open;$('.zm',sp).onclick=open}
+  else{sp.innerHTML=`<h2>${s[0]} ${s[1]}</h2><div id="lab"></div>`;LAB[s[2]]($('#lab'))}
+  const b=$(`#sts [data-i="${i}"]`);b&&b.scrollIntoView({block:'nearest',inline:'nearest'})};
+ $$('#sts button').forEach(b=>b.onclick=()=>show(+b.dataset.i));$('#sb').onclick=()=>stn>0&&show(stn-1);$('#sf').onclick=()=>stn<D.stations.length-1?(show(stn+1),$('#sp').scrollIntoView({behavior:'smooth',block:'start'})):go(7);show(0)};
+/* 7 race */
+R[7]=()=>{const r=D.race;return `<h1>🏆 ${r.t}</h1><div class="track" id="tk">${r.m.map((e,i)=>`<span class="m" data-m="${i}">${e}</span>`).join('')}<span class="m" data-m="${r.m.length}">🏆</span><span class="runner" id="rn">🏃</span></div><div id="rq"></div>`};
+I[7]=m=>{const r=D.race;let k=0;const tk=$('#tk'),rn=$('#rn');const place=()=>{const ms=$$('.m',tk),t=ms[Math.min(k,ms.length-1)];const tr=tk.getBoundingClientRect(),mr=t.getBoundingClientRect();rn.style.insetInlineStart=(tr.right-mr.right+mr.width/2-20)+'px';ms.forEach((x,j)=>x.classList.toggle('d',j<k))};
+ const ask=()=>{place();if(k>=r.q.length){$('#rq').innerHTML=`<div class="qc res"><div class="big2">🏆</div><b>وصلت إلى خط النهاية!</b><p style="margin:0;font-weight:700">أنت بطل ${D.short} 🌟</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 السباق من جديد</button><button class="big" id="tc" style="min-height:44px;font-size:16px">إلى التحدي ›</button></div></div>`;confetti();$('#ag').onclick=()=>{k=0;ask()};$('#tc').onclick=()=>go(8);return}
+  const q=r.q[k];$('#rq').innerHTML=`<div class="qc"><div class="lv">المرحلة ${k+1} من ${r.q.length}</div><h3>${q[0]}</h3><div class="en">${q[1]}</div><div class="bo">${shuffle(q[2]).map(o=>`<button data-r="${o[2]}"><span dir="ltr">${o[0]}</span>${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}</div></div>`;
+  $$('#rq .bo button').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){b.classList.add('r');k++;setTimeout(ask,650)}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w');toast('حاول مرة أخرى 💪')}})};
+ requestAnimationFrame(ask);addEventListener('resize',place)};
+/* 8 challenge */
+R[8]=()=>`<h1>🏆 ${D.chal.t}</h1><div class="dots" id="dt">${D.chal.q.map(()=>'<i></i>').join('')}</div><p class="sub" id="qn"></p><div id="cq"></div>`;
+I[8]=m=>{const Q=D.chal.q;let k=0,sc=0;const ask=()=>{$$('#dt i').forEach((d,j)=>{d.className=j<k?'d':j===k?'c':''});
+ if(k>=Q.length){$('#qn').textContent='';const st=sc===Q.length?3:sc>=Q.length-2?2:1;$('#cq').innerHTML=`<div class="qc res"><div class="big2">${'⭐'.repeat(st)}</div><b>${sc} / ${Q.length}</b><p style="margin:0;font-weight:800">${st===3?'ممتاز! أنت بطل التقنية 👑':st===2?'أحسنت! راجع ما أخطأت فيه 👍':'لا بأس، حاول مرة أخرى 💪'}</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 أعد التحدي</button><button class="big" id="wn" style="min-height:44px;font-size:16px">🎉 إعلان الفائز ›</button></div></div>`;if(st===3)confetti();$('#ag').onclick=()=>{k=0;sc=0;ask()};$('#wn').onclick=()=>go(9);return}
+ const q=Q[k];$('#qn').textContent=`السؤال ${k+1} من ${Q.length}`;$('#cq').innerHTML=`<div class="qc"><div class="e">${q[0]}</div><h3>${q[1]}</h3><div class="en">${q[2]}</div><div class="bo">${q[3].map(o=>`<button data-r="${o[2]}"><span dir="ltr">${o[0]}</span><small>${o[1]}</small></button>`).join('')}</div></div>`;
+ $$('#cq .bo button').forEach(b=>b.onclick=()=>{if($('#cq .bo').dataset.done)return;$('#cq .bo').dataset.done=1;const r=b.dataset.r==='1';if(r)sc++;b.classList.add(r?'r':'w');if(!r)$('#cq [data-r="1"]').classList.add('r');setTimeout(()=>{k++;ask()},r?800:1500)})};ask()};
+/* 9 winner */
+R[9]=()=>{const mx=Math.max(...RB.p);const w=RB.p.indexOf(mx);const ties=RB.p.filter(p=>p===mx).length;const name=mx===0?'لم تُسجَّل نقاط بعد':ties>1?RB.p.map((p,i)=>p===mx?GN[i]:null).filter(Boolean).join(' و'):GN[w];
+ return `<h1>🏆 المجموعة الفائزة – أبطال التقنية</h1><p class="sub">حسب نقاط لوحة التعزيز</p><div class="win"><div class="tr">🏆</div><h2>${name}</h2><div class="pt">⭐ ${mx} نقطة</div><div style="font-weight:800;color:#475569">👑 أبطال التقنية</div><p style="margin:4px 0 0;font-weight:800">${mx?'مبارك! أنتم أبطال التقنية لهذا اليوم 🌟':'أضيفي النقاط من لوحة التعزيز ⭐ ثم عودي إلى هنا'}</p></div>
+ <div class="rank">${RB.p.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]).map(([p,i])=>`<div><b>${GN[i]}</b><span><i style="width:${mx?p/mx*100:0}%"></i></span><b>${p}</b></div>`).join('')}</div>
+ <div class="center"><button class="ghost" id="ob">⭐ فتح لوحة التعزيز</button><a class="big" href="#" style="text-decoration:none;display:inline-flex;align-items:center">🏠 كل الدروس</a></div>`};
+I[9]=m=>{if(Math.max(...RB.p)>0)confetti();$('#ob',m).onclick=board};
+
+/* ---------- labs ---------- */
+const LAB={};
+const ckl=(el,items)=>{el.insertAdjacentHTML('afterbegin',`<div class="ck">${items.map(x=>`<span data-c="${x[0]}">${x[1]}</span>`).join('')}</div>`);return c=>{const s=$(`.ck [data-c="${c}"]`,el);if(s&&!s.classList.contains('d')){s.classList.add('d');if($$('.ck span',el).every(x=>x.classList.contains('d'))){confetti();toast('أنجزت كل المهام! 🎉')}}}};
+LAB.effects=el=>{const F=[['أصلي',''],['أبيض وأسود','grayscale(1)'],['دافئ','sepia(.6) saturate(1.3)'],['بارد','hue-rotate(160deg) saturate(.9)'],['زاهٍ','saturate(2) contrast(1.1)'],['قديم','sepia(1) contrast(.85)']];
+ el.innerHTML=`<div class="lab"><div><div class="stage"><div class="photo"><span class="lbl" id="phl">بعد التعديل</span><div id="pimg" style="width:100%;height:100%">${SC.fort}</div></div></div>
+ <div class="row" style="margin-top:10px"><label class="file">📷 جرّب صورتك<input type="file" accept="image/*" id="up"></label><button class="btn alt" id="pv">👁️ قبل / بعد</button><button class="btn alt" id="rs">↺ إعادة ضبط</button><button class="btn" id="sv">💾 حفظ نسخة</button></div><div class="gal" id="gal"></div></div>
+ <div class="card"><h3>🎨 عوامل التصفية (Filters)</h3><div class="fil">${F.map((f,i)=>`<button data-i="${i}" class="${i?'':'on'}"><span class="sw" style="filter:${f[1]}">${SC.fort}</span>${f[0]}</button>`).join('')}</div>
+ <h3 style="margin-top:12px">🎚️ تعديل (Adjustment)</h3><div class="sl"><label for="br">☀️ الإضاءة <span id="brv">0</span></label><input type="range" id="br" min="-50" max="50" value="0"></div><div class="sl"><label for="ct2">◐ التباين <span id="ctv">0</span></label><input type="range" id="ct2" min="-50" max="50" value="0"></div><div class="sl"><label for="sa">🌈 اللون <span id="sav">0</span></label><input type="range" id="sa" min="-100" max="100" value="0"></div></div></div>`;
+ const ck=ckl(el,[['f','طبّق عامل تصفية'],['l','غيّر الإضاءة'],['c','غيّر اللون'],['p','قارن قبل وبعد'],['s','احفظ نسخة']]);let fi=0;const ph=$('#pimg');
+ const apply=()=>{const b=+$('#br').value,c=+$('#ct2').value,s=+$('#sa').value;$('#brv').textContent=b;$('#ctv').textContent=c;$('#sav').textContent=s;ph.style.filter=`${F[fi][1]} brightness(${1+b/100}) contrast(${1+c/100}) saturate(${1+s/100})`};
+ $$('.fil button',el).forEach(b=>b.onclick=()=>{$$('.fil button',el).forEach(x=>x.classList.remove('on'));b.classList.add('on');fi=+b.dataset.i;apply();if(fi)ck('f')});
+ $('#br').oninput=()=>{apply();ck('l')};$('#ct2').oninput=apply;$('#sa').oninput=()=>{apply();ck('c')};
+ let o=false;$('#pv').onclick=()=>{o=!o;if(o){ph.style.filter='none'}else apply();$('#phl').textContent=o?'قبل التعديل':'بعد التعديل';ck('p')};
+ $('#rs').onclick=()=>{fi=0;['br','ct2','sa'].forEach(i=>$('#'+i).value=0);$$('.fil button',el).forEach((x,i)=>x.classList.toggle('on',!i));apply()};
+ $('#sv').onclick=()=>{const d=document.createElement('div');d.innerHTML=ph.innerHTML;d.style.filter=ph.style.filter;$('#gal').append(d);toast('💾 تم حفظ نسخة من الصورة');ck('s')};
+ $('#up').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);ph.innerHTML=`<img src="${u}" alt="صورتك">`;$$('.fil .sw',el).forEach(s=>s.innerHTML=`<img src="${u}" alt="">`)}};
+LAB.scan=el=>{el.innerHTML=`<p style="text-align:center;font-weight:800;margin-top:0">ضع رسمتك على الماسح، ثم انقر الخطوات بالترتيب الصحيح 👇</p><div class="scanner"><div class="bed" id="bed"><div class="paper">${SC.palm}</div><div class="light"></div></div><div class="steps" id="s4">${shuffle([[0,'1️⃣ افتح تطبيق Windows Scan'],[1,'🗂️ اختر نوع الملف: JPEG'],[2,'👁️ انقر «معاينة» (Preview)'],[3,'🖨️ انقر «مسح» (Scan)']]).map(s=>`<button data-s="${s[0]}">${s[1].replace(/^1️⃣ /,'')}</button>`).join('')}<div class="fbk hide" id="sfb"></div></div></div>`;
+ let k=0;$$('#s4 button',el).forEach(b=>b.onclick=()=>{const f=$('#sfb');if(+b.dataset.s===k){b.classList.add('r');b.disabled=true;k++;if(k===3)$('#bed').classList.add('go');if(k===4){$('#bed').classList.add('go','done');f.className='fbk r';f.textContent='🎉 تم مسح الرسمة وحفظها صورة JPEG!';confetti()}}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w');f.className='fbk w';f.textContent='ليست هذه الخطوة التالية، فكّر مرة أخرى 🤔'}})};
+LAB.video=el=>{const LB=[['fort','القلعة'],['palm','النخيل'],['sea','البحر'],['desert','الصحراء'],['school','مدرستي'],['opera','الأوبرا']];const clips=[];let sel=-1;
+ el.innerHTML=`<div class="lab"><div><div class="card"><h3>🖼️ مكتبة المشروع</h3><div class="lib">${LB.map(l=>`<button data-k="${l[0]}">${SC[l[0]]}${l[1]}</button>`).join('')}</div><h3 style="margin-top:10px">🎞️ لوحة القصة</h3><div class="board" id="bd"></div></div>
+ <div class="stage" style="margin-top:12px"><div class="screen" id="scr"><div class="sc">${SC.fort}</div><div class="cap">قصتي</div></div></div><div class="row" style="margin-top:8px"><button class="btn" id="pl">▶ تشغيل</button><label style="font-weight:800">🎵 الموسيقى <select id="mus" style="border:2px solid #e2e8f0;border-radius:10px;min-height:40px"><option>بدون</option><option>هادئة</option><option>مرحة</option><option>حماسية</option></select></label></div></div>
+ <div class="card ed"><h3>✂️ تحرير المقطع</h3><label>🔤 النص (Text)<input id="etx" maxlength="40" placeholder="مثال: مدينتي نظيفة"></label><label>🏃 الحركة (Motion)<select id="emo"><option value="">بدون</option><option value="zin">تكبير</option><option value="zout">تصغير</option><option value="pan">تحريك جانبي</option></select></label><label>🌟 تأثيرات ثلاثية الأبعاد (3D Effects)<select id="e3"><option value="">بدون</option><option value="bub">فقاعات</option><option value="stars">نجوم لامعة</option><option value="snow">ثلج</option></select></label><label>⏱️ المدة: <span id="edv">3</span> ثوانٍ<input type="range" id="ed" min="2" max="5" value="3" style="accent-color:var(--ac)"></label><button class="btn alt" id="del">🗑️ حذف المقطع</button>
+ <h3 style="margin-top:8px">📤 إنهاء الفيديو (Export)</h3><label>جودة الفيديو<select id="q"><option>عالية 1080p (موصى بها)</option><option>متوسطة 720p</option><option>منخفضة 540p</option></select></label><button class="btn" id="ex">📤 تصدير</button><div class="pbar"><b id="pb"></b></div><div class="fbk hide" id="efb"></div></div></div>`;
+ const ck=ckl(el,[['a','أضف صورتين للوحة القصة'],['t','أضف نصًا'],['m','أضف حركة'],['3','أضف تأثيرًا ثلاثي الأبعاد'],['p','شغّل الفيديو'],['e','صدّر الفيديو']]);
+ const draw=()=>{const b=$('#bd');b.innerHTML=clips.length?clips.map((c,i)=>`<button class="clip ${i===sel?'on':''}" data-i="${i}"><i>${i+1}</i>${SC[c.k]}${c.t?esc(c.t):'…'}</button>`).join(''):'<em>انقر صورة من المكتبة لإضافتها هنا</em>';$$('.clip',b).forEach(x=>x.onclick=()=>{sel=+x.dataset.i;load();draw()})};
+ const load=()=>{const c=clips[sel];if(!c)return;$('#etx').value=c.t;$('#emo').value=c.m;$('#e3').value=c.f;$('#ed').value=c.d;$('#edv').textContent=c.d};
+ $$('.lib button',el).forEach(b=>b.onclick=()=>{if(clips.length>=6){toast('لوحة القصة ممتلئة');return}clips.push({k:b.dataset.k,t:'',m:'',f:'',d:3});sel=clips.length-1;load();draw();if(clips.length>=2)ck('a')});
+ const up=(k,e,c)=>{const h=()=>{const x=clips[sel];if(!x){toast('اختر مقطعًا من لوحة القصة أولًا');return}x[k]=k==='d'?+e.value:e.value;if(k==='d')$('#edv').textContent=e.value;if(e.value&&c)ck(c);draw()};e.oninput=h;e.onchange=h};
+ up('t',$('#etx'),'t');up('m',$('#emo'),'m');up('f',$('#e3'),'3');up('d',$('#ed'));
+ $('#del').onclick=()=>{if(sel<0)return;clips.splice(sel,1);sel=Math.min(sel,clips.length-1);load();draw()};
+ const fx=f=>{if(!f)return'';const n=f==='stars'?14:18;return `<div class="fx ${f}">${Array.from({length:n},()=>{const s=f==='snow'?6:f==='stars'?10:14+Math.random()*16;return `<b style="left:${Math.random()*96}%;${f==='stars'?`top:${Math.random()*80}%;`:''}width:${s}px;height:${s}px;background:${f==='bub'?'#ffffff55;border:2px solid #fff':f==='snow'?'#fff':'#ffe27a'};animation-delay:${Math.random()*2}s"></b>`}).join('')}</div>`};
+ let tm;$('#pl').onclick=()=>{if(!clips.length){toast('أضف صورًا إلى لوحة القصة أولًا');return}clearTimeout(tm);let i=0;const sc=$('#scr'),mu=$('#mus').value;const nx=()=>{if(!document.body.contains(sc))return;if(i>=clips.length){sc.innerHTML=`<div class="sc">${SC[clips[0].k]}</div><div class="cap">النهاية 🎬</div>`;ck('p');return}const c=clips[i++];sc.innerHTML=`<div class="sc ${c.m}">${SC[c.k]}</div>${fx(c.f)}<div class="cap">${esc(c.t)}</div>${mu!=='بدون'?`<div style="position:absolute;top:8px;inset-inline-end:10px;color:#fff;font-weight:800">🎵 ${mu}</div>`:''}`;tm=setTimeout(nx,c.d*1000)};nx()};
+ $('#ex').onclick=()=>{if(!clips.length){toast('لا يوجد فيديو لتصديره بعد');return}let p=0;const t=setInterval(()=>{p+=7;$('#pb').style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(t);const f=$('#efb');f.className='fbk r';f.textContent='🎉 تم حفظ الفيديو «قصتي.mp4» ويمكنك مشاركته الآن.';ck('e')}},90)};draw()};
+LAB.ppt=el=>{const PI=[['saturn','زحل'],['palm','النخيل'],['fort','القلعة']],ST=[['','بدون'],['st-white','إطار أبيض'],['st-shadow','ظل'],['st-oval','بيضاوي'],['st-round','حواف مستديرة'],['st-black','إطار أسود']];let pic=null,size=70,style='';
+ el.innerHTML=`<div class="ppt"><div class="rib"><button data-t="file">ملف</button><button data-t="home" class="on">الصفحة الرئيسية</button><button data-t="ins">إدراج</button><button data-t="fmt" class="hide" id="tf">تنسيق الصورة</button></div><div class="tools" id="tl"></div><div id="pk"></div>
+ <div class="slide"><div class="tt" id="stt">كوكب زحل</div><div class="tx">زحل هو الكوكب السادس بُعدًا عن الشمس، وهو مزيّن بآلاف الحلقات الجميلة، كما يُعدّ فريدًا من نوعه بين الكواكب.</div><div class="ph" id="slot">انقر «إدراج» ثم «صور» لإضافة صورة هنا</div></div></div><p style="text-align:center;font-weight:700;color:var(--mute)">💡 انقر الصورة لتحديدها فيظهر تبويب «تنسيق الصورة».</p>`;
+ const ck=ckl(el,[['o','افتح العرض'],['i','أدرج صورة'],['s','غيّر حجمها'],['f','نسّقها بنمط'],['w','جمّل العنوان']]);
+ const tabs={file:()=>`<button id="op">📂 فتح (Open): كواكبي.pptx</button>`,home:()=>`<b>خط العنوان:</b>${[['Baloo Bhaijaan 2','بالو'],['Tajawal','تجوال'],['serif','نسخ']].map(f=>`<button data-font="${f[0]}" style="font-family:'${f[0]}'">${f[1]}</button>`).join('')}<button id="wa">🌈 WordArt</button>`,ins:()=>`<button id="ip">🖼️ صور ▾ (Insert Picture)</button>`,fmt:()=>`<label style="display:flex;align-items:center;gap:6px;font-weight:800">↔️ الحجم<input type="range" id="sz" min="35" max="100" value="${size}" style="accent-color:#c4432f"></label>${ST.map(s=>`<button data-st="${s[0]}" class="${s[0]===style?'on':''}">${s[1]}</button>`).join('')}`};
+ const tab=t=>{$$('.rib button',el).forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#tl').innerHTML=tabs[t]();$('#pk').innerHTML='';bind()};
+ const render=()=>{if(!pic)return;const s=$('#slot');s.className='pic '+style;s.style.width=size+'%';s.innerHTML=SC[pic];s.onclick=()=>{$('#tf').classList.remove('hide');tab('fmt')}};
+ function bind(){const o=$('#op');o&&(o.onclick=()=>{ck('o');toast('📂 تم فتح «كواكبي.pptx»')});
+  $$('[data-font]',el).forEach(b=>b.onclick=()=>{const t=$('#stt');t.style.fontFamily=b.dataset.font;t.style.background='';t.style.webkitTextFillColor='';ck('w')});
+  const w=$('#wa');w&&(w.onclick=()=>{const t=$('#stt');t.style.background='linear-gradient(90deg,#e0692a,#f59e0b,#2563eb)';t.style.webkitBackgroundClip='text';t.style.backgroundClip='text';t.style.webkitTextFillColor='transparent';ck('w')});
+  const ip=$('#ip');ip&&(ip.onclick=()=>{$('#pk').innerHTML=`<div class="picker">${PI.map(p=>`<button data-p="${p[0]}">${SC[p[0]]}${p[1]}</button>`).join('')}</div>`;$$('[data-p]',el).forEach(b=>b.onclick=()=>{pic=b.dataset.p;render();$('#tf').classList.remove('hide');tab('fmt');ck('i')})});
+  const sz=$('#sz');sz&&(sz.oninput=e=>{size=+e.target.value;render();ck('s')});
+  $$('[data-st]',el).forEach(b=>b.onclick=()=>{style=b.dataset.st;render();tab('fmt');if(style)ck('f')})}
+ $$('.rib button',el).forEach(b=>b.onclick=()=>tab(b.dataset.t));tab('home')};
+LAB.show=el=>{const sl=[{t:'المجموعة الشمسية',p:'عرض من إعداد طلاب الصف الرابع',c:'#1d62b3',tr:'',an:''},{t:'كوكب زحل',p:'الكوكب السادس، وله حلقات جميلة',c:'#e0692a',tr:'',an:''},{t:'كوكب الأرض',p:'الكوكب الذي نعيش عليه',c:'#16a34a',tr:'',an:''}];let cur=0;
+ const TR=[['','بدون'],['t-fade','تلاشي'],['t-push','دفع'],['t-zoom','تكبير'],['t-wipe','مسح']],AN=[['','بدون'],['a-appear','ظهور'],['a-fly','طيران للداخل'],['a-grow','نمو'],['a-bounce','ارتداد']];
+ el.innerHTML=`<div class="lab"><div class="show"><div class="thumbs" id="thb"></div><div class="bigs" id="bg"></div></div><div class="card ed"><h3>🖼️ الشريحة المحددة</h3><label>🔄 التأثير الانتقالي (Transitions)<select id="tr">${TR.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label><label>✨ التأثير الحركي على النص (Animations)<select id="an">${AN.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label><div class="row"><button class="btn alt" id="al">📑 تطبيق على الكل</button><button class="btn alt" id="pr2">👁️ معاينة</button></div><button class="btn" id="ps">▶ تقديم العرض (F5)</button><p style="margin:0;font-size:14px;font-weight:700">أثناء التقديم: <kbd>Enter</kbd> التالية · <kbd>Backspace</kbd> السابقة · <kbd>Esc</kbd> إيقاف</p></div></div>`;
+ const ck=ckl(el,[['t','طبّق تأثيرًا انتقاليًا'],['a','طبّق تأثيرًا حركيًا'],['r','أعد ترتيب الشرائح'],['p','قدّم العرض']]);
+ const H=(s,a)=>`<div class="sl3 ${a?s.tr:''}" style="background:${s.c}"><h4>${s.t}</h4><p class="${a?s.an:''}">${s.p}</p></div>`;
+ const draw=a=>{$('#thb').innerHTML=sl.map((s,i)=>`<div class="th ${i===cur?'on':''}"><button class="mini" data-i="${i}" style="background:${s.c}">${i+1}</button><span>${s.t}</span><span class="mv"><button data-u="${i}" aria-label="إلى الأعلى">▲</button><button data-d="${i}" aria-label="إلى الأسفل">▼</button></span></div>`).join('');$('#bg').innerHTML=H(sl[cur],a);$('#tr').value=sl[cur].tr;$('#an').value=sl[cur].an;
+  $$('#thb .mini').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw(1)});$$('[data-u]',el).forEach(b=>b.onclick=()=>mv(+b.dataset.u,-1));$$('[data-d]',el).forEach(b=>b.onclick=()=>mv(+b.dataset.d,1))};
+ const mv=(i,d)=>{const j=i+d;if(j<0||j>=sl.length)return;[sl[i],sl[j]]=[sl[j],sl[i]];cur=j;draw();ck('r')};
+ $('#tr').onchange=e=>{sl[cur].tr=e.target.value;draw(1);if(e.target.value)ck('t')};$('#an').onchange=e=>{sl[cur].an=e.target.value;draw(1);if(e.target.value)ck('a')};
+ $('#al').onclick=()=>{sl.forEach(s=>s.tr=sl[cur].tr);toast('📑 طُبّق الانتقال على جميع الشرائح')};$('#pr2').onclick=()=>draw(1);
+ $('#ps').onclick=()=>{let i=0;const ov=document.createElement('div');ov.className='present';const show=()=>{ov.innerHTML=`<div class="bigs">${H(sl[i],1)}</div><div class="keys"><button data-k="p">السابقة</button><button data-k="n">التالية</button><button data-k="x">إيقاف (Esc)</button></div>`;$$('[data-k]',ov).forEach(b=>b.onclick=()=>act(b.dataset.k))};
+  const act=k=>{if(k==='n'){if(i<sl.length-1){i++;show()}else end()}if(k==='p'&&i>0){i--;show()}if(k==='x')end()};
+  const key=e=>{if(['Enter','ArrowLeft',' '].includes(e.key)){e.preventDefault();act('n')}if(['Backspace','ArrowRight'].includes(e.key)){e.preventDefault();act('p')}if(e.key==='Escape')act('x')};
+  const end=()=>{removeEventListener('keydown',key);ov.remove();ck('p');toast('👏 أحسنت! أنهيت تقديم العرض')};addEventListener('keydown',key);document.body.append(ov);show()};draw()};
+LAB.fix=el=>{const fx={};el.innerHTML=`<p style="text-align:center;font-weight:800;margin-top:0">هذه الشريحة فيها أخطاء 😬 اضغط الإصلاحات لتصبح شريحة جيدة</p><div class="fix"><div class="bigs" id="bd2" style="border:2px solid #e2e8f0"></div><div class="steps"><button data-f="txt">✂️ قلّل النص واكتب نقاطًا قصيرة</button><button data-f="col">🎨 اجعل لون النص واضحًا على الخلفية</button><button data-f="img">🖼️ أضف صورة مناسبة واحدة</button><div class="fbk hide" id="xf"></div></div></div>`;
+ const draw=()=>{const fg=fx.col?'#fff':'#f3e7a3';$('#bd2').innerHTML=`<div class="sl3" style="background:${fx.col?'#1d62b3':'#f6d64a'};place-items:stretch;align-content:start;gap:4px;padding:5%"><h4 style="color:${fg};font-size:clamp(18px,3vw,28px)">الحاسوب</h4>${fx.txt?`<p style="color:${fg};text-align:start">• جهاز إلكتروني<br>• مكونات مادية وبرمجيات</p>`:`<p style="color:${fg};font-size:10px;font-weight:500;text-align:start">الحاسوب جهاز إلكتروني يستقبل البيانات ويعالجها ويخزنها ويعرض النتائج، ويتكون من مكونات مادية مثل الشاشة ولوحة المفاتيح والفأرة ووحدة المعالجة المركزية، ومن برمجيات مثل نظام التشغيل والتطبيقات التي نستخدمها كل يوم في المدرسة والبيت…</p>`}${fx.img?`<div style="width:30%;position:absolute;inset-inline-end:5%;bottom:8%;border-radius:8px;overflow:hidden">${SC.school}</div>`:''}</div>`};
+ $$('[data-f]',el).forEach(b=>b.onclick=()=>{fx[b.dataset.f]=1;b.classList.add('r');draw();if(Object.keys(fx).length===3){const f=$('#xf');f.className='fbk r';f.textContent='🌟 شريحة رائعة: نص قليل، ألوان واضحة، وصورة مناسبة!';confetti()}});draw()};
+LAB.addr=el=>{el.innerHTML=`<div class="lab"><div class="card addr"><h3>@ ابنِ عنوان بريدك الإلكتروني</h3><div class="addrshow" id="as"></div><div class="addrin"><input id="un2" value="" placeholder="ahmed" aria-label="اسم المستخدم" autocomplete="off"><b style="font-size:26px">@</b><select id="dm" aria-label="اسم الجهة"><option value="">اختر الجهة</option><option>edu.moe.om</option><option>omantel.com</option><option>outlook.com</option></select></div><ul class="rules" id="ru"></ul></div>
+ <div class="card"><h3>العنوان يتكوّن من ثلاثة أجزاء</h3><div class="stack" style="gap:8px"><div class="gl" style="text-align:start;justify-items:start;animation:none"><b>👤 1. اسم المستخدم</b><span>يختاره صاحب البريد، وهو فريد لا يتكرر.</span></div><div class="gl" style="text-align:start;justify-items:start;animation:none"><b>@ 2. الرمز @</b><span>يفصل اسم المستخدم عن باقي العنوان.</span></div><div class="gl" style="text-align:start;justify-items:start;animation:none"><b>🏢 3. اسم الجهة</b><span>الشركة أو المؤسسة التي توفّر البريد.</span></div></div></div></div>`;
+ let done=0;const up=()=>{const u=$('#un2').value,d=$('#dm').value;$('#as').innerHTML=`<span class="p1">${esc(u)||'…'}<small>اسم المستخدم</small></span><span class="p2">@<small>الرمز</small></span><span class="p3">${esc(d)||'؟'}<small>اسم الجهة</small></span>`;const r=[[u.length>0,'يوجد اسم مستخدم'],[!/\s/.test(u),'لا توجد مسافات'],[/^[a-zA-Z0-9._-]*$/.test(u),'أحرف إنجليزية وأرقام فقط'],[!!d,'يوجد اسم الجهة بعد @']];$('#ru').innerHTML=r.map(x=>`<li class="${x[0]?'y':''}">${x[1]}</li>`).join('');return r.every(x=>x[0])};
+ const ch=()=>{if(up()&&!done){done=1;confetti();toast('🎉 عنوان صحيح!')}};$('#un2').oninput=ch;$('#dm').onchange=ch;up()};
+LAB.insp=el=>{const M=[['👩‍🏫 المعلمة بدرية','badria@edu.moe.om','واجب الأسبوع: صمّموا شريحة عن كوكبكم المفضل',1],['🎁 جوائز مجانية!!!','win-prize@free-gifts.xyz','مبروك! فزت بهاتف، أرسل اسمك وعنوان بيتك الآن',0],['👦 صديقي خالد','khaled@edu.moe.om','هل أنهيت مشروع العرض التقديمي؟',1],['🏦 تحديث الحساب','security@acc0unt-check.co','حسابك سيُغلق! أدخل كلمة المرور من هذا الرابط',0],['❓ شخص مجهول','unknown123@mail.com','لا تخبر أحدًا، أرسل لي صورتك',0]];
+ el.innerHTML=`<p style="text-align:center;font-weight:800;margin-top:0">🕵️ أنت مفتش البريد! هل الرسالة آمنة أم خطيرة؟</p><div class="insp">${M.map((m,i)=>`<div class="msg" data-i="${i}"><div><b>${m[0]}</b><small>${m[1]}</small><div>${m[2]}</div></div><div class="ab"><button data-v="1">✅ آمنة</button><button data-v="0">⛔ خطيرة</button></div></div>`).join('')}</div><div class="fbk hide" id="if"></div>`;
+ const ans={};$$('.msg',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const r=+b.dataset.v===M[c.dataset.i][3];c.classList.remove('r','w');c.classList.add(r?'r':'w');ans[c.dataset.i]=r;if(!r)toast('فكّر مرة أخرى 🤔 انظر إلى العنوان والطلب');const f=$('#if');if(Object.keys(ans).length===M.length&&Object.values(ans).every(Boolean)){f.className='fbk r';f.textContent='🛡️ أحسنت يا مفتش! لا نفتح الرسائل الخطيرة ونخبر الكبار عنها.';confetti()}}))};
+LAB.mail=el=>{const me='student4@edu.moe.om';const ms={inbox:[{id:1,from:'المعلمة بدرية',addr:'badria@edu.moe.om',sub:'صورة رحلتنا إلى القلعة',body:'السلام عليكم يا أبطال،\nأرسلت لكم صورة من رحلتنا المدرسية إلى القلعة. احفظوا الصورة على حاسوبكم، وردّوا عليّ برسالة قصيرة عن أجمل ما رأيتموه.\nمع تحياتي',att:'fort',un:1},{id:2,from:'سارة',addr:'sarah@edu.moe.om',sub:'زيارتي إلى صلالة',body:'السلام عليكم، كيف حالك؟ قضيت إجازة ممتعة في صلالة. أراك الأسبوع القادم إن شاء الله.\nتحياتي، سارة',att:'sea',un:1}],sent:[],trash:[]};let box='inbox',open=null,att=null;
+ el.innerHTML=`<div class="mail"><div class="fold"><button class="new" id="nw">✉️ بريد جديد</button><button data-b="inbox">📥 الوارد <span id="cn"></span></button><button data-b="sent">➤ المرسلة</button><button data-b="trash">🗑️ المحذوفات</button></div><div class="list" id="ml"></div><div class="read" id="rd"></div></div><p style="text-align:center;color:var(--mute);font-weight:700">محاكي للتدريب فقط، لا تُرسل منه رسائل حقيقية. حسابك: <span dir="ltr">${me}</span></p>`;
+ const ck=ckl(el,[['r','افتح واقرأ رسالة'],['s','احفظ صورة مرفقة'],['y','رد على رسالة'],['n','أرسل رسالة جديدة'],['a','أرفق صورة']]);
+ const list=()=>{$$('.fold [data-b]',el).forEach(b=>b.classList.toggle('on',b.dataset.b===box));const u=ms.inbox.filter(m=>m.un).length;$('#cn').textContent=u?`(${u})`:'';const l=ms[box];
+  $('#ml').innerHTML=l.length?l.map(m=>`<button class="it ${m.un?'un':''} ${open===m?'on':''}" data-id="${m.id}">${box==='sent'?'إلى: '+esc(m.to):esc(m.from)}<small>${esc(m.sub)}${m.att?' · 📎':''}</small></button>`).join(''):'<div class="empty">لا توجد رسائل</div>';
+  $$('#ml .it').forEach(b=>b.onclick=()=>{open=l.find(m=>m.id==b.dataset.id);open.un=0;read();list();if(box==='inbox')ck('r')})};
+ const read=()=>{const m=open,r=$('#rd');if(!m){r.innerHTML='<div class="empty">📭 اختر رسالة لقراءتها</div>';return}
+  r.innerHTML=`<div class="acts">${box==='inbox'?'<button id="rp">↩️ رد (Reply)</button>':''}<button id="dl">🗑️ حذف</button></div><h3 id="rs2"></h3><div id="rf" style="color:var(--mute);font-weight:700"></div><div id="rb2" style="white-space:pre-line"></div>${m.att?`<div class="att">${SC[m.att]}<div><b>صورة.jpg</b><br><button class="btn" id="sv" style="margin-top:4px">💾 حفظ باسم (Save as)</button></div></div>`:''}`;
+  $('#rs2').textContent=m.sub;$('#rf').textContent=box==='sent'?'إلى: '+m.to:`من: ${m.from} <${m.addr}>`;$('#rb2').textContent=m.body;
+  const sv=$('#sv');sv&&(sv.onclick=()=>{toast('💾 حُفظت «صورة.jpg» في مجلد الصور');ck('s')});
+  $('#dl').onclick=()=>{ms[box]=ms[box].filter(x=>x!==m);if(box!=='trash')ms.trash.push(m);open=null;read();list();toast('🗑️ نُقلت الرسالة إلى المحذوفات')};
+  const rp=$('#rp');rp&&(rp.onclick=()=>comp({to:m.addr,sub:'رد: '+m.sub,rep:1}))};
+ const comp=(o={})=>{att=null;$('#rd').innerHTML=`<div class="comp"><h3>${o.rep?'↩️ الرد على الرسالة':'✉️ رسالة جديدة'}</h3><label>من<input class="ltr" value="${me}" disabled></label><label>إلى<input class="ltr" id="cto" placeholder="maryam@edu.moe.om" autocomplete="off"></label><label>الموضوع<input id="csb" autocomplete="off"></label><textarea id="cbd" rows="5" placeholder="السلام عليكم…" style="border:2px solid #e2e8f0;border-radius:12px;padding:8px"></textarea><div><b>📎 إرفاق صورة:</b><div class="attpick">${['opera','fort','palm','sea'].map(k=>`<button data-a="${k}">${SC[k]}</button>`).join('')}</div></div><div class="row"><button class="btn" id="sd">➤ إرسال (Send)</button><button class="btn alt" id="cx">إلغاء</button></div><div class="fbk hide" id="cf"></div></div>`;
+  $('#cto').value=o.to||'';$('#csb').value=o.sub||'';
+  $$('[data-a]',el).forEach(b=>b.onclick=()=>{const w=b.classList.contains('on');$$('[data-a]',el).forEach(x=>x.classList.remove('on'));att=w?null:b.dataset.a;if(!w)b.classList.add('on')});
+  $('#cx').onclick=()=>{open=null;read()};
+  $('#sd').onclick=()=>{const to=$('#cto').value.trim(),sb=$('#csb').value.trim(),bd=$('#cbd').value.trim(),f=$('#cf');const bad=t=>{f.className='fbk w';f.textContent=t};
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to))return bad('✋ اكتب عنوان البريد في خانة «إلى» بشكل صحيح، مثل maryam@edu.moe.om');if(!sb)return bad('✋ لا تنسَ كتابة الموضوع (Subject).');if(!bd)return bad('✋ اكتب نص الرسالة أولًا.');
+   ms.sent.unshift({id:Date.now(),to,sub:sb,body:bd,att});ck(o.rep?'y':'n');if(att)ck('a');toast('➤ تم إرسال الرسالة ✓');box='sent';open=ms.sent[0];list();read()}};
+ $('#nw').onclick=()=>comp();$$('.fold [data-b]',el).forEach(b=>b.onclick=()=>{box=b.dataset.b;open=null;list();read()});list();read()};
+
+/* ---------- router ---------- */
+const route=()=>{try{speechSynthesis.cancel()}catch(e){}$('#drawers').innerHTML='';const h=location.hash.slice(1);if(L[h])lesson(h);else hub()};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
