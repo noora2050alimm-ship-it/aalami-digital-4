@@ -359,6 +359,33 @@ kbd{background:#fff;border:2px solid #cbd5e1;border-bottom-width:4px;border-radi
 @media(max-width:620px){.fix{grid-template-columns:1fr}}
 </style>
 
+<style>
+.tool.home{background:var(--ac);color:#fff}
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:560px){.lvs{grid-template-columns:1fr}}
+.lvb{border:3px solid #e2e8f0;border-radius:22px;padding:14px;display:grid;justify-items:center;gap:2px;background:#fff;transition:.2s}
+.lvb i{font-style:normal;font-size:40px;line-height:1.1}.lvb b{font-size:19px}.lvb span{color:var(--mute);font-weight:700;font-size:14px}
+.lvb em{font-style:normal;color:#b45309;font-weight:800;font-size:14px}
+.lvb.l0{background:#f0fdf4}.lvb.l1{background:#fffbea}.lvb.l2{background:#eff6ff}
+.lvb.on{border-color:var(--ac);transform:translateY(-3px);box-shadow:0 10px 22px #0002}.lvb.ok{outline:3px solid #facc15}
+.chk{display:grid;gap:8px}.chk label{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--ok);flex:none}.chk label.d{background:#dcfce7}
+.wr{display:grid;gap:6px;margin-top:14px}.wr textarea,.mis textarea{border:2px solid #e2e8f0;border-radius:14px;padding:10px;width:100%;background:#fff}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto 18px}
+.mode button{border:3px solid #e2e8f0;background:#fff;border-radius:999px;font-weight:800;font-size:18px;min-height:52px}
+.mode button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.roles div{background:var(--ac2);border-radius:18px;padding:12px;text-align:center;display:grid;gap:2px}.roles i{font-style:normal;font-size:34px}.roles span{color:var(--mute);font-size:14px;font-weight:700}
+.timer{background:#1b2540;color:#fff;border-radius:22px;padding:14px;text-align:center;display:grid;gap:10px}
+.timer b{font-size:56px;font-family:"Baloo Bhaijaan 2";line-height:1;direction:ltr}.timer b.lo{color:#fb7185}
+.timer .ghost{color:var(--ink)}
+.gp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.gp button{border:2px solid var(--sunb);background:var(--sun);border-radius:16px;font-weight:800;display:grid;padding:8px}.gp small{color:#92400e}
+.qc.gen{background:linear-gradient(180deg,#f5f0ff,#fff);border-color:#ddd6fe}
+.mis{background:#f5f0ff;border:2px dashed #a78bfa;border-radius:20px;padding:14px;display:grid;gap:8px}.mis p{margin:0;font-weight:700}
+.cert{max-width:560px;margin:10px auto 0;background:#fffdf5;border:8px double #d4a017;border-radius:20px;padding:22px;text-align:center;display:grid;gap:4px;justify-items:center}
+.cert .ce{font-size:60px;line-height:1}.cert h2{font-size:34px;color:#7c3aed}.cert p{margin:0;font-weight:700}.cert b{font-size:28px;font-family:"Baloo Bhaijaan 2";color:var(--ac);border-bottom:2px dashed #d4a017;padding:0 20px}
+.cert .cs{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:10px;font-size:13px;font-weight:800;color:var(--mute);flex-wrap:wrap}
+</style>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -550,7 +577,7 @@ communicate:{u:3,n:'3.2',title:'التواصل عبر البريد الإلكت�
   ['💾','لحفظ صورة مرفقة على الحاسوب نختار:','To save an attached picture we choose:',[['Save as','حفظ باسم',1],['Delete','حذف',0],['Reply','رد',0]]]]},
  teach:{warm:['لو أردت أن تُري صديقك صورة من رحلتك وهو في مدينة أخرى، كيف ترسلها؟','ما الذي نكتبه على الظرف عند إرسال رسالة ورقية؟ وما الذي يقابله في البريد الإلكتروني؟'],chal:['قد ينسى بعض الطلاب كتابة الموضوع أو يكتبون العنوان بشكل غير صحيح؛ يتحقق محاكي البريد من ذلك ويُظهر تنبيهًا.','قد يخلط الطلاب بين «من» (From) و«إلى» (To).'],close:['ما خطوات إرسال رسالة بريد إلكتروني جديدة؟','كيف نرفق صورة؟','كيف نحفظ صورة وصلتنا في رسالة؟'],extra:'نشاط إثرائي من الكتاب: أرسل رسالة بريد إلكتروني إلى صديقك تخبره فيها عن مكان زرته، وأرفق صورة له.'}}
 };
-const SECS=[['🏠','الرئيسية'],['🧠','التعلم القبلي'],['🎯','أهداف الدرس'],['📖','المصطلحات'],['❤️','القيمة الوجدانية'],['🚀','التمهيد'],['📚','محتوى الدرس'],['📝','التقويم الختامي'],['🏆','التحدي'],['🎉','إعلان الفائز']];
+const SECS=[['🏠','الرئيسية'],['🧠','التعلم القبلي'],['🎯','أهداف الدرس'],['📖','المصطلحات'],['❤️','القيمة الوجدانية'],['🚀','التمهيد'],['📚','محتوى الدرس'],['🎨','تعلّم بالتمايز'],['🤝','فردي وتعاوني'],['📝','التقويم الختامي'],['🏆','التحدي'],['🎉','إعلان الفائز'],['🧠','تحدي العباقرة']];
 
 /* ---------- reward board ---------- */
 const GN=['المجموعة الأولى','المجموعة الثانية','المجموعة الثالثة','المجموعة الرابعة'];
@@ -586,29 +613,29 @@ function hub(){document.title='عالمي الرقمي – الصف الرابع
  <div class="units">${UNITS.map(u=>`<section class="${u.t}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length} دروس</small></div><div class="grid">${u.lessons.map(l=>{
   const im=`<div class="im" style="background-image:url(${u.cover})"><span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
   if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
-  return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
+  return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
  <p class="credit">إعداد: ${BY} · مديرة المدرسة: أ. منى الراسبية · مدرسة رياض الشرقية للصفوف 1-4 – جنوب الشرقية</p>`;
  $$('.lc em').forEach(e=>e.style.fontStyle='normal');$('#rb').onclick=board;scrollTo(0,0)}
 
 /* ---------- lesson ---------- */
 let D,K,sec=0;
 function lesson(id){D=L[id];K=id;sec=0;const u=UNITS[D.u-1];document.title=D.title+' – الدرس '+D.n;
- $('#app').innerHTML=`<div class="${u.t}"><header class="lh"><div class="in"><button class="rwd" id="rb">⭐ لوحة التعزيز</button><nav class="nav" id="nav">${SECS.map((s,i)=>`<button data-s="${i}">${s[0]} ${s[1]}</button>`).join('')}</nav><button class="tool" id="gd" title="دليل المعلم">📘</button><a class="tool" href="#" title="كل الدروس">🏠</a></div><div class="prog"><i id="pr"></i></div></header>
+ $('#app').innerHTML=`<div class="${u.t}"><header class="lh"><div class="in"><button class="rwd" id="rb">⭐ لوحة التعزيز</button><nav class="nav" id="nav">${SECS.map((s,i)=>`<button data-s="${i}">${s[0]} ${s[1]}</button>`).join('')}</nav><button class="tool" id="gd" title="دليل المعلم">📘</button><a class="tool home" href="#">🏠 كل الدروس</a></div><div class="prog"><i id="pr"></i></div></header>
  <main class="ls" id="main"></main>
  <footer class="lf"><div class="in"><button class="prev" id="pv">‹ السابق</button><div class="mid"><small>المرحلة</small><b id="ct"></b><small class="by">إعداد: ${BY}</small></div><button class="next" id="nx">التالي ›</button></div></footer></div>`;
  $('#rb').onclick=board;$('#gd').onclick=()=>guide(D);
  $$('#nav button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
  $('#pv').onclick=()=>go(sec-1);$('#nx').onclick=()=>go(sec+1);
  go(0)}
-function go(i){if(i<0||i>9)return;sec=i;$$('#nav button').forEach((b,j)=>b.classList.toggle('on',j===i));const on=$(`#nav [data-s="${i}"]`);on&&on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
- $('#ct').textContent=`${i+1} من 10`;$('#pr').style.width=((i+1)*10)+'%';$('#pv').disabled=i===0;$('#nx').disabled=i===9;
+function go(i){if(i<0||i>12)return;sec=i;$$('#nav button').forEach((b,j)=>b.classList.toggle('on',j===i));const on=$(`#nav [data-s="${i}"]`);on&&on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ $('#ct').textContent=`${i+1} من 13`;$('#pr').style.width=((i+1)/13*100)+'%';$('#pv').disabled=i===0;$('#nx').disabled=i===12;
  const m=$('#main');m.innerHTML=`<section class="st">${R[i]()}</section>`;(I[i]||(()=>{}))(m);scrollTo({top:0})}
 
 const R=[],I=[];
 /* 0 cover */
 R[0]=()=>{const u=UNITS[D.u-1];return `<div class="cover"><div class="frame"><img src="${u.cover}" alt=""><div class="ttl"><span class="num">الدرس ${D.n}</span><h1>${D.title}</h1></div></div>
  <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مديرة المدرسة: أ. منى الراسبية</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span></div>
- <button class="big g" id="st">🚀 ابدأ رحلة التعلم</button></div>`};
+ <button class="big g" id="st">🚀 ابدأ رحلة التعلم</button><a class="ghost" href="#" style="text-decoration:none;display:inline-flex;align-items:center">↩ العودة إلى كل الدروس</a></div>`};
 I[0]=m=>$('#st',m).onclick=()=>go(1);
 /* 1 prior: memory game */
 R[1]=()=>`<h1>${D.prior.t} 🧠</h1><p class="sub">${D.prior.s}</p><div class="card"><h3 style="text-align:center;color:var(--ac);margin-bottom:10px">🎮 لعبة الأزواج: اقلب بطاقتين متطابقتين</h3><div class="mstat"><span class="pill g" id="mv">المحاولات: 0</span><span class="pill y" id="mp">الأزواج: 0 / ${D.prior.pairs.length}</span><button class="ghost" id="mr">🔄 العب من جديد</button></div><div class="mem" id="mem"></div></div><div class="center"><button class="big" id="dn">✅ أنهيت المراجعة</button></div>`;
@@ -630,7 +657,7 @@ I[5]=m=>{$$('.ic',m).forEach(c=>{const C=D.intro.cards[c.dataset.c];$$('.tile',c
 /* 6 content */
 let stn=0;
 R[6]=()=>`<h1>محتوى الدرس 📚</h1><p class="sub">تنقّل بين المحطات، وجرّب بنفسك في محطات 🧪</p><div class="sts" id="sts">${D.stations.map((s,i)=>`<button data-i="${i}" class="${typeof s[2]==='string'?'lab':''}">${s[0]} المحطة ${i+1}</button>`).join('')}</div><div class="card sp" id="sp"></div><div class="sn"><button class="ghost" id="sb">‹ المحطة السابقة</button><button class="big" style="min-height:44px;font-size:16px;padding:6px 20px" id="sf">المحطة التالية ›</button></div>`;
-I[6]=m=>{stn=0;const seen=new Set();const show=i=>{stn=i;seen.add(i);const s=D.stations[i];$$('#sts button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('seen',seen.has(j))});$('#sb').disabled=i===0;$('#sf').textContent=i===D.stations.length-1?'إلى التقويم الختامي ›':'المحطة التالية ›';
+I[6]=m=>{stn=0;const seen=new Set();const show=i=>{stn=i;seen.add(i);const s=D.stations[i];$$('#sts button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('seen',seen.has(j))});$('#sb').disabled=i===0;$('#sf').textContent=i===D.stations.length-1?'إلى التعلّم بالتمايز ›':'المحطة التالية ›';
   const sp=$('#sp');if(typeof s[2]==='number'){sp.innerHTML=`<h2>${s[0]} ${s[1]}</h2><div class="pg"><img src="${pg(s[2])}" alt="صفحة الكتاب: ${s[1]}"><button class="zm">🔍 تكبير</button></div>`;const open=()=>{const v=document.createElement('div');v.className='viewer';v.innerHTML=`<button>✕ إغلاق</button><img src="${pg(s[2])}" alt="">`;v.onclick=e=>{if(e.target.tagName!=='IMG')v.remove()};document.body.append(v)};$('img',sp).onclick=open;$('.zm',sp).onclick=open}
   else{sp.innerHTML=`<h2>${s[0]} ${s[1]}</h2><div id="lab"></div>`;LAB[s[2]]($('#lab'))}
   const b=$(`#sts [data-i="${i}"]`);b&&b.scrollIntoView({block:'nearest',inline:'nearest'})};
@@ -638,22 +665,22 @@ I[6]=m=>{stn=0;const seen=new Set();const show=i=>{stn=i;seen.add(i);const s=D.s
 /* 7 race */
 R[7]=()=>{const r=D.race;return `<h1>🏆 ${r.t}</h1><div class="track" id="tk">${r.m.map((e,i)=>`<span class="m" data-m="${i}">${e}</span>`).join('')}<span class="m" data-m="${r.m.length}">🏆</span><span class="runner" id="rn">🏃</span></div><div id="rq"></div>`};
 I[7]=m=>{const r=D.race;let k=0;const tk=$('#tk'),rn=$('#rn');const place=()=>{const ms=$$('.m',tk),t=ms[Math.min(k,ms.length-1)];const tr=tk.getBoundingClientRect(),mr=t.getBoundingClientRect();rn.style.insetInlineStart=(tr.right-mr.right+mr.width/2-20)+'px';ms.forEach((x,j)=>x.classList.toggle('d',j<k))};
- const ask=()=>{place();if(k>=r.q.length){$('#rq').innerHTML=`<div class="qc res"><div class="big2">🏆</div><b>وصلت إلى خط النهاية!</b><p style="margin:0;font-weight:700">أنت بطل ${D.short} 🌟</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 السباق من جديد</button><button class="big" id="tc" style="min-height:44px;font-size:16px">إلى التحدي ›</button></div></div>`;confetti();$('#ag').onclick=()=>{k=0;ask()};$('#tc').onclick=()=>go(8);return}
+ const ask=()=>{place();if(k>=r.q.length){$('#rq').innerHTML=`<div class="qc res"><div class="big2">🏆</div><b>وصلت إلى خط النهاية!</b><p style="margin:0;font-weight:700">أنت بطل ${D.short} 🌟</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 السباق من جديد</button><button class="big" id="tc" style="min-height:44px;font-size:16px">إلى التحدي ›</button></div></div>`;confetti();$('#ag').onclick=()=>{k=0;ask()};$('#tc').onclick=()=>go(10);return}
   const q=r.q[k];$('#rq').innerHTML=`<div class="qc"><div class="lv">المرحلة ${k+1} من ${r.q.length}</div><h3>${q[0]}</h3><div class="en">${q[1]}</div><div class="bo">${shuffle(q[2]).map(o=>`<button data-r="${o[2]}"><span dir="ltr">${o[0]}</span>${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}</div></div>`;
   $$('#rq .bo button').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){b.classList.add('r');k++;setTimeout(ask,650)}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w');toast('حاول مرة أخرى 💪')}})};
  requestAnimationFrame(ask);addEventListener('resize',place)};
 /* 8 challenge */
 R[8]=()=>`<h1>🏆 ${D.chal.t}</h1><div class="dots" id="dt">${D.chal.q.map(()=>'<i></i>').join('')}</div><p class="sub" id="qn"></p><div id="cq"></div>`;
 I[8]=m=>{const Q=D.chal.q;let k=0,sc=0;const ask=()=>{$$('#dt i').forEach((d,j)=>{d.className=j<k?'d':j===k?'c':''});
- if(k>=Q.length){$('#qn').textContent='';const st=sc===Q.length?3:sc>=Q.length-2?2:1;$('#cq').innerHTML=`<div class="qc res"><div class="big2">${'⭐'.repeat(st)}</div><b>${sc} / ${Q.length}</b><p style="margin:0;font-weight:800">${st===3?'ممتاز! أنت بطل التقنية 👑':st===2?'أحسنت! راجع ما أخطأت فيه 👍':'لا بأس، حاول مرة أخرى 💪'}</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 أعد التحدي</button><button class="big" id="wn" style="min-height:44px;font-size:16px">🎉 إعلان الفائز ›</button></div></div>`;if(st===3)confetti();$('#ag').onclick=()=>{k=0;sc=0;ask()};$('#wn').onclick=()=>go(9);return}
+ if(k>=Q.length){$('#qn').textContent='';const st=sc===Q.length?3:sc>=Q.length-2?2:1;$('#cq').innerHTML=`<div class="qc res"><div class="big2">${'⭐'.repeat(st)}</div><b>${sc} / ${Q.length}</b><p style="margin:0;font-weight:800">${st===3?'ممتاز! أنت بطل التقنية 👑':st===2?'أحسنت! راجع ما أخطأت فيه 👍':'لا بأس، حاول مرة أخرى 💪'}</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 أعد التحدي</button><button class="big" id="wn" style="min-height:44px;font-size:16px">🎉 إعلان الفائز ›</button></div></div>`;if(st===3)confetti();$('#ag').onclick=()=>{k=0;sc=0;ask()};$('#wn').onclick=()=>go(11);return}
  const q=Q[k];$('#qn').textContent=`السؤال ${k+1} من ${Q.length}`;$('#cq').innerHTML=`<div class="qc"><div class="e">${q[0]}</div><h3>${q[1]}</h3><div class="en">${q[2]}</div><div class="bo">${q[3].map(o=>`<button data-r="${o[2]}"><span dir="ltr">${o[0]}</span><small>${o[1]}</small></button>`).join('')}</div></div>`;
  $$('#cq .bo button').forEach(b=>b.onclick=()=>{if($('#cq .bo').dataset.done)return;$('#cq .bo').dataset.done=1;const r=b.dataset.r==='1';if(r)sc++;b.classList.add(r?'r':'w');if(!r)$('#cq [data-r="1"]').classList.add('r');setTimeout(()=>{k++;ask()},r?800:1500)})};ask()};
 /* 9 winner */
 R[9]=()=>{const mx=Math.max(...RB.p);const w=RB.p.indexOf(mx);const ties=RB.p.filter(p=>p===mx).length;const name=mx===0?'لم تُسجَّل نقاط بعد':ties>1?RB.p.map((p,i)=>p===mx?GN[i]:null).filter(Boolean).join(' و'):GN[w];
  return `<h1>🏆 المجموعة الفائزة – أبطال التقنية</h1><p class="sub">حسب نقاط لوحة التعزيز</p><div class="win"><div class="tr">🏆</div><h2>${name}</h2><div class="pt">⭐ ${mx} نقطة</div><div style="font-weight:800;color:#475569">👑 أبطال التقنية</div><p style="margin:4px 0 0;font-weight:800">${mx?'مبارك! أنتم أبطال التقنية لهذا اليوم 🌟':'أضيفي النقاط من لوحة التعزيز ⭐ ثم عودي إلى هنا'}</p></div>
  <div class="rank">${RB.p.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]).map(([p,i])=>`<div><b>${GN[i]}</b><span><i style="width:${mx?p/mx*100:0}%"></i></span><b>${p}</b></div>`).join('')}</div>
- <div class="center"><button class="ghost" id="ob">⭐ فتح لوحة التعزيز</button><a class="big" href="#" style="text-decoration:none;display:inline-flex;align-items:center">🏠 كل الدروس</a></div>`};
-I[9]=m=>{if(Math.max(...RB.p)>0)confetti();$('#ob',m).onclick=board};
+ <div class="center"><button class="ghost" id="ob">⭐ فتح لوحة التعزيز</button><button class="big" id="tg">🧠 تحدي العباقرة ›</button></div>`};
+I[9]=m=>{if(Math.max(...RB.p)>0)confetti();$('#ob',m).onclick=board;$('#tg',m).onclick=()=>go(12)};
 
 /* ---------- labs ---------- */
 const LAB={};
@@ -746,6 +773,88 @@ LAB.mail=el=>{const me='student4@edu.moe.om';const ms={inbox:[{id:1,from:'الم
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to))return bad('✋ اكتب عنوان البريد في خانة «إلى» بشكل صحيح، مثل maryam@edu.moe.om');if(!sb)return bad('✋ لا تنسَ كتابة الموضوع (Subject).');if(!bd)return bad('✋ اكتب نص الرسالة أولًا.');
    ms.sent.unshift({id:Date.now(),to,sub:sb,body:bd,att});ck(o.rep?'y':'n');if(att)ck('a');toast('➤ تم إرسال الرسالة ✓');box='sent';open=ms.sent[0];list();read()}};
  $('#nw').onclick=()=>comp();$$('.fold [data-b]',el).forEach(b=>b.onclick=()=>{box=b.dataset.b;open=null;list();read()});list();read()};
+
+/* ---------- new: differentiation, individual/cooperative, geniuses ---------- */
+const X={
+effects:{
+ tam:[{lv:'🌱',n:'مستوى أساسي',k:'mcq',d:[['أي أداة تغيّر ألوان الصورة بنقرة واحدة؟',['عوامل التصفية','الماسح الضوئي','السماعات'],0],['الصورة الداكنة نحسّنها بزيادة…',['الإضاءة','الحجم','الصوت'],0],['الماسح الضوئي يحوّل الرسمة الورقية إلى…',['صورة رقمية','مقطع صوتي','فيديو'],0]]},
+  {lv:'🌿',n:'مستوى متوسط',k:'order',t:'رتّب خطوات المسح الضوئي',d:['افتح تطبيق Windows Scan','اختر نوع الملف JPEG','انقر «معاينة»','انقر «مسح»']},
+  {lv:'🌳',n:'مستوى متقدم',k:'task',t:'صوّر شيئًا في صفك أو استخدم صورة المختبر (المحطة 4)، ثم:',d:['طبّق عامل تصفية مناسبًا','اضبط الإضاءة واللون','قارن قبل وبعد','احفظ نسخة'],q:'لماذا اخترت هذا التأثير؟'}],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «مختبر الصور» (المحطة 4)','حوّل صورة القلعة إلى صورة «قديمة»','زِد الإضاءة قليلًا','قارن قبل وبعد واحفظ نسخة']},
+ team:{t:'معرض صور المجموعة',d:'يختار كل عضو صورة، وتطبّق المجموعة تأثيرًا مختلفًا على كل صورة، ثم يعرض المتحدث أجمل صورة ويشرح التأثير المستخدم.'},
+ gen:{q:[['🌃','صورة ليلية داكنة وألوانها باهتة. ما أفضل تعديل؟',['أزيد الإضاءة ثم أزيد اللون','أطبّق أبيض وأسود فقط','أحذف الصورة'],0],['📄','لماذا نختار «حفظ كنسخة» بدل «حفظ»؟',['لنحتفظ بالصورة الأصلية دون تغيير','لأنه أسرع','لتصغير الصورة'],0],['🖨️','تريد مريم مسح 3 رسومات. كم مرة تضغط «مسح»؟',['3 مرات، مرة لكل رسمة','مرة واحدة','لا تحتاج'],0]],m:'ما الفرق بين «الإضاءة» و«التباين»؟ جرّب كلًّا منهما في مختبر الصور، واكتب ملاحظتك.'}},
+video:{
+ tam:[{lv:'🌱',n:'مستوى أساسي',k:'mcq',d:[['أين نرتّب الصور في الفيديو؟',['لوحة القصة','علبة الوارد','سلة المحذوفات'],0],['لشرح موضوع الفيديو نضيف…',['نصًا','صمتًا','شاشة سوداء'],0],['لحفظ الفيديو النهائي نختار…',['تصدير','حذف','تراجع'],0]]},
+  {lv:'🌿',n:'مستوى متوسط',k:'order',t:'رتّب خطوات إنشاء الفيديو',d:['افتح تطبيق الصور القديم','أنشئ مشروع فيديو جديدًا','أضف الصور إلى لوحة القصة','أضف النص والحركة والتأثيرات','أضف الموسيقى الخلفية','صدّر الفيديو']},
+  {lv:'🌳',n:'مستوى متقدم',k:'task',t:'خطّط لفيلم من 4 صور عنوانه «مدرستي نظيفة»:',d:['اختر 4 صور','اكتب نصًا لكل صورة','اختر حركة لكل صورة','ضع تأثيرًا ثلاثي الأبعاد على صورة واحدة','نفّذه في محطة «اصنع فيلمك»'],q:'اكتب نصوص الصور الأربع:'}],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «اصنع فيلمك»','أضف 3 صور إلى لوحة القصة','اكتب نصًا لكل صورة','ضع تأثيرًا ثلاثي الأبعاد على صورة واحدة فقط','شغّل الفيلم ثم صدّره']},
+ team:{t:'فيلم المجموعة التوعوي «بيئتي نظيفة»',d:'القائد يوزّع الصور، والكاتب يكتب النصوص، والمصمم يختار الحركة والتأثيرات، والمتحدث يقدّم الفيلم للصف.'},
+ gen:{q:[['⏱️','فيلمك فيه 5 صور، ومدة كل صورة 3 ثوانٍ. كم مدة الفيلم؟',['15 ثانية','8 ثوانٍ','5 ثوانٍ'],0],['🌟','لماذا لا نضع تأثيرًا ثلاثي الأبعاد على كل الصور؟',['حتى لا يتشتت المشاهد','لأنه ممنوع','لأنه يحذف الصور'],0],['📺','ستعرض فيلمك على شاشة كبيرة. أي جودة تختار؟',['عالية 1080p','منخفضة 540p','لا يهم'],0]],m:'ابحث مع والديك أو معلمتك عن موقع يقدّم موسيقى مجانية مسموحًا باستخدامها، واقترح موسيقى مناسبة لفيلمك.'}},
+images:{
+ tam:[{lv:'🌱',n:'مستوى أساسي',k:'mcq',d:[['ندرج صورة من تبويب…',['إدراج','تصميم','عرض'],0],['نغيّر حجم الصورة دون تشويه بسحب…',['مقبض الزاوية','مقبض الجانب','النص'],0],['الإطار الأبيض حول الصورة من…',['أنماط الصور','WordArt','الخط'],0]]},
+  {lv:'🌿',n:'مستوى متوسط',k:'order',t:'رتّب خطوات إدراج صورة',d:['افتح العرض التقديمي','حدّد الشريحة','انقر تبويب «إدراج»','انقر «صور» ثم «هذا الجهاز»','اختر الصورة وانقر «إدراج»']},
+  {lv:'🌳',n:'مستوى متقدم',k:'task',t:'صمّم شريحة عن كوكبك المفضل:',d:['عنوان بنمط WordArt','نص قصير من سطرين','صورة مناسبة بحجم مناسب','نمط صورة (بيضاوي أو إطار أبيض)'],q:'اكتب النص الذي وضعته في شريحتك:'}],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «صمّم شريحتك»','أدرج صورة زحل','صغّر حجمها لتناسب النص','جرّب نمطين واختر الأجمل','جمّل العنوان بـ WordArt']},
+ team:{t:'عرض «كواكب مجموعتنا»',d:'يصمّم كل عضو شريحة لكوكب، وتتفق المجموعة على نمط صور واحد لكل الشرائح، ثم يعرض المتحدث الشرائح.'},
+ gen:{q:[['😵','سحبت الصورة من مقبض الجانب فصارت ممطوطة. ما الحل؟',['أتراجع ثم أسحب من مقبض الزاوية','أحذف الشريحة','أغيّر الخط'],0],['🔍','لماذا لا يظهر تبويب «تنسيق الصورة»؟',['لأن الصورة غير محددة','لأن البرنامج مغلق','لأن النص طويل'],0],['🖼️','أفضل مكان للصورة في الشريحة:',['بجانب النص دون أن تغطيه','فوق النص','خارج الشريحة'],0]],m:'اكتشف بنفسك: جرّب في PowerPoint أداة «إزالة الخلفية» (Remove Background) على صورة، واكتب ماذا حدث.'}},
+transitions:{
+ tam:[{lv:'🌱',n:'مستوى أساسي',k:'mcq',d:[['التأثير الذي يحدث بين الشرائح هو…',['الانتقالي','الحركي','WordArt'],0],['التأثير الذي يظهر على النص داخل الشريحة هو…',['الحركي','الانتقالي','الإدراج'],0],['لتشغيل العرض نضغط…',['F5','Esc','Backspace'],0]]},
+  {lv:'🌿',n:'مستوى متوسط',k:'order',t:'رتّب خطوات تطبيق تأثير انتقالي',d:['حدّد الشريحة','افتح تبويب الانتقالات (Transitions)','اختر التأثير','انقر «معاينة»']},
+  {lv:'🌳',n:'مستوى متقدم',k:'task',t:'جهّز عرضًا من 3 شرائح، ثم:',d:['طبّق انتقالًا واحدًا على كل الشرائح','طبّق حركة على عنوان كل شريحة','قدّمه أمام زميلك بـ F5 وEnter وEsc','اطلب من زميلك نصيحة'],q:'ما النصيحة التي قدّمها لك زميلك؟'}],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «حرّك عرضك»','أعد ترتيب الشرائح','طبّق تأثيرًا انتقاليًا وحركيًا','قدّم العرض واستخدم المفاتيح','صحّح الشريحة في محطة «صحّح الشريحة»']},
+ team:{t:'تحدي المقدّم الجيد',d:'تقدّم كل مجموعة عرضها في دقيقتين؛ يقدّم المتحدث، ويقيّم الباقون: ابتسامة، صوت واضح، نظر إلى الجمهور، نص قليل.'},
+ gen:{q:[['🤯','عرضك فيه 10 شرائح، ولكل شريحة 5 حركات. ما رأيك؟',['كثيرة؛ الأفضل حركات قليلة','ممتاز','يجب زيادتها'],0],['⌨️','أنت في الشريحة 3 وضغطت Backspace مرتين. أين أصبحت؟',['الشريحة 1','الشريحة 5','الشريحة 2'],0],['📃','زميلك يقرأ كل الكلام من الشاشة. ماذا تنصحه؟',['يكتب نقاطًا قصيرة ويتحدث بأسلوبه','يكبّر الخط','يقرأ أسرع'],0]],m:'اكتشف: ما فائدة «ملاحظات المتحدث» (Speaker Notes) في PowerPoint؟ جرّب كتابة ملاحظة لشريحتك.'}},
+email:{
+ tam:[{lv:'🌱',n:'مستوى أساسي',k:'mcq',d:[['الرمز الموجود في كل عنوان بريد هو…',['@','#','&'],0],['الرسالة الإعلانية غير المرغوب فيها…',['رسالة عشوائية','رسالة من المعلمة','رد'],0],['الرسالة التي تحاول سرقة معلوماتك…',['رسالة احتيالية','رسالة صديق','رسالة رسمية'],0]]},
+  {lv:'🌿',n:'مستوى متوسط',k:'order',t:'رتّب أجزاء الرسالة المهذّبة',d:['التحية','نص الرسالة','عبارة ختامية','اسمك']},
+  {lv:'🌳',n:'مستوى متقدم',k:'task',t:'صمّم ملصقًا صغيرًا لصفك عن البريد الآمن:',d:['اكتب 3 قواعد للاستخدام الآمن','ارسم أيقونة لكل قاعدة','أضف عنوانًا جذابًا','علّقه في الصف'],q:'اكتب القواعد الثلاث:'}],
+ solo:{t:'مهمتي الفردية',d:['ابنِ عنوان بريد صحيحًا في محطة «ابنِ عنوانك»','صنّف الرسائل الخمس في «مفتش البريد»','اكتب عبارة ختامية مهذبة','اذكر معلومة شخصية لا تشاركها أبدًا']},
+ team:{t:'مجلس الأمان الرقمي',d:'تكتب المجموعة 3 رسائل (واحدة آمنة واثنتين خطيرتين)، وتتحدى مجموعة أخرى أن تكتشف الرسائل الخطيرة وتشرح السبب.'},
+ gen:{q:[['🔎','أي عنوان فيه خطأ؟',['ali @edu.moe.om','ali@edu.moe.om','ali.s@edu.moe.om'],0],['🎣','رسالة من «Bank-0man.com» تطلب رقمك السري. ما الدليل على أنها احتيالية؟',['الاسم فيه صفر بدل حرف O، وتطلب الرقم السري','لأنها قصيرة','لأنها بالعربية'],0],['👤','لماذا يكون اسم المستخدم فريدًا عند الجهة نفسها؟',['حتى لا يتكرر عنوانان متشابهان','ليكون طويلًا','لا سبب'],0]],m:'اسأل أحد والديك: كيف يحمي بريده الإلكتروني؟ واكتب نصيحتين تعلمتهما منه.'}},
+communicate:{
+ tam:[{lv:'🌱',n:'مستوى أساسي',k:'mcq',d:[['نكتب عنوان المستلم في خانة…',['إلى','الموضوع','من'],0],['نرفق صورة بزر…',['إرفاق','حذف','رد'],0],['الرسائل التي تصلنا نجدها في…',['علبة الوارد','المحذوفات','المرسلة'],0]]},
+  {lv:'🌿',n:'مستوى متوسط',k:'order',t:'رتّب خطوات إرسال رسالة جديدة',d:['افتح تطبيق البريد','انقر «بريد جديد»','اكتب العنوان في «إلى»','اكتب الموضوع','اكتب نص الرسالة','انقر «إرسال»']},
+  {lv:'🌳',n:'مستوى متقدم',k:'task',t:'اكتب رسالة لصديقك عن مكان زرته في عُمان:',d:['موضوع واضح','تحية','3 جمل عن المكان','عبارة ختامية','صورة مرفقة (جرّب في تطبيق البريد)'],q:'اكتب رسالتك هنا:'}],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «تطبيق البريد»','اقرأ رسالة المعلمة','احفظ الصورة المرفقة','رد على المعلمة برسالة قصيرة','أرسل رسالة جديدة مع صورة مرفقة']},
+ team:{t:'سلسلة البريد',d:'العضو الأول يرسل رسالة، والثاني يرد عليها، والثالث يرفق صورة، والرابع يحفظ الصورة ويقرأ الرسائل كاملة للصف.'},
+ gen:{q:[['📎','أرسلت رسالة ونسيت المرفق. ما الحل الأفضل؟',['أرسل رسالة جديدة فيها المرفق','لا أفعل شيئًا','أحذف بريدي'],0],['↩️','وصلتك رسالة موضوعها «رد: زيارتي إلى صلالة». ماذا تعني «رد:»؟',['أنها رد على رسالة سابقة','أنها خطيرة','أنها محذوفة'],0],['🐘','تريد إرسال صورة كبيرة جدًا. ماذا قد يحدث؟',['قد تُرفض لأن حجمها كبير','تصل أسرع','تتحول إلى صوت'],0]],m:'اكتشف: ما فائدة خانة «نسخة» (Cc) في الرسالة؟ ابحث مع والديك أو اسأل معلمتك.'}}
+};
+const ROLES=[['🧭','قائد المجموعة','ينظّم العمل ويوزّع المهام'],['✍️','الكاتب','يكتب الأفكار والإجابات'],['🎨','المصمم','يهتم بالشكل والتنفيذ على الحاسوب'],['🎤','المتحدث','يعرض عمل المجموعة على الصف']];
+const steps=(a,id)=>`<div class="chk" id="${id}">${a.map((s,i)=>`<label><input type="checkbox"><span>${i+1}. ${s}</span></label>`).join('')}</div>`;
+const chkInit=(el,msg)=>{const bs=$$('input',el);bs.forEach(b=>b.onchange=()=>{b.parentNode.classList.toggle('d',b.checked);if(bs.every(x=>x.checked)){confetti();toast(msg)}})};
+/* 7 differentiation */
+const RT=()=>`<h1>تعلّم بالتمايز 🎨</h1><p class="sub">اختر المستوى الذي يناسبك، وانتقل للمستوى الأعلى متى ما استطعت!</p>
+ <div class="lvs">${X[K].tam.map((l,i)=>`<button class="lvb l${i}" data-l="${i}"><i>${l.lv}</i><b>${l.n}</b><span>${['تذكّر وتعرّف','افهم ورتّب','طبّق وأبدع'][i]}</span><em class="hide">⭐ أنجزته</em></button>`).join('')}</div><div id="lvp"></div>`;
+const IT=m=>{const T=X[K].tam;const done=lv=>{const b=$(`.lvb[data-l="${lv}"]`);b.classList.add('ok');$('em',b).classList.remove('hide');confetti();toast(lv<2?'أحسنت! جرّب المستوى التالي 💪':'رائع! أنجزت المستوى المتقدم 🌳')};
+ const open=i=>{$$('.lvb').forEach(b=>b.classList.toggle('on',+b.dataset.l===i));const L2=T[i],p=$('#lvp');
+  if(L2.k==='mcq'){p.innerHTML=`<div class="card stack">${L2.d.map((q,j)=>`<div data-q="${j}"><p class="qs" style="text-align:start;margin-bottom:8px">${j+1}. ${q[0]}</p><div class="tiles" style="justify-content:flex-start">${q[1].map((o,k)=>`<button class="tile" style="width:auto;padding:8px 16px" data-k="${k}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;let got=new Set();
+   $$('[data-q]',p).forEach(d=>$$('.tile',d).forEach(b=>b.onclick=()=>{const q=L2.d[d.dataset.q];const r=+b.dataset.k===q[2];$$('.tile',d).forEach(x=>x.classList.remove('r','w'));b.classList.add(r?'r':'w');if(r){got.add(d.dataset.q);if(got.size===L2.d.length)done(i)}}))}
+  if(L2.k==='order'){const sh=shuffle(L2.d.map((t,j)=>[t,j]));p.innerHTML=`<div class="card"><p class="qs">${L2.t}: انقر الخطوات بالترتيب 👇</p><div class="steps" id="os">${sh.map(s=>`<button data-j="${s[1]}">${s[0]}</button>`).join('')}</div><div class="center" style="margin-top:10px"><button class="ghost" id="orr">🔄 من جديد</button></div></div>`;let k=0;
+   $$('#os button').forEach(b=>b.onclick=()=>{if(+b.dataset.j===k){b.classList.add('r');b.disabled=true;b.textContent=(k+1)+'. '+b.textContent;k++;if(k===L2.d.length)done(i)}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w')}});$('#orr').onclick=()=>open(i)}
+  if(L2.k==='task'){p.innerHTML=`<div class="card"><p class="qs" style="text-align:start">${L2.t}</p>${steps(L2.d,'tk')}<label class="wr"><b>${L2.q}</b><textarea id="tw" rows="3" placeholder="اكتب هنا…"></textarea></label><div class="center"><button class="big" id="tdn">✅ أنجزت المهمة</button></div></div>`;chkInit($('#tk'),'أنجزت كل الخطوات 👏');$('#tdn').onclick=()=>{if($$('#tk input').some(x=>!x.checked)){toast('أكمل كل الخطوات أولًا ✋');return}done(i)}}
+ };$$('.lvb').forEach(b=>b.onclick=()=>open(+b.dataset.l));open(0)};
+/* 8 individual / cooperative */
+const RC=()=>`<h1>تعلّم فردي أو تعاوني 🤝</h1><p class="sub">اختاري طريقة التعلّم المناسبة للحصة</p><div class="mode"><button data-m="0" class="on">👤 تعلّم فردي</button><button data-m="1">👥 تعلّم تعاوني</button></div><div id="mdp"></div>`;
+const IC=m=>{const x=X[K];let tm,left=0;const show=i=>{clearInterval(tm);$$('.mode button').forEach(b=>b.classList.toggle('on',+b.dataset.m===i));const p=$('#mdp');
+ if(!i){p.innerHTML=`<div class="card"><h3 style="color:var(--ac);text-align:center">👤 ${x.solo.t}</h3>${steps(x.solo.d,'so')}<p class="qs" style="margin-top:16px">كيف كان أدائي؟</p><div class="tiles" id="self">${[['😀','ممتاز'],['🙂','جيد'],['😐','أحتاج مساعدة']].map(f=>`<button class="tile"><i>${f[0]}</i>${f[1]}</button>`).join('')}</div></div>`;chkInit($('#so'),'أحسنت! أنجزت مهمتك الفردية 🌟');$$('#self .tile').forEach(b=>b.onclick=()=>{$$('#self .tile').forEach(t=>t.classList.remove('r'));b.classList.add('r');toast(b.textContent.includes('مساعدة')?'ارفع يدك وستساعدك المعلمة 🙋':'رائع! استمر 💪')});return}
+ p.innerHTML=`<div class="card"><h3 style="color:var(--ac);text-align:center">👥 ${x.team.t}</h3><p style="text-align:center;font-weight:700;font-size:18px">${x.team.d}</p><div class="roles">${ROLES.map(r=>`<div><i>${r[0]}</i><b>${r[1]}</b><span>${r[2]}</span></div>`).join('')}</div>
+  <div class="timer"><b id="tv">05:00</b><div class="row" style="justify-content:center">${[3,5,10].map(n=>`<button class="ghost" data-t="${n}">${n} دقائق</button>`).join('')}<button class="btn" id="tgo">▶ ابدأ</button><button class="btn alt" id="tst">⏸ إيقاف</button></div></div>
+  <p class="qs" style="margin-top:14px">أنهت المجموعة المهمة؟ أعطوها نقطة ⭐</p><div class="gp">${GN.map((g,j)=>`<button data-g="${j}">${g}<small>+1 إنجاز المهمة</small></button>`).join('')}</div></div>`;
+ left=300;const fmt=()=>{$('#tv').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('#tv').classList.toggle('lo',left<=30)};fmt();
+ $$('[data-t]',p).forEach(b=>b.onclick=()=>{clearInterval(tm);left=+b.dataset.t*60;fmt()});
+ $('#tgo').onclick=()=>{clearInterval(tm);tm=setInterval(()=>{if(!document.body.contains(p)){clearInterval(tm);return}left=Math.max(0,left-1);fmt();if(!left){clearInterval(tm);toast('⏰ انتهى الوقت!')}},1000)};$('#tst').onclick=()=>clearInterval(tm);
+ $$('[data-g]',p).forEach(b=>b.onclick=()=>{const j=+b.dataset.g;RB.p[j]++;RB.hist.push([j,1]);saveRB();toast(`⭐ +1 ${GN[j]}`)})};
+ $$('.mode button').forEach(b=>b.onclick=()=>show(+b.dataset.m));show(0)};
+/* 12 geniuses */
+const RG=()=>`<h1>🧠 تحدي العباقرة</h1><p class="sub">تعلّم ذاتي: فكّر جيدًا، فهذه الأسئلة للأذكياء فقط!</p><div id="gq"></div>`;
+const IG=m=>{const G=X[K].gen;let k=0,sc=0;const ask=()=>{if(k>=G.q.length){$('#gq').innerHTML=`<div class="card stack"><div class="qc res" style="border:0;box-shadow:none"><div class="big2">${sc===G.q.length?'🧠':'💡'}</div><b>${sc} / ${G.q.length}</b><p style="margin:0;font-weight:800">${sc===G.q.length?'عبقري! استحققت شهادة العباقرة 🏅':'جيد! أعد المحاولة لتحصل على الشهادة 💪'}</p></div>
+  <div class="mis"><b>🔭 مهمة التعلّم الذاتي</b><p>${G.m}</p><textarea id="ms" rows="3" placeholder="اكتب ما اكتشفته…"></textarea></div>
+  ${sc===G.q.length?`<div class="row" style="justify-content:center"><input id="nm" placeholder="اكتب اسمك" style="border:2px solid #e2e8f0;border-radius:12px;padding:6px 12px;min-height:44px"><button class="big" id="cert" style="min-height:44px;font-size:16px">🏅 أظهر شهادتي</button></div><div id="cv"></div>`:''}
+  <div class="center"><button class="ghost" id="ga">🔄 أعد التحدي</button><a class="big" href="#" style="text-decoration:none;display:inline-flex;align-items:center">🏠 كل الدروس</a></div></div>`;if(sc===G.q.length)confetti();$('#ga').onclick=()=>{k=0;sc=0;ask()};
+  const c=$('#cert');c&&(c.onclick=()=>{const n=$('#nm').value.trim()||'البطل';$('#cv').innerHTML=`<div class="cert"><div class="ce">🏅</div><small>شهادة</small><h2>عبقري التقنية</h2><p>تُمنح للطالب/ـة</p><b id="cn"></b><p>لاجتياز «تحدي العباقرة» في درس<br><strong>${D.title}</strong></p><div class="cs"><span>إعداد: ${BY}</span><span>مدرسة رياض الشرقية للصفوف 1-4</span></div></div>`;$('#cn').textContent=n;confetti()});return}
+ const q=G.q[k];$('#gq').innerHTML=`<div class="qc gen"><div class="lv">لغز ${k+1} من ${G.q.length}</div><div class="e">${q[0]}</div><h3>${q[1]}</h3><div class="bo" style="margin-top:14px">${shuffle(q[2].map((o,j)=>[o,j])).map(o=>`<button data-j="${o[1]}">${o[0]}</button>`).join('')}</div></div>`;
+ $$('#gq .bo button').forEach(b=>b.onclick=()=>{if($('#gq .bo').dataset.done)return;$('#gq .bo').dataset.done=1;const r=+b.dataset.j===q[3];if(r)sc++;b.classList.add(r?'r':'w');if(!r)$(`#gq [data-j="${q[3]}"]`).classList.add('r');setTimeout(()=>{k++;ask()},r?800:1600)})};ask()};
+R.splice(7,0,RT,RC);I.splice(7,0,IT,IC);R.push(RG);I.push(IG);
 
 /* ---------- router ---------- */
 const route=()=>{try{speechSynthesis.cancel()}catch(e){}$('#drawers').innerHTML='';const h=location.hash.slice(1);if(L[h])lesson(h);else hub()};
