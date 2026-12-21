@@ -18,7 +18,20 @@ button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14p
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 a{color:inherit}.hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.by .dz{white-space:nowrap}.lf .mid .by .dz b{display:inline;font-size:1em;color:inherit}.lf .mid .by{display:block}</style>
+.by .dz{white-space:nowrap}.lf .mid .by .dz b{display:inline;font-size:1em;color:inherit}.lf .mid .by{display:block}.lh .nav{min-width:0}@media(max-width:600px){#tmb.on,#tmb.end{font-size:12px;padding:4px 8px}}#tmb.on{background:#16a34a;color:#fff;font-variant-numeric:tabular-nums}#tmb.end{background:#dc2626;color:#fff;animation:gtp 1s infinite}
+#gtp{position:fixed;left:14px;bottom:92px;z-index:80;width:250px;background:#fff;border-radius:22px;box-shadow:0 18px 50px #0004;padding:14px;display:none;font-family:inherit;border:3px solid var(--ac,#0f8f80)}
+#gtp.show{display:block;animation:gti .25s}#gtp.low{border-color:#f59e0b}#gtp.end{border-color:#dc2626;animation:gtp 1s infinite}
+@keyframes gti{from{transform:translateY(20px);opacity:0}}@keyframes gtp{50%{transform:scale(1.04)}}
+.gth{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.gth b{font-size:16px}.gth button{border:0;background:#f1f5f9;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.gtr{position:relative;width:140px;height:140px;margin:4px auto}.gtr svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gtr circle{fill:none;stroke-width:10}.gtr .bg{stroke:#eef2f7}.gtr .fg{stroke:var(--ac,#0f8f80);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+#gtp.low .fg{stroke:#f59e0b}#gtp.end .fg{stroke:#dc2626}
+#gtd{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.gtm{text-align:center;font-weight:700;color:#64748b;font-size:13px;margin:2px 0 8px}#gtp.end .gtm{color:#dc2626;font-size:16px}
+.gtq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.gtq button,.gta button,.gtre{border:2px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:7px 0;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px}
+.gta{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px}.gta .go{background:var(--ac,#0f8f80);color:#fff;border-color:transparent}.gtre{width:100%;margin-top:6px;color:#64748b}
+@media(min-width:900px){#gtp{bottom:96px;left:24px}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -778,7 +791,7 @@ function hub(){document.title='عالمي الرقمي – الصف الثاني
 /* ---------- lesson ---------- */
 let D,K,sec=0;
 function lesson(id){D=L[id];K=id;sec=0;const u=UNITS[D.u-1];document.title=D.title+' – الدرس '+D.n;
- $('#app').innerHTML=`<div class="${u.t}"><header class="lh"><div class="in"><button class="rwd" id="rb">⭐ لوحة التعزيز</button><nav class="nav" id="nav">${SECS.map((s,i)=>`<button data-s="${i}">${s[0]} ${s[1]}</button>`).join('')}</nav><button class="tool" id="gd" title="دليل المعلم">📘</button><a class="tool home" href="#">🏠 كل الدروس</a></div><div class="prog"><i id="pr"></i></div></header>
+ $('#app').innerHTML=`<div class="${u.t}"><header class="lh"><div class="in"><button class="rwd" id="rb">⭐ لوحة التعزيز</button><nav class="nav" id="nav">${SECS.map((s,i)=>`<button data-s="${i}">${s[0]} ${s[1]}</button>`).join('')}</nav><button class="tool" id="tmb" title="مؤقت الحصة">⏱️</button><button class="tool" id="gd" title="دليل المعلم">📘</button><a class="tool home" href="#">🏠 كل الدروس</a></div><div class="prog"><i id="pr"></i></div></header>
  <main class="ls" id="main"></main>
  <footer class="lf"><div class="in"><button class="prev" id="pv">‹ السابق</button><div class="mid"><small>المرحلة</small><b id="ct"></b><small class="by"><span class="dz">تصميم: <b>${BY}</b></span></small></div><button class="next" id="nx">التالي ›</button></div></footer></div>`;
  $('#rb').onclick=board;$('#gd').onclick=()=>guide(D);
@@ -1092,6 +1105,36 @@ R.splice(7,0,RT,RC);I.splice(7,0,IT,IC);R.push(RG);I.push(IG);
 const route=()=>{try{speechSynthesis.cancel()}catch(e){}$('#drawers').innerHTML='';const h=location.hash.slice(1);if(L[h])lesson(h);else hub()};
 addEventListener('hashchange',route);route();
 }
+/* ---------- المؤقت العام لكل درس ---------- */
+(function(){
+let T=300,left=300,run=false,iv=null,open=false;const P=document.createElement('div');P.id='gtp';
+const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+P.innerHTML=`<div class="gth"><b>⏱️ مؤقت الحصة</b><button id="gtx" aria-label="إغلاق">✕</button></div>
+<div class="gtr"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="gtc"/></svg><div id="gtd">05:00</div></div>
+<div class="gtm" id="gtm">اختاري الوقت ثم ابدئي</div>
+<div class="gtq">${[1,2,3,5,10,15].map(m=>`<button data-m="${m}">${m} د</button>`).join('')}</div>
+<div class="gta"><button id="gtminus">− ٣٠ث</button><button id="gtgo" class="go">▶ ابدأ</button><button id="gtplus">+ ٣٠ث</button></div>
+<button id="gtre" class="gtre">↺ إعادة</button>`;
+document.body.appendChild(P);
+const $=i=>document.getElementById(i);
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+function draw(){$('gtd').textContent=f(left);const c=$('gtc'),L=2*Math.PI*52;c.style.strokeDasharray=L;c.style.strokeDashoffset=L*(1-left/T);
+P.classList.toggle('low',left<=10&&left>0);P.classList.toggle('end',left===0);
+$('gtgo').textContent=run?'⏸ إيقاف':(left===0?'▶ من جديد':'▶ ابدأ');
+$('gtm').textContent=left===0?'⏰ انتهى الوقت!':run?'الوقت يمشي… ركّزوا 💪':'اختاري الوقت ثم ابدئي';
+const b=document.getElementById('tmb');if(b){b.textContent=(run||left<T)&&left>0?'⏱️ '+f(left):'⏱️';b.classList.toggle('on',run);b.classList.toggle('end',left===0)}}
+function stop(){run=false;clearInterval(iv)}
+function tick(){if(left>0){left--;if(left===0){stop();beep();if(!open)toggle(true)}}draw()}
+function start(){if(left===0)left=T;run=true;clearInterval(iv);iv=setInterval(tick,1000);draw()}
+function set(s){stop();T=left=Math.max(10,s);draw()}
+function toggle(v){open=v===undefined?!open:v;P.classList.toggle('show',open)}
+P.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.m)set(+t.dataset.m*60);else if(t.id==='gtgo')run?(stop(),draw()):start();else if(t.id==='gtre')set(T);
+ else if(t.id==='gtplus'){T+=30;left+=30;draw()}else if(t.id==='gtminus'){if(left>30){left-=30;T=Math.max(T-30,left)}draw()}else if(t.id==='gtx')toggle(false)});
+document.addEventListener('click',e=>{if(e.target.closest('#tmb'))toggle()});
+new MutationObserver(()=>{const b=document.getElementById('tmb');if(b&&!b.dataset.d){b.dataset.d=1;draw()}}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('hashchange',()=>{if(!location.hash||location.hash==='#')toggle(false)});
+draw();})();
 </script>
 </body>
 </html>
