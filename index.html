@@ -51,7 +51,7 @@ a{color:inherit}.hide{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .lc{background:#fff;border:2px solid var(--mint);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 8px 22px #0f8f800f;transition:transform .2s}
 .lc:hover{transform:translateY(-4px)}
-.lc .im{height:130px;background:var(--ac) center 18%/cover;position:relative}
+.lc .im{height:150px;background:#fff center/cover no-repeat;position:relative;border-bottom:4px solid var(--ac)}
 .lc .im span{position:absolute;bottom:10px;inset-inline-start:10px;background:#fff;color:var(--ac);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
 .lc .tx{padding:14px 16px 16px;display:grid;gap:8px;flex:1;align-content:start}
 .lc h3{font-size:21px}
@@ -649,7 +649,7 @@ function hub(){document.title='عالمي الرقمي – الصف الرابع
  <div class="fan">${UNITS.map(u=>`<img src="${u.cover}" alt="غلاف الوحدة ${u.n}: ${u.name}">`).join('')}</div></div></section>
  <nav class="ujump">${UNITS.map(u=>`<a class="${u.t}" href="#u${u.n}" data-u="${u.n}"><b>${u.n}</b>${u.name}</a>`).join('')}</nav>
  <div class="units">${UNITS.map(u=>`<section class="${u.t}" id="unit${u.n}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length} دروس</small></div><div class="grid">${u.lessons.map(l=>{
-  const im=`<div class="im" style="background-image:url(${u.cover})"><span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
+  const im=`<div class="im li" style="background-image:url(img/l-${l.n.replace('.','-')}.jpg)"><span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
   if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
   return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
  <footer class="hfoot"><div class="in"><div class="fs">🏫</div><div><b>مدرسة رياض الشرقية للصفوف 1-4</b><span>محافظة جنوب الشرقية</span></div><div class="fl"><span>إعداد وتصميم: <b>${BY}</b></span><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span></div></div></footer>`;
