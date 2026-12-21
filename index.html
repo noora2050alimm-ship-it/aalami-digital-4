@@ -652,7 +652,7 @@ function hub(){document.title='عالمي الرقمي – الصف الرابع
   const im=`<div class="im" style="background-image:url(${u.cover})"><span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
   if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
   return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
- <footer class="hfoot"><div class="in"><div class="fs">🏫</div><div><b>مدرسة رياض الشرقية للصفوف 1-4</b><span>محافظة جنوب الشرقية</span></div><div class="fl"><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span><span>إعداد وتصميم: <b>${BY}</b></span></div></div></footer>`;
+ <footer class="hfoot"><div class="in"><div class="fs">🏫</div><div><b>مدرسة رياض الشرقية للصفوف 1-4</b><span>محافظة جنوب الشرقية</span></div><div class="fl"><span>إعداد وتصميم: <b>${BY}</b></span><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span></div></div></footer>`;
  $$('.lc em').forEach(e=>e.style.fontStyle='normal');$('#rb').onclick=board;$('#rb2').onclick=board;$$('.ujump a,#sl').forEach(a=>a.onclick=e=>{e.preventDefault();const n=a.dataset.u||1;$('#unit'+n).scrollIntoView({behavior:'smooth'})});scrollTo(0,0)}
 
 /* ---------- lesson ---------- */
