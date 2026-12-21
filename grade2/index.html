@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالمي الرقمي – الصف الثاني</title>
+<meta name="claude:search" content="موقع دروس تفاعلية بالعربية لتقنية المعلومات للصف الثاني، الفصل الأول. كل درس تطبيق من عشر مراحل: غلاف، تعلم قبلي، أهداف، مصطلحات، قيمة وجدانية، تمهيد، محطات محتوى من الكتاب، سباق تقويم، تحدٍّ، وإعلان المجموعة الفائزة، مع لوحة تعزيز لأربع مجموعات. تصميم مرح بألوان فاتحة وبطاقات مستديرة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f3f7f7;--card:#fff;--ink:#1b2540;--mute:#64748b;--mint:#c9efe6;--soft:#eef3f5;--sun:#fff4d6;--sunb:#f4d27a;--ok:#16a34a;--bad:#e11d48;--ac:#0f8f80;--ac2:#e6f6f3}
+.t1{--ac:#0f8f80;--ac2:#e3f6f2}.t2{--ac:#8c1d40;--ac2:#fbe9ef}.t3{--ac:#2563eb;--ac2:#e8f0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-weight:800;line-height:1.25;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+a{color:inherit}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="drawers"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+/* ---------- hub ---------- */
+.hubtop{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:20}
+.hubtop .in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.hubtop b{font-family:"Baloo Bhaijaan 2";font-size:clamp(16px,4.4vw,22px);margin-inline-end:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{max-width:1180px;margin:22px auto 0;padding:0 18px}
+.hero .box{background:#fff;border:2px solid var(--mint);border-radius:28px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;box-shadow:0 10px 30px #0f8f8014}
+@media(max-width:760px){.hero .box{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,6vw,56px);color:var(--ink)}
+.hero h1 span{color:#0f8f80}
+.hero p{color:var(--mute);margin:8px 0 14px;font-size:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#f5f0ff;color:#5b21b6;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.pill.y{background:var(--sun);color:#92400e;border:1px solid var(--sunb)}
+.pill.g{background:#e3f6f2;color:#0f766e}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mosaic img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:20px;box-shadow:0 8px 20px #0002}
+.mosaic img:nth-child(2){transform:translateY(-14px)}
+.units{max-width:1180px;margin:auto;padding:10px 18px 40px;display:grid;gap:30px}
+.uh{display:flex;align-items:center;gap:12px;margin:18px 0 12px;flex-wrap:wrap}
+.uh h2{font-size:30px}
+.uh .n{background:var(--ac);color:#fff;border-radius:14px;padding:2px 14px;font-family:"Baloo Bhaijaan 2";font-size:20px}
+.uh small{color:var(--mute);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.lc{background:#fff;border:2px solid var(--mint);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 8px 22px #0f8f800f;transition:transform .2s}
+.lc:hover{transform:translateY(-4px)}
+.lc .im{height:150px;position:relative;overflow:hidden}.lc .im svg{width:100%;height:100%;display:block}
+.lc .im span{position:absolute;bottom:10px;inset-inline-start:10px;background:#fff;color:var(--ac);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+.lc .tx{padding:14px 16px 16px;display:grid;gap:8px;flex:1;align-content:start}
+.lc h3{font-size:21px}
+.lc p{margin:0;color:var(--mute);font-size:15px}
+.lc .go{margin-top:auto;display:inline-flex;gap:6px;align-items:center;justify-content:center;background:var(--ac);color:#fff;border-radius:14px;padding:9px 14px;font-weight:800;font-size:15px;text-decoration:none}
+.lc .go.alt{background:var(--soft);color:var(--ink)}
+.lc .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.lc .new{position:absolute;top:10px;inset-inline-end:10px;background:#facc15;color:#422006;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.credit{max-width:1180px;margin:0 auto 30px;padding:0 18px;color:var(--mute);text-align:center;font-weight:700}
+</style>
+
+<style>
+/* ---------- lesson shell ---------- */
+.lh{position:sticky;top:0;z-index:30;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.lh .in{max-width:1180px;margin:auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.rwd{flex:none;background:var(--sun);border:2px solid var(--sunb);color:#92400e;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;min-height:40px}
+.tool{flex:none;background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px;flex:1}
+.nav button{flex:none;background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;min-height:38px;white-space:nowrap;color:#334155}
+.nav button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px #0002}
+main.ls{max-width:1060px;margin:auto;padding:26px 16px 130px}
+.st h1{text-align:center;font-size:clamp(30px,5vw,44px)}
+.st .sub{text-align:center;color:var(--mute);font-weight:700;margin:4px 0 22px;font-size:18px}
+.card{background:#fff;border:2px solid var(--mint);border-radius:26px;padding:22px;box-shadow:0 10px 28px #0f8f8012}
+.center{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.big{background:var(--ac);color:#fff;font-weight:800;font-size:19px;border-radius:999px;padding:12px 30px;box-shadow:0 8px 20px #0003;min-height:54px}
+.big.g{background:linear-gradient(180deg,#22c55e,#15803d)}
+.ghost{background:#fff;border:2px solid var(--mint);font-weight:800;border-radius:999px;padding:8px 20px}
+.lf{position:fixed;bottom:0;inset-inline:0;z-index:25;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -6px 20px #0000000d}
+.lf .in{max-width:1060px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.lf .mid{text-align:center;line-height:1.3}
+.lf .mid b{display:block;font-size:17px}.lf .mid small{color:var(--mute);font-size:13px;font-weight:700}
+.lf .mid .by{color:var(--ac)}
+.lf .prev{border:2px solid #e2e8f0;border-radius:999px;padding:6px 18px;font-weight:800;color:#475569}
+.lf .next{background:var(--ac);color:#fff;border-radius:999px;padding:6px 22px;font-weight:800}
+.lf button:disabled{opacity:.4;cursor:default}
+.prog{height:6px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--ac);transition:width .4s}
+/* cover */
+.cover{display:grid;gap:18px;justify-items:center;text-align:center}
+.cover .frame{width:100%;border-radius:30px;overflow:hidden;position:relative;background:var(--ac);box-shadow:0 14px 34px #0003}
+.cover .frame img{width:100%;display:block;max-height:460px;object-fit:cover;object-position:center 30%}
+.cover .ttl{position:absolute;top:18px;inset-inline:0;margin:auto;width:max-content;max-width:92%;background:#fffffff2;border-radius:24px;padding:12px 26px;box-shadow:0 10px 24px #0004;display:grid;gap:6px;justify-items:center}
+.cover .ttl .num{background:#7c3aed;color:#fff;border-radius:999px;padding:2px 16px;font-weight:800;font-size:16px}
+.cover .ttl h1{font-size:clamp(28px,5.4vw,50px);color:var(--ac)}
+.cover .who{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cover .who span{background:#f5f0ff;color:#4c1d95;border-radius:999px;padding:6px 16px;font-weight:800}
+.cover .who span.s{background:#fff;border:2px solid var(--mint);color:#334155;font-size:14px}
+/* goals & terms */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gl{border-radius:24px;padding:22px 16px;text-align:center;border:2px solid var(--mint);background:#effcf8;display:grid;gap:10px;justify-items:center;box-shadow:0 8px 20px #0f8f800f;animation:pop .5s both}
+.gl:nth-child(even){background:#fffbea;border-color:#f8e3a1}
+.gl i{font-style:normal;font-size:46px;line-height:1}
+.gl b{font-size:18px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.flip{perspective:900px;height:220px;padding:0;border-radius:24px;display:block;width:100%}
+.flip .in{display:block;position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;display:grid;place-items:center;align-content:center;gap:8px;padding:16px;text-align:center;border:2px solid var(--mint);background:#fff;box-shadow:0 8px 20px #0f8f8012}
+.flip .b{transform:rotateY(180deg);background:var(--ac2);border-color:var(--ac)}
+.flip i{font-style:normal;font-size:48px;line-height:1}
+.flip .f b{font-size:21px}.flip .f small{color:var(--mute);font-size:13px}
+.flip .b p{margin:0;font-weight:700}
+.flip .b .sp{background:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:800;color:var(--ac)}
+/* choices */
+.qs{font-size:20px;font-weight:800;text-align:center;margin:0 0 16px}
+.ch2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.opt{background:#fff;border:2px solid #e2e8f0;border-radius:20px;padding:16px;font-weight:800;font-size:18px;min-height:72px;transition:.2s}
+.opt:hover{border-color:var(--ac);transform:translateY(-2px)}
+.opt.r{background:#dcfce7;border-color:var(--ok)}.opt.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fbk{margin-top:14px;border-radius:16px;padding:12px 16px;font-weight:800;text-align:center}
+.fbk.r{background:#dcfce7;color:#166534}.fbk.w{background:#ffe4e6;color:#9f1239}
+.stack{display:grid;gap:18px}
+/* intro */
+.hero2{display:grid;justify-items:center;gap:10px}
+.av{width:150px;height:150px;border-radius:50%;background:#fde68a;border:6px solid #fcd34d;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 24px #f59e0b33}
+.av img{width:100%;height:100%;object-fit:cover}
+.bub{background:#fff;border:3px solid #fde68a;border-radius:24px;padding:12px 22px;font-weight:800;font-size:19px;text-align:center;max-width:560px;position:relative}
+.bub::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom-color:#fde68a;border-top:0}
+.ib{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+.ic{background:#fff;border:3px solid #fde68a;border-radius:26px;padding:18px;text-align:center;display:grid;gap:10px;justify-items:center}
+.ic .e{font-size:64px;line-height:1}
+.ic p{margin:0;font-weight:800;font-size:19px}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tile{background:#fffbea;border:2px solid #fde68a;border-radius:18px;padding:8px 10px;width:104px;display:grid;justify-items:center;gap:2px;font-weight:800;font-size:14px}
+.tile i{font-style:normal;font-size:34px}
+.tile.r{background:#dcfce7;border-color:var(--ok)}.tile.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+.today{background:var(--sun);border:2px solid var(--sunb);border-radius:20px;padding:14px;text-align:center;font-weight:800;font-size:19px;margin-top:18px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.mem{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc{height:120px;perspective:700px;padding:0;border-radius:18px;display:block;width:100%}
+.mc .in{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.on .in,.mc.ok .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:grid;place-items:center;padding:8px;text-align:center;font-weight:800}
+.mc .f{background:linear-gradient(135deg,var(--ac),#334155);color:#fff;font-size:40px}
+.mc .b{background:#fff;border:3px solid var(--mint);transform:rotateY(180deg);font-size:15px;line-height:1.4}
+.mc.ok .b{background:#dcfce7;border-color:var(--ok)}
+.mstat{display:flex;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+/* stations */
+.sts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.sts button{background:#fff;border:2px solid var(--mint);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;min-height:40px;white-space:nowrap}
+.sts button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sts button.lab{border-style:dashed;border-color:#f59e0b}
+.sts button.seen:not(.on)::after{content:" ✓";color:var(--ok)}
+.sp h2{text-align:center;color:var(--ac);font-size:26px;margin-bottom:14px}
+.pg{border:2px solid #e2e8f0;border-radius:18px;overflow:hidden;background:#fff;position:relative;max-width:760px;margin:auto}
+.pg img{width:100%;display:block;cursor:zoom-in}
+.pg .zm{position:absolute;top:10px;inset-inline-end:10px;background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;box-shadow:0 4px 12px #0003;min-height:38px}
+.viewer{position:fixed;inset:0;z-index:80;background:#0f172af2;overflow:auto;display:grid;justify-items:center;padding:56px 10px 20px}
+.viewer img{width:min(1100px,100%);border-radius:10px}
+.viewer button{position:fixed;top:10px;inset-inline-end:14px;background:#fff;border-radius:999px;padding:4px 18px;font-weight:800}
+.sn{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+/* race */
+.track{position:relative;background:var(--ac2);border:2px solid var(--mint);border-radius:999px;height:86px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;margin:34px 0 24px;font-size:32px}
+.track .m{opacity:.35;transition:.3s}.track .m.d{opacity:1;transform:scale(1.15)}
+.runner{position:absolute;top:-34px;font-size:40px;transition:inset-inline-start .8s cubic-bezier(.5,1.6,.5,1);transform:scaleX(-1)}
+.qc{background:#fff;border:2px solid var(--mint);border-radius:26px;padding:22px;text-align:center;box-shadow:0 10px 28px #0f8f8012}
+.qc .lv{color:var(--mute);font-weight:800;font-size:15px}
+.qc h3{font-size:24px;margin:6px 0 2px}
+.qc .en{color:var(--mute);font-size:15px;direction:ltr;margin-bottom:16px}
+.qc .e{font-size:54px;line-height:1.1}
+.bo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.bo button{background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:12px;display:grid;gap:2px;font-weight:800;font-size:18px;min-height:74px;transition:.2s}
+.bo button small{color:var(--mute);font-size:14px;font-weight:700}
+.bo button:hover{border-color:var(--ac)}
+.bo button.r{background:#dcfce7;border-color:var(--ok)}.bo button.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+.dots i{width:12px;height:12px;border-radius:999px;background:#e2e8f0;transition:.3s}
+.dots i.c{width:34px;background:var(--ac)}.dots i.d{background:#86efac}
+.res{display:grid;justify-items:center;gap:8px;text-align:center}
+.res .big2{font-size:72px;line-height:1}
+.res b{font-size:30px;font-family:"Baloo Bhaijaan 2"}
+/* winner */
+.win{background:linear-gradient(180deg,#fffbea,#effcf8);border:3px solid #fde68a;border-radius:30px;padding:28px;text-align:center;display:grid;gap:8px;justify-items:center;max-width:640px;margin:auto;box-shadow:0 14px 34px #f59e0b22}
+.win .tr{font-size:86px;line-height:1;animation:pop .8s both}
+.win h2{font-size:36px;color:var(--ac)}
+.win .pt{color:#b45309;font-weight:800;font-size:22px}
+.rank{max-width:640px;margin:22px auto 0;display:grid;gap:10px}
+.rank div{display:grid;grid-template-columns:120px 1fr 50px;align-items:center;gap:10px;font-weight:800}
+.rank span{height:22px;background:var(--soft);border-radius:999px;overflow:hidden}.rank span i{display:block;height:100%;background:var(--ac);border-radius:999px}
+</style>
+
+<style>
+/* ---------- drawers ---------- */
+.dr{position:fixed;inset:0;z-index:70;display:flex}
+.dr .sh{flex:1;background:#0f172a66}
+.dr .pn{width:min(420px,92vw);background:#fff;height:100%;overflow:auto;padding:18px;box-shadow:0 0 40px #0004;animation:slide .3s}
+@keyframes slide{from{transform:translateX(100%)}}
+.dr h2{font-size:24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dr h2 button{font-size:20px;width:44px;background:var(--soft);border-radius:50%}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr button{border:2px solid #e2e8f0;border-radius:18px;padding:10px;text-align:start;display:grid;gap:2px;background:#fff}
+.gr button b{font-size:30px;color:var(--ac);line-height:1}
+.gr button.on{border-color:var(--ac);background:var(--ac2)}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pts button{border:2px solid var(--mint);border-radius:18px;padding:10px 6px;font-weight:800;font-size:14px;display:grid;justify-items:center;background:#f7fffd}
+.pts button i{font-style:normal;font-size:26px}
+.neg{width:100%;margin-top:10px;border:2px solid #fecdd3;background:#fff1f2;color:#be123c;border-radius:18px;font-weight:800}
+.rw2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0}
+.rw2 button{border:2px solid #e2e8f0;border-radius:14px;font-weight:800}
+.tn h3{color:var(--ac);font-size:18px;margin:14px 0 4px}
+.tn ul{margin:0;padding-inline-start:20px}.tn p{margin:0}
+.toast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:92vw;background:#1b2540;color:#fff;padding:12px 22px;border-radius:999px;z-index:90;font-weight:800;transform:translateY(200px);transition:.3s}
+.toast.on{transform:none}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:95}
+.conf b{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:cf 2.4s linear forwards}
+@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+
+<style>
+/* ---------- labs ---------- */
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.lab{grid-template-columns:1fr}}
+.lab .card{padding:16px}
+.lab h3{font-size:20px;margin-bottom:8px}
+.ck{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.ck span{background:#fff;border:2px solid #e2e8f0;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800}
+.ck span.d{background:#dcfce7;border-color:var(--ok);color:#166534}.ck span.d::before{content:"✓ "}
+.stage{background:#1e293b;border-radius:20px;padding:10px}
+.photo{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff;position:relative}
+.photo svg,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .lbl{position:absolute;top:8px;inset-inline-start:8px;background:#000a;color:#fff;border-radius:999px;padding:1px 12px;font-size:14px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--ac);color:#fff;font-weight:800;border-radius:14px;padding:6px 16px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.fil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fil button{padding:5px;display:grid;gap:3px;font-size:14px;font-weight:800;background:#fff;border:2px solid #e2e8f0}
+.fil button.on{border-color:var(--ac);background:var(--ac2)}
+.fil .sw{height:46px;border-radius:10px;overflow:hidden;display:block}.fil .sw svg,.fil .sw img{width:100%;height:100%;object-fit:cover}
+.sl label{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.sl input{width:100%;accent-color:var(--ac);height:30px}
+.file{display:inline-flex;align-items:center;gap:6px;background:var(--sun);border:2px solid var(--sunb);border-radius:14px;padding:6px 14px;font-weight:800;cursor:pointer;min-height:44px}
+.file input{display:none}
+.gal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gal div{width:84px;height:63px;border-radius:8px;overflow:hidden;border:2px solid #e2e8f0}.gal svg,.gal img{width:100%;height:100%;object-fit:cover}
+.scanner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:620px){.scanner{grid-template-columns:1fr}}
+.bed{position:relative;aspect-ratio:4/3;background:#cbd5e1;border-radius:16px;overflow:hidden;border:8px solid #475569}
+.bed .paper{position:absolute;inset:12%;background:#fff;border-radius:4px;opacity:.3;transition:opacity .8s;overflow:hidden}
+.bed .paper svg{width:100%;height:100%}
+.bed .light{position:absolute;top:0;bottom:0;width:16%;background:linear-gradient(90deg,transparent,#67e8f9,transparent);inset-inline-start:-20%}
+.bed.go .light{animation:scan 1.5s linear 2}@keyframes scan{to{inset-inline-start:110%}}
+.bed.done .paper{opacity:1}
+.steps{display:grid;gap:8px}
+.steps button{text-align:start;font-weight:800;background:#fff;border:2px solid #e2e8f0;padding:6px 14px}
+.steps button.r{background:#dcfce7;border-color:var(--ok)}.steps button.w{background:#ffe4e6;border-color:var(--bad);animation:shake .4s}
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lib button{padding:4px;background:#fff;border:2px solid #e2e8f0;display:grid;gap:2px;font-size:13px;font-weight:800}
+.lib svg{width:100%;aspect-ratio:4/3;border-radius:8px}
+.board{display:flex;gap:8px;overflow-x:auto;padding:8px;background:var(--soft);border-radius:16px;min-height:96px;align-items:center;margin-top:10px}
+.board .clip{flex:none;width:104px;padding:3px;background:#fff;border:3px solid transparent;position:relative;font-size:12px;font-weight:800}
+.board .clip.on{border-color:var(--ac)}
+.board .clip svg{width:100%;aspect-ratio:4/3;border-radius:6px;display:block}
+.board .clip i{position:absolute;top:4px;inset-inline-start:4px;background:var(--ac);color:#fff;border-radius:6px;padding:0 6px;font-style:normal}
+.board em{color:var(--mute);font-style:normal;padding:0 8px;font-weight:700}
+.screen{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.screen .sc{position:absolute;inset:0}.screen .sc svg{width:100%;height:100%}
+.screen .cap{position:absolute;inset-inline:0;bottom:9%;text-align:center;color:#fff;font-family:"Baloo Bhaijaan 2";font-size:clamp(20px,4vw,34px);text-shadow:0 2px 8px #000}
+.zin{animation:zin 3s ease-out forwards}@keyframes zin{to{transform:scale(1.25)}}
+.zout{animation:zout 3s ease-out forwards}@keyframes zout{from{transform:scale(1.25)}}
+.pan{animation:pan 3s ease-in-out forwards}@keyframes pan{from{transform:scale(1.2) translateX(6%)}to{transform:scale(1.2) translateX(-6%)}}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx b{position:absolute;bottom:-10%;border-radius:50%;animation:rise 3s linear infinite}@keyframes rise{to{transform:translateY(-130%)}}
+.fx.snow b{bottom:auto;top:-10%;animation-name:fall}@keyframes fall{to{transform:translateY(1200%)}}
+.fx.stars b{bottom:auto;border-radius:2px;animation:tw 1.2s ease-in-out infinite alternate}@keyframes tw{from{opacity:.1;transform:scale(.5)}to{opacity:1;transform:scale(1.3) rotate(45deg)}}
+.pbar{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+.ed{display:grid;gap:8px}
+.ed label{display:grid;gap:4px;font-weight:800;font-size:15px}
+.ed input,.ed select,.ed textarea,.mail input,.mail textarea,.addr input,.addr select{border:2px solid #e2e8f0;border-radius:12px;padding:6px 10px;background:#fff;min-height:44px}
+.ppt{background:#e9edf3;border-radius:18px;overflow:hidden;color:#1d2433}
+.rib{background:#c4432f;display:flex;gap:2px;padding:6px 8px 0;overflow-x:auto}
+.rib button{color:#fff;border-radius:10px 10px 0 0;min-height:38px;font-weight:800;font-size:14px;padding:0 12px;flex:none}
+.rib button.on{background:#fff;color:#c4432f}
+.tools{background:#fff;padding:8px;display:flex;gap:6px;flex-wrap:wrap;min-height:58px;align-items:center;border-bottom:1px solid #cbd5e1}
+.tools button{background:#f1f5f9;font-size:14px;font-weight:800;padding:0 12px}
+.tools button.on{outline:2px solid #c4432f}
+.slide{margin:14px auto;width:92%;aspect-ratio:16/9;background:#fff;box-shadow:0 4px 14px #0002;position:relative;padding:4% 5%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4%;align-items:start;overflow:hidden}
+.slide .tt{grid-column:1/-1;font-size:clamp(20px,3.6vw,34px);color:#1d62b3;text-align:center;font-family:"Baloo Bhaijaan 2"}
+.slide .tx{font-size:clamp(11px,1.8vw,16px);line-height:1.6;font-weight:700}
+.slide .pic{justify-self:center;aspect-ratio:4/3;transition:all .3s;cursor:pointer}
+.slide .pic svg{width:100%;height:100%;display:block}
+.slide .ph{border:2px dashed #94a3b8;border-radius:8px;display:grid;place-items:center;color:#64748b;font-size:13px;aspect-ratio:4/3;width:100%;text-align:center;padding:6px;font-weight:700}
+.st-white{border:7px solid #fff;box-shadow:0 3px 10px #0005}.st-shadow{box-shadow:10px 10px 0 #0003}.st-oval{border-radius:50%;overflow:hidden;box-shadow:0 12px 10px -6px #0004}.st-round{border-radius:18px;overflow:hidden}.st-black{border:9px solid #1d2433}
+.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;background:#fff}
+.picker button{padding:4px;background:#f1f5f9;font-weight:800;font-size:13px}.picker svg{width:100%;aspect-ratio:4/3;border-radius:6px}
+.show{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;background:#e9edf3;border-radius:18px;padding:10px}
+@media(max-width:560px){.show{grid-template-columns:1fr}}
+.thumbs{display:grid;gap:8px;align-content:start}
+@media(max-width:560px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.th{background:#fff;border-radius:10px;padding:4px;border:3px solid transparent;font-size:12px;display:grid;gap:2px;font-weight:800}
+.th.on{border-color:#c4432f}
+.th .mini{aspect-ratio:16/9;border-radius:6px;color:#fff;font-weight:800;min-height:0}
+.th .mv{display:flex;gap:2px}.th .mv button{min-height:30px;flex:1;background:#f1f5f9;border-radius:6px;font-size:13px}
+.bigs{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;background:#fff}
+.sl3{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:#fff;text-align:center;padding:5%}
+.sl3 h4{font-family:"Baloo Bhaijaan 2";font-size:clamp(22px,4.5vw,44px);margin:0}
+.sl3 p{margin:0;font-size:clamp(13px,2.2vw,20px);font-weight:800}
+.t-fade{animation:tfade .9s}@keyframes tfade{from{opacity:0}}
+.t-push{animation:tpush .8s}@keyframes tpush{from{transform:translateX(-100%)}}
+.t-zoom{animation:tzoom .8s}@keyframes tzoom{from{transform:scale(.2);opacity:0}}
+.t-wipe{animation:twipe .9s}@keyframes twipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.a-appear{animation:aap .1s 1s both}@keyframes aap{from{opacity:0}}
+.a-fly{animation:afly .8s .6s both}@keyframes afly{from{transform:translateY(120%);opacity:0}}
+.a-grow{animation:agrow .8s .6s both}@keyframes agrow{from{transform:scale(0)}}
+.a-bounce{animation:abnc 1s .6s both}@keyframes abnc{0%{transform:translateY(-200%)}60%{transform:translateY(10%)}100%{transform:none}}
+.present{position:fixed;inset:0;background:#000;z-index:85;display:grid;place-items:center}
+.present .bigs{width:min(100vw,177vh);border-radius:0}
+.present .keys{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.present .keys button{background:#fff3;color:#fff;padding:0 16px;font-weight:800}
+kbd{background:#fff;border:2px solid #cbd5e1;border-bottom-width:4px;border-radius:8px;padding:0 8px;font-family:inherit;font-weight:800;direction:ltr;display:inline-block}
+.addrshow{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:clamp(20px,4vw,30px);font-weight:800;background:var(--soft);border-radius:18px;padding:14px}
+.addrshow span{border-radius:12px;padding:2px 12px;color:#fff;text-align:center}
+.addrshow small{display:block;font-size:12px;direction:rtl}
+.p1{background:#e0692a}.p2{background:#f59e0b}.p3{background:#2563eb}
+.addrin{display:flex;gap:6px;direction:ltr;flex-wrap:wrap;align-items:center;margin-top:10px}.addrin input{flex:1 1 150px}
+.rules{display:grid;gap:4px;list-style:none;padding:0;margin:10px 0 0;font-weight:800;font-size:15px}
+.rules li::before{content:"✗ ";color:var(--bad)}.rules li.y::before{content:"✓ ";color:var(--ok)}
+.insp{display:grid;gap:10px}
+.msg{background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.msg small{display:block;color:var(--mute);direction:ltr;text-align:right}
+.msg .ab{display:flex;gap:6px}.msg .ab button{border:2px solid #e2e8f0;padding:0 10px;font-weight:800;font-size:14px;background:#fff}
+.msg.r{border-color:var(--ok);background:#f0fdf4}.msg.w{border-color:var(--bad);background:#fff1f2}
+.mail{background:#fff;border:2px solid #e2e8f0;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);min-height:420px}
+@media(max-width:820px){.mail{grid-template-columns:1fr}}
+.mail .fold{background:#0f4c9c;padding:10px;display:grid;gap:6px;align-content:start}
+@media(max-width:820px){.mail .fold{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mail .fold button{background:#ffffff1f;color:#fff;text-align:start;font-weight:800;font-size:15px;padding:0 10px}
+.mail .fold button.on{background:#fff;color:#0f4c9c}
+.mail .fold .new{background:#facc15;color:#422006}
+.mail .list{border-inline-end:2px solid #e2e8f0;overflow:auto;max-height:520px}
+.mail .it{display:block;width:100%;text-align:start;border-radius:0;border-bottom:1px solid #e2e8f0;padding:10px 12px}
+.mail .it.un{font-weight:800;border-inline-start:5px solid #0f4c9c}
+.mail .it.on{background:var(--soft)}
+.mail .it small{display:block;color:var(--mute);font-weight:500}
+.mail .read{padding:14px;display:grid;gap:10px;align-content:start}
+.mail .acts{display:flex;gap:6px;flex-wrap:wrap}.mail .acts button{background:var(--soft);font-weight:800;font-size:15px;padding:0 12px}
+.mail .att{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px}
+.mail .att svg{width:90px;height:68px;border-radius:8px}
+.mail .comp{display:grid;gap:8px}
+.mail .comp label{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:6px;font-weight:800}
+.ltr{direction:ltr;text-align:left}
+.empty{color:var(--mute);padding:20px;text-align:center;font-weight:700}
+.attpick{display:flex;gap:6px;flex-wrap:wrap}.attpick button{padding:3px;width:80px;background:var(--soft)}.attpick button.on{outline:3px solid var(--ac)}.attpick svg{width:100%;aspect-ratio:4/3;border-radius:6px}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:620px){.fix{grid-template-columns:1fr}}
+</style>
+
+<style>
+.tool.home{background:var(--ac);color:#fff}
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:560px){.lvs{grid-template-columns:1fr}}
+.lvb{border:3px solid #e2e8f0;border-radius:22px;padding:14px;display:grid;justify-items:center;gap:2px;background:#fff;transition:.2s}
+.lvb i{font-style:normal;font-size:40px;line-height:1.1}.lvb b{font-size:19px}.lvb span{color:var(--mute);font-weight:700;font-size:14px}
+.lvb em{font-style:normal;color:#b45309;font-weight:800;font-size:14px}
+.lvb.l0{background:#f0fdf4}.lvb.l1{background:#fffbea}.lvb.l2{background:#eff6ff}
+.lvb.on{border-color:var(--ac);transform:translateY(-3px);box-shadow:0 10px 22px #0002}.lvb.ok{outline:3px solid #facc15}
+.chk{display:grid;gap:8px}.chk label{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--ok);flex:none}.chk label.d{background:#dcfce7}
+.wr{display:grid;gap:6px;margin-top:14px}.wr textarea,.mis textarea{border:2px solid #e2e8f0;border-radius:14px;padding:10px;width:100%;background:#fff}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto 18px}
+.mode button{border:3px solid #e2e8f0;background:#fff;border-radius:999px;font-weight:800;font-size:18px;min-height:52px}
+.mode button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.roles div{background:var(--ac2);border-radius:18px;padding:12px;text-align:center;display:grid;gap:2px}.roles i{font-style:normal;font-size:34px}.roles span{color:var(--mute);font-size:14px;font-weight:700}
+.timer{background:#1b2540;color:#fff;border-radius:22px;padding:14px;text-align:center;display:grid;gap:10px}
+.timer b{font-size:56px;font-family:"Baloo Bhaijaan 2";line-height:1;direction:ltr}.timer b.lo{color:#fb7185}
+.timer .ghost{color:var(--ink)}
+.gp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.gp button{border:2px solid var(--sunb);background:var(--sun);border-radius:16px;font-weight:800;display:grid;padding:8px}.gp small{color:#92400e}
+.qc.gen{background:linear-gradient(180deg,#f5f0ff,#fff);border-color:#ddd6fe}
+.mis{background:#f5f0ff;border:2px dashed #a78bfa;border-radius:20px;padding:14px;display:grid;gap:8px}.mis p{margin:0;font-weight:700}
+.cert{max-width:560px;margin:10px auto 0;background:#fffdf5;border:8px double #d4a017;border-radius:20px;padding:22px;text-align:center;display:grid;gap:4px;justify-items:center}
+.cert .ce{font-size:60px;line-height:1}.cert h2{font-size:34px;color:#7c3aed}.cert p{margin:0;font-weight:700}.cert b{font-size:28px;font-family:"Baloo Bhaijaan 2";color:var(--ac);border-bottom:2px dashed #d4a017;padding:0 20px}
+.cert .cs{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:10px;font-size:13px;font-weight:800;color:var(--mute);flex-wrap:wrap}
+</style>
+<style>
+.hero2b{background:linear-gradient(135deg,#0b6f66 0%,#0f8f80 55%,#14a597 100%);color:#fff;overflow:hidden;position:relative}
+.hero2b::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.hero2b .in{max-width:1180px;margin:auto;padding:30px 18px 80px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;position:relative;z-index:1}
+.hero2b .chip{display:inline-block;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.hero2b h1{font-size:clamp(44px,8vw,72px);color:#fff;margin:10px 0 4px;text-shadow:0 4px 14px #0003}
+.hero2b p{margin:0 0 12px;font-size:18px;opacity:.95;max-width:30em}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{background:#ffffff1f;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.by2{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;box-shadow:0 8px 20px #0003}
+.by2 b{color:#6d28d9;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;max-width:460px}
+.stats div{background:#ffffff1f;border:1px solid #ffffff33;border-radius:18px;padding:8px;text-align:center;display:grid}
+.stats b{font-family:"Baloo Bhaijaan 2";font-size:30px;line-height:1.1;color:#fde68a}.stats span{font-size:13px;font-weight:700}
+.hb{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.hb .big{text-decoration:none;display:inline-flex;align-items:center}
+.hw{background:var(--sun);color:#92400e;border:2px solid var(--sunb);border-radius:999px;padding:8px 20px;font-weight:800}
+.fan{position:relative;height:360px}
+.fan img{position:absolute;top:20px;width:46%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:22px;border:5px solid #fff;box-shadow:0 16px 34px #0005}
+.fan img:nth-child(1){right:0;transform:rotate(6deg)}.fan img:nth-child(2){right:27%;top:0;z-index:2}.fan img:nth-child(3){right:54%;transform:rotate(-6deg)}
+@media(max-width:760px){.hero2b .in{grid-template-columns:1fr;text-align:center;justify-items:center;padding-bottom:70px}.hero2b p{margin-inline:auto}.tags,.hb{justify-content:center}.stats{margin-inline:auto;width:100%}.fan{height:230px;width:100%;max-width:380px}}
+.ujump{max-width:1180px;margin:-30px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:2}
+.ujump a{background:#fff;border:2px solid var(--mint);border-radius:18px;padding:10px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:8px;justify-content:center;box-shadow:0 8px 20px #0f8f8014;font-size:15px}
+.ujump a b{background:var(--ac);color:#fff;border-radius:10px;width:30px;height:30px;display:grid;place-items:center;flex:none}
+@media(max-width:560px){.ujump a{flex-direction:column;gap:2px;font-size:13px;padding:8px 4px}}
+.units section{scroll-margin-top:76px}
+.hfoot{background:#1b2540;color:#e2e8f0;margin-top:10px}
+.hfoot .in{max-width:1180px;margin:auto;padding:22px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hfoot .fs{font-size:36px}.hfoot b{color:#fff}.hfoot span{display:block;font-size:14px}
+.hfoot .fl{margin-inline-start:auto;display:grid;gap:2px;text-align:end}
+.hfoot .fl b{color:#fde68a}
+@media(max-width:600px){.hfoot .in{justify-content:center;text-align:center}.hfoot .fl{margin:0;text-align:center}}
+</style>
+<style>
+.dev{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.dev button{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:8px 4px;display:grid;justify-items:center;gap:2px;font-weight:800;font-size:14px}
+.dev button i{font-style:normal;font-size:34px;line-height:1.1}.dev.sh svg{width:62px;height:62px}
+.dev button.on{border-color:var(--ac);background:var(--ac2);transform:scale(1.05)}
+.dev button.ok{opacity:.55}.dev button.k0{background:#dcfce7}.dev button.k1{background:#fef3c7}.dev button.k2{background:#e0e7ff}
+.info{display:flex;gap:12px;align-items:center;margin:12px 0;padding:12px 16px}
+.bx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bx.two{grid-template-columns:1fr 1fr;margin-top:12px}
+@media(max-width:560px){.bx{grid-template-columns:1fr}}
+.bxb{border:3px dashed #94a3b8;border-radius:18px;padding:12px;font-weight:800;font-size:16px;display:grid;justify-items:center;gap:2px;background:#fff}
+.bxb small{font-size:13px;color:var(--mute);font-weight:700}.bxb.b0{border-color:#22c55e}.bxb.b1{border-color:#f59e0b}.bxb.b2{border-color:#6366f1}
+.bxb.w{animation:shake .4s;background:#ffe4e6}
+.tk{border:2px solid #cbd5e1;border-radius:18px;overflow:hidden;background:#fff}
+.tkbar{display:flex;gap:8px;align-items:center;background:#fff;border-bottom:1px solid #e2e8f0;padding:6px 10px}
+.tklogo{background:#1d62b3;color:#fff;font:800 8px/1 Tajawal,sans-serif;padding:4px;text-align:center;border-radius:4px;letter-spacing:1px}
+.tkname{background:var(--soft);border-radius:10px;padding:0 12px;font-weight:800;min-height:38px}.tkb{background:#1d62b3;color:#fff;border-radius:10px;padding:0 12px;font-weight:800;min-height:38px}
+.tkmain{display:grid;grid-template-columns:128px minmax(0,1fr) 170px;min-height:360px}
+@media(max-width:760px){.tkmain{grid-template-columns:1fr}.tklib{display:flex!important;overflow-x:auto}.tklib b{display:none}}
+.tklib{background:#f8fafc;border-inline-start:1px solid #e2e8f0;padding:8px;display:grid;gap:6px;align-content:start}
+.tklib button{background:#fff;border:2px solid #e2e8f0;border-radius:12px;display:grid;justify-items:center;font-size:13px;font-weight:800;padding:4px;flex:none;min-width:84px}
+.tklib .tic{width:44px;height:44px;display:grid;place-items:center;overflow:hidden}.tklib .tic svg{width:44px;height:44px}.tklib .tic .t3d{font-size:20px}
+.tkcol{display:flex;flex-direction:column;min-width:0}
+.tktools{display:flex;gap:4px;padding:6px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}.tktools button{background:#f1f5f9;border-radius:10px;font-size:14px;font-weight:800;padding:0 10px;min-height:38px}
+.plane{position:relative;flex:1;min-height:300px;overflow:hidden;background:#eaf4ff;touch-action:none}
+.plane .grid{position:absolute;inset:-40% -20% 0;background-image:linear-gradient(#93c5fd 1px,transparent 1px),linear-gradient(90deg,#93c5fd 1px,transparent 1px);background-size:28px 28px;background-color:#dbeafe;transform-origin:50% 100%;transition:transform .5s}
+.v-persp .grid{transform:perspective(500px) rotateX(55deg)}.v-front .grid{transform:perspective(500px) rotateX(80deg)}.v-right .grid{transform:perspective(500px) rotateX(80deg) rotateZ(90deg)}.v-top .grid{transform:none;inset:0}
+.ob{position:absolute;cursor:grab;display:grid;place-items:center;touch-action:none}.ob svg{width:100%;height:100%;filter:drop-shadow(0 6px 4px #0003)}
+.ob.sel{outline:2px dashed #e11d48;outline-offset:4px;border-radius:6px}
+.t3d{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-weight:800;white-space:nowrap;line-height:1;font-size:inherit}
+.views{position:absolute;top:8px;inset-inline-end:8px;display:grid;gap:4px}.views button{background:#fff;border-radius:10px;font-size:13px;font-weight:800;min-height:34px;padding:0 8px;box-shadow:0 2px 6px #0002}.views button.on{background:#1d62b3;color:#fff}
+.tkprop{background:#f8fafc;border-inline-end:1px solid #e2e8f0;padding:10px;display:grid;gap:8px;align-content:start}
+.hint2{color:var(--mute);font-size:14px;margin:0}.pl2{display:grid;gap:2px;font-weight:800;font-size:14px}.pl2 input[type=range]{accent-color:#1d62b3}.pl2 input:not([type]){border:2px solid #e2e8f0;border-radius:10px;padding:4px 8px;min-height:40px}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.cols button{min-height:28px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}.cols button.on{box-shadow:0 0 0 3px #1b2540}
+.dlgb{position:fixed;inset:0;background:#0f172a88;z-index:85;display:grid;place-items:center;padding:16px}.dlgb .card{width:min(380px,100%)}
+.kq{background:var(--sun);border:2px solid var(--sunb);border-radius:16px;padding:10px 14px;font-weight:700;text-align:center;margin-bottom:10px}
+.kdoc{background:#fff;border:2px solid #e2e8f0;border-radius:14px;min-height:90px;padding:12px;font-size:24px;font-weight:700;direction:rtl;white-space:pre-wrap;word-break:break-word}
+.caret{display:inline-block;width:2px;height:1.1em;background:#e11d48;vertical-align:middle;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.kb{background:#334155;border-radius:16px;padding:8px;display:grid;gap:5px;direction:rtl;margin-top:10px}
+.kr{display:flex;gap:4px;justify-content:center}.kr.ar{justify-content:flex-start;padding-inline-start:4px}
+.kb button{flex:1 1 0;min-width:0;min-height:44px;background:#f8fafc;border-radius:8px;font-weight:800;font-size:16px;padding:0 2px;box-shadow:0 3px 0 #94a3b8;position:relative;display:grid;place-items:center;line-height:1.05}
+.kb button sup{position:absolute;top:2px;inset-inline-end:4px;font-size:10px;color:#64748b}
+.kb button.sp{background:#fde68a;flex:1.6 1 0;font-size:15px}.kb button.sp small{font-size:9px;color:#92400e}.kb .k-SPACE{flex:6 1 0!important}.kr.ar button{flex:0 0 52px}
+.kb button.on{background:#f59e0b}.kb button.hit{transform:translateY(3px);box-shadow:none;background:#86efac}
+@media(max-width:560px){.kb button{font-size:13px;min-height:40px}.kb button.sp small{display:none}}
+.wd{border:2px solid #cbd5e1;border-radius:18px;overflow:hidden;background:#f3f4f6}
+.wtitle{background:#2b579a;color:#fff;padding:6px 12px;font-weight:800;font-size:14px}.wtitle b{background:#fff;color:#2b579a;border-radius:4px;padding:0 6px}
+.wrib{background:#2b579a;display:flex;gap:2px;padding:0 8px}.wrib button{color:#fff;font-weight:800;font-size:14px;border-radius:8px 8px 0 0;padding:0 12px;min-height:36px}.wrib button.on{background:#fff;color:#2b579a}
+.wtools{background:#fff;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #d1d5db}
+.wtools button,.wtools select{background:#f1f5f9;border-radius:10px;font-weight:800;font-size:14px;padding:0 10px;min-height:40px;border:1px solid #e2e8f0}
+.fcs{display:inline-flex;gap:3px}.fcs button{width:26px;min-height:26px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8}
+.syh{font-weight:800;font-size:13px;color:var(--mute)}
+.wpage{padding:16px;display:grid;place-items:center}.wdoc{background:#fff;width:min(560px,100%);min-height:230px;box-shadow:0 2px 10px #0002;padding:24px;font:500 20px/1.7 Tajawal,sans-serif;outline:none;text-align:right;color:#111}
+.wstat{background:#2b579a;color:#fff;display:flex;justify-content:space-between;padding:2px 12px;font-size:13px;font-weight:700}
+.opf{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px;font-weight:700}
+</style>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('aalami2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('aalami2:'+k,JSON.stringify(v))}catch(e){}}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+const confetti=()=>{const d=document.createElement('div');d.className='conf';const c=['#facc15','#0f8f80','#2563eb','#e11d48','#a855f7','#22c55e'];d.innerHTML=Array.from({length:70},(_,i)=>`<b style="left:${Math.random()*100}%;background:${c[i%6]};animation-delay:${Math.random()*.9}s"></b>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3400)};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const BY='أ. بدرية المشايخية';
+
+/* ---------- drawings for labs ---------- */
+const SC={
+ fort:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#8fd3f4"/><circle cx="130" cy="24" r="12" fill="#ffc531"/><path d="M0 70 40 38 70 62 100 30 160 70v50H0z" fill="#9b7a5a"/><rect y="88" width="160" height="32" fill="#e9c98b"/><rect x="46" y="54" width="68" height="40" fill="#c9965c"/><rect x="40" y="44" width="18" height="50" fill="#b9854c"/><rect x="102" y="44" width="18" height="50" fill="#b9854c"/><rect x="74" y="72" width="12" height="22" rx="6" fill="#5b3a1e"/><rect x="138" y="70" width="5" height="30" fill="#6b4a2a"/><path d="M140 72c-14-6-20 0-22 4 8-4 14-2 22-4zm0 0c14-6 20 0 22 4-8-4-14-2-22-4zm0 0c-6-12 0-16 4-18-2 8 0 12-4 18z" fill="#2a8a43"/></svg>`,
+ sea:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#ffb36b"/><circle cx="80" cy="62" r="22" fill="#ffe27a"/><rect y="62" width="160" height="34" fill="#2d7fc1"/><path d="M0 70h160M10 78h50M90 82h60" stroke="#8fd3f4" stroke-width="2"/><path d="M0 96h160v24H0z" fill="#f1d39a"/><path d="M30 88l18-14 2 14z" fill="#fff"/><path d="M48 74v14" stroke="#5b3a1e" stroke-width="2"/><path d="M24 88h30l-4 5H28z" fill="#7a4a2a"/></svg>`,
+ palm:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#bde8ff"/><rect y="84" width="160" height="36" fill="#7cc36b"/><g fill="#6b4a2a"><rect x="38" y="44" width="7" height="50"/><rect x="88" y="36" width="8" height="58"/><rect x="128" y="50" width="6" height="44"/></g><g fill="#2a8a43"><path d="M41 46c-20-8-26 0-28 6 10-6 18-3 28-6zm0 0c20-8 26 0 28 6-10-6-18-3-28-6zm0 0c-8-16 0-20 6-22-3 10 0 14-6 22z"/><path d="M92 38c-22-9-28 0-30 7 11-7 20-4 30-7zm0 0c22-9 28 0 30 7-11-7-20-4-30-7zm0 0c-9-18 0-22 7-24-4 11 0 15-7 24z"/><path d="M131 52c-16-7-21 0-23 5 8-5 15-3 23-5zm0 0c16-7 21 0 23 5-8-5-15-3-23-5z"/></g><g fill="#e0692a"><circle cx="90" cy="44" r="3"/><circle cx="95" cy="45" r="3"/></g></svg>`,
+ desert:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#ffd9a0"/><circle cx="40" cy="30" r="14" fill="#fff3c2"/><path d="M0 80c40-30 70-10 90 0s50-20 70-10v50H0z" fill="#e8a75c"/><path d="M0 100c50-20 90 0 160-12v32H0z" fill="#d68b3f"/><g fill="#7a4a2a"><path d="M100 82h22v6h-22z"/><path d="M120 82l6-10 3 2-5 9z"/><circle cx="111" cy="80" r="5"/></g><path d="M104 88v10M118 88v10" stroke="#7a4a2a" stroke-width="3"/></svg>`,
+ saturn:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#14183a"/><g fill="#fff"><circle cx="20" cy="20" r="1.5"/><circle cx="140" cy="30" r="1.2"/><circle cx="120" cy="100" r="1.5"/><circle cx="30" cy="95" r="1"/></g><ellipse cx="80" cy="60" rx="58" ry="14" fill="none" stroke="#d9b97a" stroke-width="6" transform="rotate(-15 80 60)"/><circle cx="80" cy="60" r="28" fill="#e6c27a"/><path d="M54 52h52M53 62h54M57 72h46" stroke="#c99b52" stroke-width="4"/><path d="M24 74a58 14 -15 0 0 112-31" fill="none" stroke="#d9b97a" stroke-width="6"/></svg>`,
+ school:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#bde8ff"/><rect y="92" width="160" height="28" fill="#7cc36b"/><rect x="30" y="46" width="100" height="50" fill="#fff3dc"/><path d="M24 48 80 22l56 26z" fill="#e0692a"/><g fill="#1d62b3"><rect x="40" y="58" width="16" height="12"/><rect x="104" y="58" width="16" height="12"/><rect x="72" y="70" width="16" height="26"/></g><rect x="78" y="10" width="2" height="16" fill="#555"/><path d="M80 10h14v8H80z" fill="#d9363e"/></svg>`,
+ opera:`<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#9fd8f5"/><rect y="92" width="160" height="28" fill="#c9b18a"/><rect x="22" y="50" width="116" height="44" fill="#f3e6cc"/><rect x="60" y="34" width="40" height="18" fill="#efe0c0"/><g fill="#c7a46a"><rect x="30" y="60" width="8" height="34"/><rect x="48" y="60" width="8" height="34"/><rect x="104" y="60" width="8" height="34"/><rect x="122" y="60" width="8" height="34"/></g><path d="M70 94V72a10 10 0 0 1 20 0v22z" fill="#8a6a3a"/></svg>`
+};
+
+/* ---------- data ---------- */
+const UNITS=[
+ {n:1,t:'t1',name:'حاسوبي',cover:'img/cover-u1.jpg',lessons:[
+  {n:'1.1',t:'أجزاء جهاز الحاسوب',id:'parts'},
+  {n:'1.2',t:'سطح المكتب',d:'خلفية سطح المكتب، والأيقونات، وشريط المهام.',links:[['افتح الدرس','https://smart-desk-journey.base44.app']]}]},
+ {n:2,t:'t2',name:'هيا نصمم',cover:'img/cover-u2.jpg',lessons:[
+  {n:'2.1',t:'مقدمة إلى الرسم ثلاثي الأبعاد',id:'intro3d'},
+  {n:'2.2',t:'التعامل مع شكل ثلاثي الأبعاد',id:'shape3d'},
+  {n:'2.3',t:'لنتدرب على التعامل مع شكل ثلاثي الأبعاد',id:'practice3d'},
+  {n:'2.4',t:'إنشاء نموذج ثلاثي الأبعاد',id:'model3d'},
+  {n:'2.5',t:'لنتدرب على النماذج ثلاثية الأبعاد',id:'practicemodel'},
+  {n:'2.6',t:'استكشاف النص الثلاثي الأبعاد',id:'text3d'}]},
+ {n:3,t:'t3',name:'هيا نكتب',cover:'img/cover-u3.jpg',lessons:[
+  {n:'3.1',t:'مقدمة إلى معالجة الكلمات',id:'wp'},
+  {n:'3.2',t:'كتابة نص',id:'typing'},
+  {n:'3.3',t:'لنتدرب على الكتابة',id:'practicetype'},
+  {n:'3.4',t:'التحرك داخل النص',id:'cursor'},
+  {n:'3.5',t:'لنتدرب على تحريك المؤشر',id:'practicecursor'},
+  {n:'3.6',t:'تنسيق النص',id:'format'},
+  {n:'3.7',t:'لنتدرب على تنسيق النص',id:'practiceformat'},
+  {n:'3.8',t:'أساسيات تحرير النص',id:'edit'}]}
+];
+const pg=n=>'img/p-'+String(n).padStart(3,'0')+'.jpg';
+const V=(t,a,b)=>({t,items:[a,b]});
+const Q=(q,o,ok,no)=>({q,o,ok,no});
+const TK='Tinkercad',WD='Microsoft Word';
+const T3D={warm:['هل شاهدتم رسومات ثلاثية الأبعاد داخل المدرسة أو خارجها؟ ما هي؟','ما الأشكال التي تحبون تصميمها؟'],chal:['قد يجد بعض التلاميذ صعوبة في العثور على الأشكال في تطبيق تنكركاد (Tinkercad).','قد يخطئ بعض التلاميذ ولا يدركون وجود زر التراجع (Undo).','قد يواجه بعض التلاميذ صعوبة في تحريك الشكل بسبب طريقة وضع اليد على الفأرة.'],close:['كيف نضيف شكلًا ثلاثي الأبعاد؟','كيف ندير الشكل ونغيّر لونه؟','ماذا نفعل إذا أخطأنا؟']};
+const L={
+parts:{u:1,n:'1.1',title:'أجزاء جهاز الحاسوب',short:'أجزاء الحاسوب',tool:'جهاز الحاسوب',
+ desc:'يهدف الدرس إلى تعريف التلاميذ الأجزاء الأساسية لجهاز الحاسوب والأجهزة الملحقة به والتمييز بينهما، بالإضافة إلى تحديد الأجزاء الأساسية لوحدة نظام الحاسوب، والتعرف إلى الحاسوب المكتبي متعدد الإمكانات.',
+ prior:{t:'ماذا نعرف عن الحاسوب؟',s:'هيا نتذكر ما نعرفه عن جهاز الحاسوب',pairs:[['🖱️ الفأرة','نحرّك بها المؤشر'],['⌨️ لوحة المفاتيح','نكتب بها'],['🖥️ الشاشة','نرى عليها الصور'],['🔊 السماعات','نسمع منها الصوت']]},
+ goals:[['🖥️','تمييز الأجزاء الأساسية لجهاز الحاسوب.'],['🖨️','تمييز الأجزاء الملحقة بجهاز الحاسوب.'],['🧩','تسمية الأجزاء الأساسية لوحدة نظام الحاسوب.'],['💻','التعرف إلى الحاسوب متعدد الإمكانات.']],
+ terms:[['🖱️','فأرة','Mouse','جزء نحرّك به المؤشر على الشاشة وننقر به.'],['⌨️','لوحة مفاتيح','Keyboard','نكتب بها الحروف والأرقام.'],['🗄️','وحدة النظام','System Unit','الصندوق الذي فيه عقل الحاسوب.'],['🖥️','شاشة','Monitor','نرى عليها الصور والكتابة.'],['🖨️','طابعة','Printer','تطبع ما في الحاسوب على الورق.'],['📠','الماسح الضوئي','Scanner','ينقل الصور الورقية إلى الحاسوب.'],['🧠','المعالج','Processor','عقل الحاسوب الذي ينفّذ الأوامر.'],['💾','القرص الصلب','Hard Disc Drive','يحفظ الملفات داخل الحاسوب.']],
+ value:V('أحافظ على أجهزتي',Q('سكب أحمد عصيرًا بجانب لوحة المفاتيح. ماذا يفعل؟',[['🧻','يبعد العصير وينظّف بحذر ويخبر المعلمة',1],['🙈','يتركه ويكمل اللعب',0]],'أحسنت! نحافظ على أجهزة المدرسة نظيفة وسليمة.','الماء والعصير يُتلفان الأجهزة، فكّر مرة أخرى.'),Q('انتهت الحصة في مختبر الحاسوب.',[['🔌','أغلق الحاسوب بالطريقة الصحيحة وأرتّب مكاني',1],['🏃','أخرج بسرعة وأترك كل شيء',0]],'رائع! النظام يحافظ على الأجهزة.','حاول مرة أخرى، ماذا يفعل الطالب المرتّب؟')),
+ intro:{av:'boy',say:'أريد أن أطبع رسمتي وأسمع أغنية 🎵 أي جهاز أحتاج؟',cards:[{e:'🎨',q:'لأطبع رسمتي على ورقة أحتاج…',o:[['🖨️','الطابعة',1],['🎧','السماعات',0],['📷','الكاميرا',0]]},{e:'🎵',q:'لأسمع الأغنية أحتاج…',o:[['🔊','مكبر الصوت',1],['🖨️','الطابعة',0],['📠','الماسح',0]]}],today:'اليوم سنتعرّف إلى أجزاء جهاز الحاسوب الأساسية والملحقة.'},
+ stations:[['🖥️','أجزاء جهاز الحاسوب',17],['🧩','الأجزاء الأساسية',18],['✏️','حدّد الجهاز الذي تحتاجه',19],['🔍','داخل وحدة النظام',20],['🧪','جرّب: اكتشف الأجزاء','parts'],['✏️','حدّد الجهاز الذي تحتاجه 2',21],['💻','الحاسوب متعدد الإمكانات',22]],
+ race:{t:'سباق أبطال الحاسوب',m:['🖱️','🖨️','🗄️','💻'],q:[['بأي جزء نحرّك المؤشر؟','Which part moves the pointer?',[['Mouse','الفأرة',1],['Printer','الطابعة',0],['Speakers','السماعات',0]]],['أي جهاز ملحق يطبع على الورق؟','Which device prints on paper?',[['Printer','الطابعة',1],['Scanner','الماسح',0],['Webcam','كاميرا الويب',0]]],['أين يوجد المعالج؟','Where is the processor?',[['System Unit','وحدة النظام',1],['Keyboard','لوحة المفاتيح',0],['Mouse','الفأرة',0]]],['حاسوب شاشته ووحدة نظامه في قطعة واحدة:','Screen and system unit in one piece:',[['All-in-one','متعدد الإمكانات',1],['Printer','طابعة',0],['Scanner','ماسح',0]]]]},
+ chal:{t:'تحدي الأجزاء',q:[['⌨️','نكتب الحروف بـ…','We type letters with…',[['Keyboard','لوحة المفاتيح',1],['Monitor','الشاشة',0]]],['🎤','لنسجّل صوتنا نستخدم…','To record our voice we use…',[['Microphone','الميكروفون',1],['Printer','الطابعة',0]]],['📷','لنتحدث بالصوت والصورة نحتاج…','For a video call we need…',[['Webcam','كاميرا الويب',1],['Scanner','الماسح',0]]],['💾','نحفظ الملفات داخل الحاسوب في…','Files are kept in the…',[['Hard Disc','القرص الصلب',1],['Mouse','الفأرة',0]]],['🧩','أي مما يأتي جزء ملحق؟','Which is an extra device?',[['Printer','الطابعة',1],['Processor','المعالج',0]]]]},
+ teach:{warm:['ما الأجزاء التي تراها في جهاز الحاسوب أمامك؟','ماذا نحتاج لنطبع صورة؟ ولنسمع صوتًا؟'],chal:['قد يخلط بعض التلاميذ بين الأجزاء الأساسية والأجزاء الملحقة بجهاز الحاسوب.','قد يجد بعض التلاميذ صعوبة في تسمية الأجزاء الموجودة داخل وحدة النظام.'],close:['اذكر جزأين أساسيين لجهاز الحاسوب.','اذكر جهازًا ملحقًا ووظيفته.','ما الأجزاء الموجودة داخل وحدة النظام؟']}},
+
+intro3d:{u:2,n:'2.1',title:'مقدمة إلى الرسم ثلاثي الأبعاد',short:'الرسم ثلاثي الأبعاد',tool:TK,
+ desc:'يهدف الدرس إلى تعريف التلاميذ الفرق بين الشكل ثنائي الأبعاد (2D) والشكل ثلاثي الأبعاد (3D)، وكذلك التعرف إلى تطبيق تنكركاد (Tinkercad) للتصميم ثلاثي الأبعاد.',
+ prior:{t:'ماذا نتذكر عن سطح المكتب؟',s:'مراجعة سريعة لدرس «سطح المكتب»',pairs:[['🖼️ الخلفية','صورة سطح المكتب'],['📌 شريط المهام','الشريط أسفل الشاشة'],['🔷 الأيقونة','صورة صغيرة تفتح برنامجًا'],['🪟 زر ابدأ','نفتح منه البرامج']]},
+ goals:[['🔺','التمييز بين الأشكال ثنائية الأبعاد والأشكال ثلاثية الأبعاد.'],['🧊','التعرف إلى تطبيق تنكركاد (Tinkercad) للتصميم ثلاثي الأبعاد.']],
+ terms:[['⬛','شكل ثنائي الأبعاد','2D Shape','شكل مسطّح مثل المربع والدائرة، له طول وعرض فقط.'],['🧊','شكل ثلاثي الأبعاد','3D Shape','شكل مجسّم مثل المكعب والكرة، له طول وعرض وارتفاع.'],['📚','مكتبة الأشكال','Shapes Library','المكان الذي نختار منه الأشكال في التطبيق.']],
+ value:V('أتعاون مع زملائي',Q('زميلك لم يعرف الفرق بين المربع والمكعب.',[['🤝','أشرح له بلطف باستخدام مجسّم',1],['😆','أضحك عليه',0]],'أحسنت! نساعد زملاءنا بلطف.','كيف ستشعر لو ضحك عليك أحد؟ حاول مرة أخرى.'),Q('في المجموعة مكعب واحد لنلمسه.',[['🔄','نتبادل الأدوار في لمسه',1],['✋','آخذه لنفسي فقط',0]],'رائع! تبادل الأدوار من التعاون.','فكّر في زملائك، حاول مرة أخرى.')),
+ intro:{av:'girl',say:'عندي صندوق فيه مجسّمات 📦 مكعب وكرة ومخروط! هل يمكن أن نرسمها بالحاسوب؟',cards:[{e:'🎲',q:'شكل المكعب في الحقيقة…',o:[['🧊','مجسّم ثلاثي الأبعاد',1],['⬛','مسطّح مثل الورقة',0],['〰️','خط فقط',0]]},{e:'💻',q:'نصمّم المجسّمات في الحاسوب بتطبيق…',o:[['🧊','تنكركاد Tinkercad',1],['🖨️','الطابعة',0],['🎵','مشغل الموسيقى',0]]}],today:'اليوم سنتعرّف إلى الأشكال ثنائية وثلاثية الأبعاد وتطبيق تنكركاد.'},
+ stations:[['🔺','مقدمة إلى الرسم ثلاثي الأبعاد',33],['🧊','الأشكال حولنا',34],['💻','تطبيق تنكركاد',35],['🧪','جرّب: صنّف الأشكال','shapes'],['✏️','حدّد الأشكال ثلاثية الأبعاد',36],['✏️','الصق الصور في الفئة الصحيحة',37]],
+ race:{t:'سباق المجسّمات',m:['⬛','🧊','⚽','💻'],q:[['أي شكل ثنائي الأبعاد؟','Which shape is 2D?',[['Square','مربع',1],['Cube','مكعب',0],['Sphere','كرة',0]]],['أي شكل ثلاثي الأبعاد؟','Which shape is 3D?',[['Cube','مكعب',1],['Circle','دائرة',0],['Triangle','مثلث',0]]],['الكرة شكل…','A ball is…',[['3D','ثلاثي الأبعاد',1],['2D','ثنائي الأبعاد',0]]],['تطبيق نصمّم به الأشكال ثلاثية الأبعاد:','An app to design 3D shapes:',[['Tinkercad','تنكركاد',1],['Word','وورد',0]]]]},
+ chal:{t:'تحدي الأبعاد',q:[['🍦','مخروط المثلجات شكل…','An ice-cream cone is…',[['3D','ثلاثي الأبعاد',1],['2D','ثنائي الأبعاد',0]]],['📄','صورة دائرة على الورقة شكل…','A circle drawn on paper is…',[['2D','ثنائي الأبعاد',1],['3D','ثلاثي الأبعاد',0]]],['🎁','صندوق الهدية يشبه…','A gift box looks like a…',[['Cube','مكعب',1],['Circle','دائرة',0]]],['🥫','علبة العصير تشبه…','A juice can looks like a…',[['Cylinder','أسطوانة',1],['Square','مربع',0]]],['🌐','الشكل ثلاثي الأبعاد له…','A 3D shape has…',[['L+W+H','طول وعرض وارتفاع',1],['Length only','طول فقط',0]]]]},
+ teach:{warm:['ماذا نسمي هذه الأشكال؟ (اعرض مجسّمات: كرة، مكعب، مخروط)','هل يمكن رسمها باستخدام جهاز الحاسوب؟ وما التطبيق الذي نستخدمه؟','هل سبق لكم الرسم باستخدام الحاسوب؟'],chal:['قد يتداخل لدى بعض التلاميذ مفهوما الشكل ثنائي الأبعاد والشكل ثلاثي الأبعاد.','قد يجد بعض التلاميذ صعوبة في استيعاب المفهوم المجرد للشكل ثلاثي الأبعاد، لا سيما عندما لا تتوفر المجسّمات الحقيقية أمامهم.'],close:['ما الفرق بين المربع والمكعب؟','اذكر شكلًا ثلاثي الأبعاد تراه في الصف.','ما اسم التطبيق الذي نصمّم به الأشكال ثلاثية الأبعاد؟'],extra:'نشاط مقترح من الدليل: استكشاف «سلة المجسّمات».'}},
+
+shape3d:{u:2,n:'2.2',title:'التعامل مع شكل ثلاثي الأبعاد',short:'التعامل مع الأشكال',tool:TK,
+ desc:'يهدف الدرس إلى تعريف التلاميذ كيفية إنشاء تصميم ثلاثي الأبعاد وتحريره باستخدام تطبيق تنكركاد (Tinkercad)، بالإضافة إلى تدوير الشكل، وتغيير حجمه ولونه، وحذفه.',
+ prior:{t:'ماذا نتذكر عن الأشكال؟',s:'مراجعة سريعة لدرس «مقدمة إلى الرسم ثلاثي الأبعاد»',pairs:[['⬛ مربع','شكل ثنائي الأبعاد'],['🧊 مكعب','شكل ثلاثي الأبعاد'],['⚪ دائرة','مسطّحة على الورق'],['💻 Tinkercad','تطبيق التصميم']]},
+ goals:[['🔑','الدخول إلى تطبيق تنكركاد (Tinkercad).'],['➕','إضافة شكل ثلاثي الأبعاد.'],['🔄','تدوير شكل ثلاثي الأبعاد.'],['🎨','تغيير حجم ولون الشكل ثلاثي الأبعاد.'],['🗑️','حذف شكل ثلاثي الأبعاد.']],
+ terms:[['🔄','تدوير','Rotate','نلفّ الشكل لنغيّر اتجاهه.'],['↩️','زر التراجع','Undo','يُرجع آخر خطوة إذا أخطأنا.'],['🗑️','مفتاح الحذف','Delete','يمسح الشكل المحدّد.']],
+ value:V('أصبر وأحاول',Q('أخطأت في تصميمك وتغيّر شكله.',[['↩️','أضغط «تراجع» وأحاول من جديد',1],['😡','أغضب وأترك العمل',0]],'أحسنت! الخطأ فرصة للتعلّم.','لا بأس بالخطأ، جرّب مرة أخرى بهدوء.'),Q('زميلك يحاول أن يدير شكله ولم ينجح.',[['🙋','أشجعه وأريه الطريقة',1],['🖱️','آخذ الفأرة منه وأعمل بدلًا عنه',0]],'رائع! التشجيع يساعد زميلك على التعلّم.','دعه يتعلّم بنفسه، فكّر مرة أخرى.')),
+ intro:{av:'boy',say:'أريد أن أصمّم مكعبًا أحمر كبيرًا 🟥 وأديره قليلًا! كيف أفعل ذلك؟',cards:[{e:'🧊',q:'لنلفّ الشكل نستخدم…',o:[['🔄','التدوير',1],['🗑️','الحذف',0],['🖨️','الطباعة',0]]},{e:'😮',q:'أخطأت! ماذا أضغط؟',o:[['↩️','زر التراجع',1],['🔊','السماعات',0],['⏻','زر الإغلاق',0]]}],today:'اليوم سنتعلّم كيف نضيف شكلًا ثلاثي الأبعاد وندوّره ونغيّر حجمه ولونه.'},
+ stations:[['🧊','التعامل مع شكل ثلاثي الأبعاد',38],['🔑','الدخول إلى تنكركاد',39],['🌐','صفحة التطبيق',40],['✨','أنشئ تصميمًا جديدًا',41],['➕','أضف مكعبًا',42],['🔄','أدر الشكل',43],['↔️','غيّر حجم الشكل',44],['🎨','غيّر لون الشكل',45],['🧪','جرّب: صمّم بنفسك','tinker'],['⚽','تدريب: أضف كرة',46],['🗑️','احذف الشكل',47]],
+ race:{t:'سباق المصممين',m:['➕','🔄','🎨','🗑️'],q:[['لنلفّ الشكل نستخدم:','To turn a shape we use:',[['Rotate','تدوير',1],['Delete','حذف',0],['Undo','تراجع',0]]],['لنُرجع آخر خطوة نضغط:','To go back one step:',[['Undo','تراجع',1],['Delete','حذف',0],['Copy','نسخ',0]]],['لنمسح الشكل نضغط:','To remove a shape:',[['Delete','حذف',1],['Rotate','تدوير',0],['Undo','تراجع',0]]],['لنغيّر لون الشكل نختار…','To change the colour we choose…',[['Color','اللون',1],['Size','الحجم',0],['Delete','الحذف',0]]]]},
+ chal:{t:'تحدي الأشكال',q:[['🧊','أضفت مكعبًا. لأجعله أكبر أغيّر…','To make the cube bigger I change its…',[['Size','الحجم',1],['Color','اللون',0]]],['🔴','لأجعل الكرة حمراء أغيّر…','To make the ball red I change its…',[['Color','اللون',1],['Size','الحجم',0]]],['↩️','حذفت شكلًا بالخطأ! أضغط…','I deleted a shape by mistake! I press…',[['Undo','تراجع',1],['Delete','حذف',0]]],['🖱️','قبل تغيير الشكل يجب أن…','Before changing a shape I must…',[['Select','أحدّده',1],['Close','أغلق التطبيق',0]]],['🔄','أريد أن يميل المخروط. أستخدم…','To tilt the cone I use…',[['Rotate','التدوير',1],['Color','اللون',0]]]]},
+ teach:{warm:['هل شاهدتم رسومات ثلاثية الأبعاد داخل المدرسة أو خارجها؟ ما هي؟ هل ترغبون بمحاكاتها؟'],chal:T3D.chal.concat(['قد ينتقل بعض التلاميذ إلى أداة رسم الأشكال ثنائية الأبعاد ولا يجدون الأشكال ثلاثية الأبعاد؛ وجّههم لمكتبة الأشكال الأساسية.']),close:T3D.close}},
+
+practice3d:{u:2,n:'2.3',title:'لنتدرب على التعامل مع شكل ثلاثي الأبعاد',short:'التدرب على الأشكال',tool:TK,
+ desc:'يهدف الدرس إلى مراجعة المعارف والمهارات التي تعلّمها التلاميذ في الدرس السابق، وتمييز الأدوات المستخدمة في تطبيق تنكركاد (Tinkercad)، وخطوات إضافة الأشكال ثلاثية الأبعاد، والتحكم فيها.',
+ prior:{t:'ماذا نتذكر عن تنكركاد؟',s:'مراجعة سريعة لدرس «التعامل مع شكل ثلاثي الأبعاد»',pairs:[['🔄 Rotate','تدوير'],['↩️ Undo','تراجع'],['🗑️ Delete','حذف'],['🎨 اللون','نغيّر لون الشكل']]},
+ goals:[['🔄','التدرب على مهارة تدوير الأشكال ثلاثية الأبعاد.'],['🔢','ترتيب خطوات إضافة الأشكال ثلاثية الأبعاد.'],['🧰','تمييز أدوات تطبيق تنكركاد (Tinkercad).']],
+ terms:[['🔄','تدوير','Rotate','نلفّ الشكل لنغيّر اتجاهه.'],['↩️','زر التراجع','Undo','يُرجع آخر خطوة.'],['🗑️','حذف','Delete','يمسح الشكل المحدّد.']],
+ value:V('أتقن عملي',Q('انتهيت من التدريب بسرعة.',[['🔍','أراجع عملي وأتأكد منه',1],['😴','أجلس دون عمل',0]],'أحسنت! المراجعة تجعل عملك أجمل.','الطالب المتقن يراجع عمله، حاول مرة أخرى.'),Q('رأيت تصميمًا جميلًا لزميلك.',[['👏','أمدحه وأتعلّم منه',1],['🙄','أقول إنه ليس جميلًا',0]],'رائع! الكلمة الطيبة تسعد زملاءنا.','فكّر في مشاعر زميلك، حاول مرة أخرى.')),
+ intro:{av:'girl',say:'نسيت خطوات إضافة الشكل 😅 هل تتذكرها معي؟',cards:[{e:'1️⃣',q:'أول خطوة لإضافة شكل:',o:[['📚','أختار الشكل من المكتبة',1],['🗑️','أضغط حذف',0],['🖨️','أطبع',0]]},{e:'🎯',q:'بعد اختيار الشكل…',o:[['🖱️','أضعه على مستوى العمل',1],['❌','أغلق التطبيق',0],['🔊','أرفع الصوت',0]]}],today:'اليوم سنتدرّب على تدوير الأشكال وترتيب خطوات إضافتها.'},
+ stations:[['🧊','لنتدرب على التعامل مع الأشكال',48],['🔢','رقّم خطوات إضافة الشكل',49],['🔗','طابق بين الأشكال والأداة',50],['✔️','ضع علامة أمام ما استخدمته',51],['🧪','جرّب: تحدّي التصميم','tinker']],
+ race:{t:'سباق التدريب',m:['📚','🖱️','🔄','🎨'],q:[['من أين نختار الأشكال؟','Where do we pick shapes from?',[['Shapes','مكتبة الأشكال',1],['Trash','سلة المحذوفات',0]]],['أين نضع الشكل؟','Where do we place the shape?',[['Workplane','مستوى العمل',1],['Desktop','سطح المكتب',0]]],['لنغيّر اتجاه الشكل:','To change direction:',[['Rotate','تدوير',1],['Undo','تراجع',0]]],['لنغيّر لونه نختار:','To change colour choose:',[['Color','اللون',1],['Delete','حذف',0]]]]},
+ chal:{t:'تحدي المتدرب',q:[['1️⃣','الخطوة الأولى لإضافة شكل:','First step to add a shape:',[['Choose shape','أختار الشكل',1],['Change color','أغيّر اللون',0]]],['🖱️','لتحديد الشكل…','To select a shape…',[['Click it','أنقر عليه',1],['Press Delete','أضغط حذف',0]]],['🔄','أداة التدوير تظهر على شكل…','The rotate tool looks like…',[['Curved arrow','سهم دائري',1],['Trash can','سلة',0]]],['↩️','زر التراجع يُرجع…','Undo brings back…',[['Last step','آخر خطوة',1],['Everything','كل شيء',0]]],['🗑️','لحذف شكل نحدّده ثم نضغط…','To delete a shape select it and press…',[['Delete','حذف',1],['Enter','إدخال',0]]]]},
+ teach:{warm:['كيف يمكن إضافة الشكل ثلاثي الأبعاد؟','ما الأشكال التي تفضلونها؟','في أي اتجاه يمكننا تدوير الأشكال ثلاثية الأبعاد؟ وكيف؟'],chal:['قد يواجه بعض التلاميذ صعوبة في التحكم بالكائنات ثلاثية الأبعاد وتحريكها لليمين أو اليسار وللأعلى أو الأسفل.','قد يظن بعض التلاميذ أن الأشكال ثلاثية الأبعاد ثابتة ولا يمكن تعديلها أو تنسيقها.'],close:T3D.close}},
+
+model3d:{u:2,n:'2.4',title:'إنشاء نموذج ثلاثي الأبعاد',short:'النموذج ثلاثي الأبعاد',tool:TK,
+ desc:'يهدف الدرس إلى تعريف التلاميذ كيفية إنشاء نموذج ثلاثي الأبعاد من عدة أشكال، والتحكم في طرق العرض، وتحريك الأشكال، وتكرارها.',
+ prior:{t:'ماذا نتذكر عن تصميم الأشكال؟',s:'مراجعة سريعة لدروس تنكركاد',pairs:[['➕ إضافة','نختار الشكل من المكتبة'],['🔄 تدوير','نغيّر اتجاه الشكل'],['🎨 اللون','نلوّن الشكل'],['↩️ تراجع','نُرجع آخر خطوة']]},
+ goals:[['🍦','إضافة نموذج ثلاثي الأبعاد.'],['👁️','التحكم في طرق العرض (أمامي، علوي، أيمن).'],['↕️','تحريك الشكل ثلاثي الأبعاد.'],['📑','تكرار الأشكال (نسخ ولصق).'],['🎨','إضافة أشكال مختلفة والتحكم بها.'],['💾','حفظ وفتح ملف المشروع.']],
+ terms:[['👁️','طرق العرض','View Controls','أدوات نرى بها التصميم من الأمام أو الأعلى أو الجانب.'],['📑','نسخ','Copy','نأخذ نسخة من الشكل.'],['📋','لصق','Paste','نضع النسخة في التصميم.']],
+ value:V('أبدع وأشارك',Q('صمّمت كرة مثلجات جميلة.',[['🙋','أعرضها على زملائي وأشرح كيف صنعتها',1],['🔒','أخفيها حتى لا يقلّدها أحد',0]],'أحسنت! مشاركة المعرفة تجعلنا نتعلّم معًا.','المشاركة جميلة، فكّر مرة أخرى.'),Q('زميلك يريد أن يجرّب فكرتك.',[['😊','أسمح له وأساعده',1],['😠','أرفض بغضب',0]],'رائع! نحب أن نساعد غيرنا.','حاول مرة أخرى بلطف.')),
+ intro:{av:'boy',say:'أريد أن أصمّم كرة مثلجات 🍦 بثلاث كرات ملونة فوق المخروط!',cards:[{e:'🍦',q:'المخروط والكرات معًا تصنع…',o:[['🧩','نموذجًا ثلاثي الأبعاد',1],['📄','ورقة',0],['🔊','صوتًا',0]]},{e:'⚽',q:'أريد كرة ثانية مثل الأولى. أستخدم…',o:[['📑','النسخ واللصق',1],['🗑️','الحذف',0],['↩️','التراجع',0]]}],today:'اليوم سنصمّم نموذجًا ثلاثي الأبعاد ونغيّر طرق العرض ونكرّر الأشكال.'},
+ stations:[['🍦','إنشاء نموذج ثلاثي الأبعاد',52],['🔄','أدر المخروط',53],['👁️','أدوات التحكم بطرق العرض',54],['➡️','العرض الأيمن',55],['⬆️','العرض العلوي',56],['⬜','المنظور الأمامي',57],['↕️','حرّك الكرة',58],['📑','كرّر الشكل',59],['🧪','جرّب: اصنع المثلجات','tinker'],['✏️','تدريب: كرة المثلجات',60]],
+ race:{t:'سباق صانعي النماذج',m:['🍦','👁️','↕️','📑'],q:[['لنرى التصميم من الأعلى نختار:','To see the design from above:',[['Top','العرض العلوي',1],['Right','الأيمن',0],['Front','الأمامي',0]]],['لنأخذ نسخة من الشكل:','To make a copy of a shape:',[['Copy','نسخ',1],['Delete','حذف',0]]],['لنضع النسخة:','To place the copy:',[['Paste','لصق',1],['Undo','تراجع',0]]],['المثلجات مصنوعة من مخروط و…','Ice cream is a cone and…',[['Spheres','كرات',1],['Cubes','مكعبات',0]]]]},
+ chal:{t:'تحدي النماذج',q:[['🍦','لأضع الكرة فوق المخروط أقوم بـ…','To put the ball on the cone I…',[['Move it','تحريكها',1],['Delete it','حذفها',0]]],['📑','أريد 3 كرات متشابهة. أستخدم…','I want 3 matching balls. I use…',[['Copy & Paste','النسخ واللصق',1],['Rotate','التدوير',0]]],['👁️','لأرى الجانب الأيمن من النموذج أختار…','To see the right side I pick…',[['Right','العرض الأيمن',1],['Top','العلوي',0]]],['💾','لنعود إلى تصميمنا لاحقًا يجب أن…','To come back later we must…',[['Save','نحفظه',1],['Delete','نحذفه',0]]],['🎨','لجعل كل كرة بنكهة مختلفة نغيّر…','To give each ball a flavour we change…',[['Color','اللون',1],['Size','الحجم',0]]]]},
+ teach:{warm:['كيف يمكن رسم هذه القطعة؟ (اعرض النموذج النهائي لكرة المثلجات)','ما الأدوات اللازمة لذلك؟','ما النماذج التي ترغبون برسمها أيضًا؟'],chal:['قد يواجه بعض التلاميذ صعوبة في التحكم بالأشكال وتحريكها بالفأرة.','قد يجد بعض التلاميذ صعوبة في تكرار الأشكال، خاصة الصغيرة منها.','قد ينسى بعض التلاميذ إمكانية التراجع عند وجود أخطاء.'],close:['كيف نغيّر طريقة عرض التصميم؟','كيف نكرّر شكلًا؟','ما خطوات حفظ المشروع؟'],extra:'تمهيد مقترح من الدليل: عرض فيديو قصير بالذكاء الاصطناعي عن النماذج ثلاثية الأبعاد.'}},
+
+practicemodel:{u:2,n:'2.5',title:'لنتدرب على النماذج ثلاثية الأبعاد',short:'التدرب على النماذج',tool:TK,
+ desc:'يهدف الدرس إلى تعزيز المعارف والمهارات التي تعلّمها التلاميذ في الدرس السابق، والتدرب على طرق العرض، وتكرار الأشكال، وحفظ النماذج ثلاثية الأبعاد.',
+ prior:{t:'ماذا نتذكر عن النماذج؟',s:'مراجعة سريعة لدرس «إنشاء نموذج ثلاثي الأبعاد»',pairs:[['⬆️ Top','العرض العلوي'],['➡️ Right','العرض الأيمن'],['📑 Copy','نسخ'],['📋 Paste','لصق']]},
+ goals:[['🧰','تمييز الأدوات المستخدمة في بناء النماذج ثلاثية الأبعاد.'],['👁️','تمييز طرق العرض في تطبيق تنكركاد.'],['📑','تحديد الأداة المستخدمة في تكرار الأشكال.'],['💾','ترتيب خطوات حفظ نموذج ثلاثي الأبعاد.']],
+ terms:[['👁️','طرق العرض','View Controls','نرى بها التصميم من جهات مختلفة.'],['📑','نسخ','Copy','نأخذ نسخة من الشكل.'],['📋','لصق','Paste','نضع النسخة.']],
+ value:V('أنظّم وقتي',Q('بقي وقت قليل على نهاية الحصة.',[['💾','أحفظ عملي أولًا',1],['🎮','أبدأ شيئًا جديدًا ولا أحفظ',0]],'أحسنت! الحفظ يحمي تعبك.','قد يضيع عملك، فكّر مرة أخرى.'),Q('أنهيت تدريبي قبل زملائي.',[['🤝','أساعد من يحتاج بإذن المعلمة',1],['📢','أرفع صوتي وأزعج الصف',0]],'رائع! المساعدة من أخلاق المتعلم.','حاول مرة أخرى بهدوء.')),
+ intro:{av:'girl',say:'صمّمت نموذجًا رائعًا 🏰 لكن لا أعرف كيف أراه من الأعلى ولا كيف أحفظه!',cards:[{e:'⬆️',q:'لأرى نموذجي من الأعلى أختار…',o:[['⬆️','العرض العلوي',1],['➡️','العرض الأيمن',0],['🗑️','الحذف',0]]},{e:'💾',q:'حتى لا يضيع تصميمي…',o:[['💾','أحفظه',1],['❌','أغلقه فورًا',0],['🗑️','أحذفه',0]]}],today:'اليوم سنتدرّب على طرق العرض وتكرار الأشكال وحفظ النماذج.'},
+ stations:[['🏰','لنتدرب على النماذج',61],['✏️','تدريب النماذج',62],['👁️','اكتب طريقة عرض كل صورة',63],['🔢','رقّم خطوات تكرار النموذج',64],['🧪','جرّب: نموذجك الخاص','tinker']],
+ race:{t:'سباق النماذج',m:['⬆️','➡️','📑','💾'],q:[['هذه الصورة من الأعلى. هي:','This picture is from above:',[['Top','العرض العلوي',1],['Front','الأمامي',0]]],['هذه الصورة من الجانب. هي:','This picture is from the side:',[['Right','العرض الأيمن',1],['Top','العلوي',0]]],['لتكرار الشكل أستخدم:','To repeat a shape I use:',[['Copy','نسخ',1],['Rotate','تدوير',0]]],['لا يضيع التصميم إذا…','The design is kept if we…',[['Save','نحفظه',1],['Delete','نحذفه',0]]]]},
+ chal:{t:'تحدي النماذج',q:[['1️⃣','أول خطوة لتكرار شكل:','First step to repeat a shape:',[['Select','أحدّد الشكل',1],['Paste','ألصق',0]]],['2️⃣','بعد تحديد الشكل:','After selecting:',[['Copy','أنسخ',1],['Delete','أحذف',0]]],['3️⃣','بعد النسخ:','After copying:',[['Paste','ألصق',1],['Rotate','أدوّر',0]]],['🏠','زر يعيد العرض الافتراضي:','Button for the default view:',[['Home view','العرض الرئيسي',1],['Delete','الحذف',0]]],['🌍','النموذج الذي يحاكي شيئًا حقيقيًا:','A model like a real thing:',[['Real object','كائن واقعي',1],['Letter','حرف',0]]]]},
+ teach:{warm:['هل ترغبون بإنشاء نماذج ثلاثية الأبعاد تحاكي كائنات واقعية؟','ما هذه الكائنات؟','ما الأدوات التي ستستخدمونها لإنشاء تلك النماذج؟'],chal:['قد يخلط بعض التلاميذ بين الأدوات المستخدمة في بناء النماذج ثلاثية الأبعاد.','قد يعتقد بعض التلاميذ أنه لا يمكن التحكم بالأشكال التي تم تكرارها.'],close:['لماذا نكرّر الأشكال؟','ما خطوات حفظ الرسومات في تطبيق تنكركاد؟']}},
+
+text3d:{u:2,n:'2.6',title:'استكشاف النص الثلاثي الأبعاد',short:'النص الثلاثي الأبعاد',tool:TK,
+ desc:'يهدف الدرس إلى تعريف التلاميذ كيفية إضافة نص ثلاثي الأبعاد إلى التصميم وتغيير لونه، وإعادة تسمية المشروع، وتصدير التصميم وفتحه.',
+ prior:{t:'ماذا نتذكر عن النماذج؟',s:'مراجعة سريعة لدروس التصميم',pairs:[['🧊 شكل ثلاثي الأبعاد','له طول وعرض وارتفاع'],['📑 نسخ ولصق','تكرار الشكل'],['👁️ طرق العرض','نرى التصميم من جهات مختلفة'],['💾 حفظ','لا يضيع التصميم']]},
+ goals:[['🔤','إضافة نص ثلاثي الأبعاد إلى التصميم.'],['🎨','تغيير لون النص ثلاثي الأبعاد.'],['✏️','إعادة تسمية المشروع.'],['📤','تصدير التصميم ثلاثي الأبعاد وفتحه.']],
+ terms:[['🔤','نص ثلاثي الأبعاد','3D Text','كلمات مجسّمة لها طول وعرض وارتفاع.'],['✏️','إعادة تسمية','Rename','نغيّر اسم المشروع.'],['📤','تصدير','Export','نحفظ التصميم ملفًا نستخدمه خارج التطبيق.']],
+ value:V('أعتز بوطني',Q('ستكتب كلمة بنص ثلاثي الأبعاد لمعرض المدرسة.',[['🇴🇲','أكتب «عُمان» أو «أحب وطني»',1],['🤪','أكتب كلمة غير لائقة',0]],'أحسنت! كلماتنا الجميلة تعبّر عنا.','اختر كلمة تليق بمعرض المدرسة.'),Q('زميلك كتب اسمه وأخطأ في حرف.',[['🙂','أنبّهه بلطف',1],['📢','أضحك وأخبر الجميع',0]],'رائع! التنبيه اللطيف يساعد زميلك.','فكّر في مشاعره، حاول مرة أخرى.')),
+ intro:{av:'boy',say:'أريد أن أكتب اسمي بحروف مجسّمة ملونة 🔤✨ وأحفظ التصميم في جهازي!',cards:[{e:'🔤',q:'لأكتب اسمي مجسّمًا أضيف…',o:[['🔤','نصًا ثلاثي الأبعاد',1],['⚪','دائرة مسطّحة',0],['🗑️','سلة',0]]},{e:'📤',q:'لأحفظ التصميم ملفًا في جهازي…',o:[['📤','أصدّره',1],['🗑️','أحذفه',0],['🔄','أدوّره',0]]}],today:'اليوم سنضيف نصًا ثلاثي الأبعاد ونسمّي المشروع ونصدّره.'},
+ stations:[['🔤','استكشاف النص ثلاثي الأبعاد',65],['🌐','فتح التطبيق',66],['✏️','أعد تسمية المشروع',67],['➕','أضف نصًا ثلاثي الأبعاد',68],['🎨','غيّر لون النص',69],['📤','صدّر التصميم',70],['📂','افتح التصميم',71],['🧪','جرّب: اكتب اسمك مجسّمًا','tinkertext'],['✏️','تدريب: أضف مزيدًا من النصوص',72]],
+ race:{t:'سباق الحروف المجسّمة',m:['✏️','🔤','🎨','📤'],q:[['لنغيّر اسم المشروع:','To change the project name:',[['Rename','إعادة تسمية',1],['Delete','حذف',0]]],['كلمات مجسّمة تُسمّى:','3D words are called:',[['3D Text','نص ثلاثي الأبعاد',1],['2D Shape','شكل ثنائي الأبعاد',0]]],['لنلوّن النص نختار:','To colour the text choose:',[['Color','اللون',1],['Size','الحجم',0]]],['لنحفظ التصميم ملفًا خارج التطبيق:','To save the design as a file:',[['Export','تصدير',1],['Undo','تراجع',0]]]]},
+ chal:{t:'تحدي النص المجسّم',q:[['🔤','أين نجد النص ثلاثي الأبعاد؟','Where is 3D Text?',[['Shapes','في مكتبة الأشكال',1],['Recycle bin','في سلة المحذوفات',0]]],['✏️','اسم المشروع الجيد:','A good project name:',[['My name 3D','اسمي المجسّم',1],['abc123xyz','اسم بلا معنى',0]]],['📤','بعد التصدير نجد الملف في…','After export the file is in…',[['Downloads','التنزيلات',1],['Printer','الطابعة',0]]],['📂','لنعرض التصميم المصدّر…','To view the exported design…',[['Open it','نفتحه',1],['Delete it','نحذفه',0]]],['🎨','نريد كل حرف بلون. نحدّد الحرف ثم…','Each letter in a colour: select it then…',[['Change color','نغيّر اللون',1],['Delete','نحذف',0]]]]},
+ teach:{warm:['هل يمكنكم إضافة نص ثلاثي الأبعاد إلى تصميمكم؟','ما الأداة المستخدمة لإضافة النص؟'],chal:['قد يواجه بعض التلاميذ صعوبة في تنفيذ مشروع متكامل، له العديد من المهارات؛ شجّعهم وقدّم لهم الدعم والمساندة لتحقيق أهداف الدرس.'],close:['كيف نضيف نصًا ثلاثي الأبعاد؟','كيف نعيد تسمية المشروع؟','ما فائدة تصدير التصميم؟'],extra:'تنبيه: في دليل المعلم كان هذا الدرس «استكشاف المكتبة ثلاثية الأبعاد» على تطبيق الرسام ثلاثي الأبعاد، أما كتاب الطالب 2025 فيقدّمه على تطبيق تنكركاد (النص الثلاثي الأبعاد)، فاتبعنا كتاب الطالب.'}},
+
+wp:{u:3,n:'3.1',title:'مقدمة إلى معالجة الكلمات',short:'معالجة الكلمات',tool:WD,
+ desc:'يهدف الدرس إلى تعريف التلاميذ استخدامات تطبيقات معالجة الكلمات في حياتنا اليومية والتعرف إلى مفاتيح الكتابة.',
+ prior:{t:'ماذا نتذكر عن التصميم؟',s:'مراجعة سريعة للوحدة الثانية',pairs:[['🧊 Tinkercad','تطبيق التصميم'],['🔤 3D Text','نص مجسّم'],['📤 Export','تصدير'],['⌨️ لوحة المفاتيح','نكتب بها']]},
+ goals:[['📝','التعرف إلى استخدامات تطبيقات معالجة الكلمات.'],['⌨️','التعرف إلى مفاتيح الكتابة.']],
+ terms:[['⌫','مفتاح المسافة للخلف','Backspace','يمسح الحرف الذي قبل المؤشر.'],['␣','مفتاح المسافة','Spacebar','يضع مسافة بين الكلمات.'],['⬅️','مفاتيح الأسهم','Arrow Keys','تحرّك المؤشر يمينًا ويسارًا وأعلى وأسفل.'],['↵','مفتاح الإدخال','Enter','ينقلنا إلى سطر جديد.']],
+ value:V('أحترم أدوات الصف',Q('أريد أن أكتب على لوحة المفاتيح.',[['👆','أضغط على المفاتيح بلطف',1],['👊','أضرب المفاتيح بقوة',0]],'أحسنت! اللطف يحافظ على لوحة المفاتيح.','الضرب يُتلف المفاتيح، فكّر مرة أخرى.'),Q('أريد أن أكتب رسالة شكر لمعلمتي.',[['💌','أكتب كلمات جميلة ومهذبة',1],['😜','أكتب كلامًا مضحكًا غير مناسب',0]],'رائع! الكلمة الطيبة صدقة.','اختر كلمات تليق بمعلمتك.')),
+ intro:{av:'girl',say:'أريد أن أكتب قصة قصيرة 📖 وبطاقة تهنئة لأمي 💐 بالحاسوب!',cards:[{e:'📝',q:'نكتب القصص في الحاسوب بتطبيق…',o:[['📝','معالجة الكلمات (Word)',1],['🧊','تنكركاد',0],['🎵','الموسيقى',0]]},{e:'␣',q:'لأضع مسافة بين الكلمات أضغط…',o:[['␣','مفتاح المسافة',1],['↵','مفتاح الإدخال',0],['⌫','المسافة للخلف',0]]}],today:'اليوم سنتعرّف إلى استخدامات معالجة الكلمات ومفاتيح الكتابة.'},
+ stations:[['📝','مقدمة إلى معالجة الكلمات',77],['🏠','استخدامات معالجة الكلمات',78],['⌨️','مفاتيح الكتابة',79],['🧪','جرّب: لوحة المفاتيح السحرية','keys'],['✏️','تدريب',80]],
+ race:{t:'سباق المفاتيح',m:['␣','↵','⌫','⬅️'],q:[['مفتاح يضع مسافة بين الكلمات:','Key that puts a space:',[['Spacebar','المسافة',1],['Enter','الإدخال',0]]],['مفتاح ينقلنا إلى سطر جديد:','Key for a new line:',[['Enter','الإدخال',1],['Backspace','المسافة للخلف',0]]],['مفتاح يمسح الحرف قبل المؤشر:','Key that erases the letter before the cursor:',[['Backspace','المسافة للخلف',1],['Spacebar','المسافة',0]]],['مفاتيح تحرّك المؤشر:','Keys that move the cursor:',[['Arrow Keys','الأسهم',1],['Enter','الإدخال',0]]]]},
+ chal:{t:'تحدي الكتابة',q:[['💌','لأكتب بطاقة تهنئة أستخدم…','To write a greeting card I use…',[['Word','معالجة الكلمات',1],['Printer','الطابعة',0]]],['␣','أكبر مفتاح في لوحة المفاتيح:','The biggest key:',[['Spacebar','المسافة',1],['Enter','الإدخال',0]]],['🔤','ترتيب الحروف في لوحة المفاتيح…','Letters on the keyboard are…',[['Not ABC order','ليس بالترتيب الهجائي',1],['In ABC order','بالترتيب الهجائي',0]]],['⌫','كتبت حرفًا خطأ. أضغط…','I typed a wrong letter. I press…',[['Backspace','المسافة للخلف',1],['Enter','الإدخال',0]]],['🔢','أين نجد مفاتيح الأرقام؟','Where are number keys?',[['Top row','الصف العلوي',1],['Spacebar','في مفتاح المسافة',0]]]]},
+ teach:{warm:['هل جربتم الكتابة في أجهزة الحاسوب؟ ماذا كتبتم؟','متى نحتاج لتطبيقات معالجة الكلمات؟','فيم تستخدم لوحة المفاتيح؟','أين تقع مفاتيح الأرقام في لوحة المفاتيح؟'],chal:['قد لا يكون لدى بعض التلاميذ فكرة عن تطبيقات معالجة الكلمات، واستخداماتها المتنوعة.','قد يعتقد بعض التلاميذ أن ترتيب الأحرف في لوحة المفاتيح يكون وفق الترتيب الهجائي.','قد تثير الأزرار المتعددة في لوحة المفاتيح تساؤلات التلاميذ حول وظائفها، واستخداماتها.'],close:['اذكر استخدامًا لتطبيقات معالجة الكلمات.','ما وظيفة مفتاح المسافة؟ ومفتاح الإدخال؟']}},
+
+typing:{u:3,n:'3.2',title:'كتابة نص',short:'كتابة نص',tool:WD,
+ desc:'يهدف الدرس إلى تعريف التلاميذ كيفية استخدام تطبيق معالج الكلمات (Microsoft Word)، وتطبيق بعض المهارات الأساسية في الكتابة، مثل: كتابة نص، وتغيير لغة الكتابة، وكذلك تغيير اتجاه النص، وحفظ مستند نصي.',
+ prior:{t:'ماذا نتذكر عن مفاتيح الكتابة؟',s:'مراجعة سريعة لدرس «مقدمة إلى معالجة الكلمات»',pairs:[['␣ Spacebar','مسافة بين الكلمات'],['↵ Enter','سطر جديد'],['⌫ Backspace','مسح الحرف'],['⬅️ الأسهم','تحريك المؤشر']]},
+ goals:[['📂','فتح تطبيق معالج الكلمات (Microsoft Word).'],['🌐','تغيير لغة الكتابة واتجاه النص.'],['✍️','كتابة نص باستخدام تطبيق معالج الكلمات.'],['␣','استخدام مفتاح المسافة (Spacebar).'],['↵','استخدام مفتاح الإدخال (Enter).'],['💾','حفظ وفتح مستند نصي.']],
+ terms:[['▍','المؤشر','Cursor','الخط الصغير الذي يومض ويبيّن مكان الكتابة.'],['↵','مفتاح الإدخال','Enter','ينقلنا إلى سطر جديد.'],['␣','مفتاح المسافة','Spacebar','يضع مسافة بين الكلمات.'],['⌫','مفتاح المسافة للخلف','Backspace','يمسح الحرف قبل المؤشر.']],
+ value:V('أحفظ تعبي',Q('كتبت قصة طويلة وانتهت الحصة.',[['💾','أحفظ القصة باسم واضح',1],['❌','أغلق دون حفظ',0]],'أحسنت! الحفظ يحمي عملك.','ستضيع قصتك! فكّر مرة أخرى.'),Q('زميلتك لا تعرف كيف تغيّر لغة الكتابة.',[['🤝','أريها الطريقة بهدوء',1],['🙄','أقول لها: هذا سهل!',0]],'رائع! المساعدة اللطيفة أجمل.','فكّر في مشاعرها، حاول مرة أخرى.')),
+ intro:{av:'boy',say:'أريد أن أكتب «أحب وطني» ثم اسمي بالإنجليزية ✍️ كيف أغيّر اللغة؟',cards:[{e:'🌐',q:'لأكتب بالإنجليزية أغيّر…',o:[['🌐','لغة الكتابة',1],['🎨','لون الشاشة',0],['🔊','الصوت',0]]},{e:'💾',q:'حتى أجد كتابتي غدًا…',o:[['💾','أحفظ المستند',1],['🗑️','أحذفه',0],['❌','أغلقه فقط',0]]}],today:'اليوم سنكتب نصًا ونغيّر لغة الكتابة واتجاه النص ونحفظ عملنا.'},
+ stations:[['✍️','كتابة نص',81],['🌐','غيّر لغة الكتابة',82],['↔️','غيّر اتجاه النص',83],['↵','سطر جديد بمفتاح الإدخال',84],['💾','احفظ عملك',85],['🧪','جرّب: معالج الكلمات','word']],
+ race:{t:'سباق الكُتّاب',m:['▍','🌐','↵','💾'],q:[['الخط الذي يومض ويبيّن مكان الكتابة:','The blinking line is the:',[['Cursor','المؤشر',1],['Mouse','الفأرة',0]]],['لأكتب بالإنجليزية أغيّر:','To type in English I change the:',[['Language','لغة الكتابة',1],['Color','اللون',0]]],['لأبدأ سطرًا جديدًا أضغط:','For a new line press:',[['Enter','الإدخال',1],['Spacebar','المسافة',0]]],['حتى لا يضيع عملي:','So my work is kept:',[['Save','أحفظه',1],['Close','أغلقه',0]]]]},
+ chal:{t:'تحدي الكتابة',q:[['↔️','العربية نكتبها من…','We write Arabic from…',[['Right to left','اليمين إلى اليسار',1],['Left to right','اليسار إلى اليمين',0]]],['🔤','الإنجليزية نكتبها من…','We write English from…',[['Left to right','اليسار إلى اليمين',1],['Right to left','اليمين إلى اليسار',0]]],['📂','تطبيق نكتب فيه المستندات:','The app for documents:',[['Word','معالج الكلمات',1],['Tinkercad','تنكركاد',0]]],['💾','عند الحفظ نكتب…','When saving we type the…',[['File name','اسم الملف',1],['Password','كلمة سر',0]]],['␣','كتبت «أحبوطني» ملتصقة. نسيت…','I typed the words stuck together. I forgot…',[['Spacebar','المسافة',1],['Enter','الإدخال',0]]]]},
+ teach:{warm:['كيف يمكنك كتابة نص؟','ما التطبيق الذي يمكنك استخدامه لكتابة نص؟','كيف يمكن تغيير لغة الكتابة؟'],chal:['قد يواجه بعض التلاميذ صعوبة في التحكم بالفأرة، وتحريكها.','قد يواجه بعض التلاميذ صعوبة في فهم المقصود باتجاه الكتابة من اليمين لليسار والعكس.','قد لا يدرك بعض التلاميذ أهمية حفظ العمل بعد الانتهاء منه.'],close:['كيف نغيّر لغة الكتابة؟','لماذا نحفظ عملنا؟','ما وظيفة مفتاح الإدخال؟']}},
+
+practicetype:{u:3,n:'3.3',title:'لنتدرب على الكتابة',short:'التدرب على الكتابة',tool:WD,
+ desc:'يهدف الدرس إلى تدريب التلاميذ على المعارف والمهارات التي تعلموها في الدروس السابقة، والمتمثلة بوظائف مفتاح المسافة (Spacebar)، وكذلك تغيير اتجاه النص، والانتقال لسطر جديد، وحفظ المستند النصي.',
+ prior:{t:'ماذا نتذكر عن كتابة النص؟',s:'مراجعة سريعة لدرس «كتابة نص»',pairs:[['▍ Cursor','المؤشر'],['🌐 اللغة','نغيّر لغة الكتابة'],['↔️ الاتجاه','يمين أو يسار'],['💾 Save','حفظ']]},
+ goals:[['⌨️','تمييز المفاتيح الأساسية للكتابة ووظائفها.'],['💾','ذكر خطوات حفظ المستند النصي.']],
+ terms:[['↵','مفتاح الإدخال','Enter','ينقلنا إلى سطر جديد.'],['⌫','مفتاح المسافة للخلف','Backspace','يمسح الحرف قبل المؤشر.'],['␣','مفتاح المسافة','Spacebar','يضع مسافة بين الكلمات.'],['💾','حفظ','Save','نحتفظ بالمستند لنفتحه لاحقًا.']],
+ value:V('أتقن وأتدرّب',Q('أخطأت في كتابة كلمة.',[['⌫','أمسح الخطأ وأكتبها صحيحة',1],['🤷','أتركها خطأ',0]],'أحسنت! نحب أن يكون عملنا صحيحًا.','حاول تصحيح الخطأ.'),Q('التدريب صعب قليلًا.',[['💪','أحاول مرة أخرى بصبر',1],['😭','أتوقف وأبكي',0]],'رائع! بالتدرّب نصبح أبطالًا.','لا تستسلم، حاول مرة أخرى.')),
+ intro:{av:'girl',say:'أريد أن أكتب اسمي في سطر ومدرستي في سطر آخر 📝 ثم أحفظ!',cards:[{e:'↵',q:'للانتقال إلى السطر الثاني أضغط…',o:[['↵','Enter الإدخال',1],['␣','المسافة',0],['⌫','المسافة للخلف',0]]},{e:'💾',q:'أول خطوة للحفظ…',o:[['📂','أنقر قائمة ملف (File)',1],['🗑️','أحذف النص',0],['🖨️','أطبع',0]]}],today:'اليوم سنتدرّب على مفاتيح الكتابة وخطوات حفظ المستند.'},
+ stations:[['📝','لنتدرب على الكتابة',86],['⌨️','حدّد المفاتيح التي استخدمتها',87],['🔢','رقّم خطوات حفظ عملك',88],['🧪','جرّب: لوحة المفاتيح','keys'],['🧪','جرّب: اكتب واحفظ','word']],
+ race:{t:'سباق الحفظ',m:['📂','💾','✏️','✅'],q:[['الخطوة الأولى للحفظ:','First step to save:',[['File','ملف',1],['Home','الصفحة الرئيسية',0]]],['ثم نختار:','Then we choose:',[['Save As','حفظ باسم',1],['Print','طباعة',0]]],['بعد ذلك نكتب:','Then we type the:',[['File name','اسم الملف',1],['Story','القصة',0]]],['أخيرًا ننقر:','Finally click:',[['Save','حفظ',1],['Cancel','إلغاء',0]]]]},
+ chal:{t:'تحدي الكتابة',q:[['␣','المفتاح الطويل أسفل لوحة المفاتيح:','The long key at the bottom:',[['Spacebar','المسافة',1],['Enter','الإدخال',0]]],['↵','لكتابة كل كلمة في سطر:','To write each word on a line:',[['Enter','الإدخال',1],['Spacebar','المسافة',0]]],['⌫','كتبت «مدرسستي». أمسح الحرف الزائد بـ…','I typed an extra letter. I erase with…',[['Backspace','المسافة للخلف',1],['Enter','الإدخال',0]]],['🌐','كتبت بالإنجليزية وأريد العربية:','I want Arabic again:',[['Change language','أغيّر اللغة',1],['Restart','أطفئ الحاسوب',0]]],['💾','حفظنا الملف. لنعود إليه…','To come back to the file…',[['Open','نفتحه',1],['Delete','نحذفه',0]]]]},
+ teach:{warm:['ما المفتاح الذي يمكننا من وضع مسافة بين الكلمات؟','ما المفتاح الذي يمكننا من الانتقال لسطر جديد؟','كيف يمكن تغيير اتجاه الكتابة من اليمين إلى اليسار، والعكس؟','كيف نحفظ أعمالنا في تطبيق معالج الكلمات، للعودة لها لاحقًا؟'],chal:['قد يخلط بعض التلاميذ بين وظائف المفاتيح الأساسية، مثل: مفتاح الإدخال (Enter) للانتقال لسطر جديد، ومفتاح مسافة للخلف (Backspace) لحذف النص.','قد يجد بعض التلاميذ صعوبة في كيفية حفظ العمل بعد الانتهاء منه في تطبيق معالج الكلمات.','قد يكون بعض التلاميذ غير قادرين على تحويل الكتابة من اللغة العربية للغة الإنجليزية أو العكس.'],close:['ما المفاتيح التي استخدمتها اليوم؟','رتّب خطوات حفظ المستند.']}},
+
+cursor:{u:3,n:'3.4',title:'التحرك داخل النص',short:'التحرك داخل النص',tool:WD,
+ desc:'يهدف الدرس إلى تعريف التلاميذ كيفية فتح مستند نصي، واستخدام مفتاح العالي (Shift)، مع الأحرف والرموز، وكذلك مفتاح الحذف (Delete)، بالإضافة إلى تحريك المؤشر باستخدام مفاتيح الأسهم والفأرة للانتقال بين الكلمات والأسطر.',
+ prior:{t:'ماذا نتذكر عن الكتابة؟',s:'مراجعة سريعة لدرس «لنتدرب على الكتابة»',pairs:[['␣ Spacebar','مسافة'],['↵ Enter','سطر جديد'],['⌫ Backspace','مسح الحرف قبل المؤشر'],['💾 Save','حفظ المستند']]},
+ goals:[['📂','فتح مستند نصي.'],['⇧','استخدام مفتاح العالي (Shift) لكتابة بعض الحروف والرموز.'],['⬅️','التحرك داخل النص باستخدام لوحة المفاتيح والفأرة.'],['⌦','استخدام مفتاح الحذف (Delete).']],
+ terms:[['⇧','مفتاح العالي','Shift','نضغطه مع مفتاح آخر لنكتب الرمز أو الحرف الذي في أعلاه.'],['⌦','مفتاح الحذف','Delete','يمسح الحرف الذي بعد المؤشر.']],
+ value:V('أركّز وأنتبه',Q('أريد أن أصحّح حرفًا في وسط الكلمة.',[['🎯','أحرّك المؤشر بهدوء إلى مكانه',1],['💥','أمسح كل النص وأبدأ من جديد',0]],'أحسنت! التركيز يوفّر الوقت.','لا داعي لمسح كل شيء، فكّر مرة أخرى.'),Q('أنهيت الكتابة.',[['🔍','أقرأ نصّي وأتأكد منه',1],['🏃','أذهب دون مراجعة',0]],'رائع! المراجعة عادة الأبطال.','حاول مرة أخرى.')),
+ intro:{av:'boy',say:'أريد أن أكتب علامة الاستفهام ؟ والنقطة . ولا أجدها! 🤔',cards:[{e:'⇧',q:'لأكتب الرمز الذي في أعلى المفتاح أضغط معه…',o:[['⇧','مفتاح العالي Shift',1],['␣','المسافة',0],['↵','الإدخال',0]]},{e:'⬅️',q:'لأحرّك المؤشر بين الكلمات أستخدم…',o:[['⬅️','مفاتيح الأسهم',1],['🖨️','الطابعة',0],['🔊','السماعات',0]]}],today:'اليوم سنتعلّم مفتاح العالي ومفتاح الحذف وتحريك المؤشر داخل النص.'},
+ stations:[['📂','التحرك داخل النص',89],['⇧','مفتاح العالي Shift',90],['⬅️','تحريك المؤشر بالأسهم',91],['🖱️','تحريك المؤشر بالفأرة',92],['.','Shift لكتابة النقطة',93],['🧪','جرّب: حرّك المؤشر','keys'],['🧪','جرّب: صحّح النص','word']],
+ race:{t:'سباق المؤشر',m:['⇧','⌦','⬅️','🖱️'],q:[['لكتابة الرمز في أعلى المفتاح نضغط معه:','For the top symbol press with it:',[['Shift','العالي',1],['Enter','الإدخال',0]]],['يمسح الحرف بعد المؤشر:','Erases the letter after the cursor:',[['Delete','الحذف',1],['Backspace','المسافة للخلف',0]]],['يمسح الحرف قبل المؤشر:','Erases the letter before the cursor:',[['Backspace','المسافة للخلف',1],['Delete','الحذف',0]]],['نحرّك المؤشر أيضًا بـ…','We can also move the cursor with the…',[['Mouse','الفأرة',1],['Printer','الطابعة',0]]]]},
+ chal:{t:'تحدي المؤشر',q:[['❓','لكتابة «؟» نضغط…','To type ? press…',[['Shift + key','العالي + المفتاح',1],['Enter','الإدخال',0]]],['⌦','المؤشر قبل الحرف الخطأ. أضغط…','The cursor is before the wrong letter. I press…',[['Delete','الحذف',1],['Backspace','المسافة للخلف',0]]],['⬆️','لأصعد سطرًا أضغط…','To go up one line press…',[['Up arrow','السهم الأعلى',1],['Down arrow','السهم الأسفل',0]]],['🖱️','لأضع المؤشر في مكان بالفأرة…','To place the cursor with the mouse…',[['Click there','أنقر هناك',1],['Shake mouse','أهز الفأرة',0]]],['📂','لأعدّل ملفًا قديمًا أولًا…','To edit an old file first…',[['Open it','أفتحه',1],['Print it','أطبعه',0]]]]},
+ teach:{warm:['ما المكان الذي حفظنا فيه المستند النصي الذي عملنا عليه سابقًا؟','كيف يمكننا فتح المستند النصي؟','هل يمكننا الكتابة مرة أخرى، والتعديل على المستند النصي بعد فتحه؟'],chal:['قد ينسى بعض التلاميذ مكان حفظ العمل بعد الانتهاء منه.','قد يواجه البعض منهم صعوبة في كيفية فتح الملف النصي.','من الممكن أن يجد بعض التلاميذ صعوبة في بداية استخدامهم مفتاح العالي، والترتيب السليم لاستخدامه مع المفاتيح الأخرى.','من المتوقع أن يكون النقر المستمر على أسهم المفاتيح مشتتًا للتلاميذ، ويجدون صعوبة في متابعة المؤشر.'],close:['كيف نكتب علامات الترقيم؟','ما طرق تحريك مؤشر الكتابة؟','ما الفرق بين Delete وBackspace؟']}},
+
+practicecursor:{u:3,n:'3.5',title:'لنتدرب على تحريك المؤشر',short:'التدرب على المؤشر',tool:WD,
+ desc:'يهدف الدرس إلى تدريب التلاميذ على المهارات والمعارف التي تعلموها في الدرس السابق، والمتمثلة في تحريك المؤشر باستخدام لوحة المفاتيح، واستخدام مفتاح العالي (Shift) مع الأحرف والرموز.',
+ prior:{t:'ماذا نتذكر عن المؤشر؟',s:'مراجعة سريعة لدرس «التحرك داخل النص»',pairs:[['⇧ Shift','الرمز في أعلى المفتاح'],['⌦ Delete','يمسح الحرف بعد المؤشر'],['⬅️ الأسهم','تحريك المؤشر'],['🖱️ الفأرة','ننقر لنضع المؤشر']]},
+ goals:[['⬅️','التدرب على تحريك مؤشر الكتابة.'],['⇧','التدرب على استخدام مفتاح العالي (Shift) مع الأحرف والرموز.']],
+ terms:[['⇧','مفتاح العالي','Shift','يعمل كالجسر ليوصلنا إلى الحروف والرموز التي لا نستطيع كتابتها مباشرة.']],
+ value:V('أتدرّب بصبر',Q('لم أجد الرمز الذي أريده.',[['🔍','أبحث في لوحة المفاتيح بهدوء',1],['😤','أضرب المفاتيح',0]],'أحسنت! الصبر يوصلك للجواب.','بهدوء تجده، حاول مرة أخرى.'),Q('زميلي أسرع مني في الكتابة.',[['💪','أتدرّب أكثر وأفرح له',1],['😒','أغار وأزعجه',0]],'رائع! كل واحد يتحسن بالتدرّب.','فكّر مرة أخرى.')),
+ intro:{av:'girl',say:'سأكون بطلة المؤشر 🏆 أريد أن أتنقل بين الكلمات بسرعة!',cards:[{e:'➡️',q:'لأنتقل كلمة إلى اليسار أضغط…',o:[['⬅️','السهم الأيسر',1],['↵','الإدخال',0],['⌫','المسافة للخلف',0]]},{e:'!',q:'لأكتب علامة التعجب «!» أضغط…',o:[['⇧','Shift + مفتاحها',1],['␣','المسافة',0],['⌦','الحذف',0]]}],today:'اليوم سنتدرّب على تحريك المؤشر واستخدام مفتاح العالي.'},
+ stations:[['🏆','لنتدرب على تحريك المؤشر',94],['🎨','ميّز المفاتيح',95],['🧪','جرّب: لوحة المفاتيح','keys'],['🧪','جرّب: اكتب الرموز','word']],
+ race:{t:'سباق الرموز',m:['⇧','⬅️','⬆️','✅'],q:[['المفتاح الجسر للرموز:','The bridge key for symbols:',[['Shift','العالي',1],['Enter','الإدخال',0]]],['لنتحرك يمينًا نضغط:','To move right press:',[['Right arrow','السهم الأيمن',1],['Up arrow','السهم الأعلى',0]]],['لننزل سطرًا نضغط:','To go down a line press:',[['Down arrow','السهم الأسفل',1],['Left arrow','السهم الأيسر',0]]],['علامة الاستفهام نكتبها بـ…','We type ? with…',[['Shift + key','العالي + المفتاح',1],['Spacebar','المسافة',0]]]]},
+ chal:{t:'تحدي الأبطال',q:[['🎯','المؤشر في آخر السطر وأريد أوله:','Cursor at the end, I want the start:',[['Arrow keys','أستخدم الأسهم',1],['Delete','أحذف كل شيء',0]]],['⇧','نضغط Shift…','We press Shift…',[['With another key','مع مفتاح آخر',1],['Alone','وحده فقط',0]]],['📍','الرمز الذي في أعلى المفتاح نكتبه…','The upper symbol is typed…',[['With Shift','مع العالي',1],['Without Shift','بدون العالي',0]]],['⬆️','المؤشر في السطر الثاني. للسطر الأول أضغط…','From line 2 to line 1 press…',[['Up arrow','السهم الأعلى',1],['Down arrow','السهم الأسفل',0]]],['🖱️','أسرع طريقة لوضع المؤشر بعيدًا:','Fastest way to put the cursor far away:',[['Mouse click','النقر بالفأرة',1],['Spacebar','المسافة',0]]]]},
+ teach:{warm:['كيف نكتب علامات الترقيم؟','ما طرق تحريك مؤشر الكتابة؟'],chal:['قد يحتاج بعض التلاميذ إلى وقت أطول في البحث عن الرموز على لوحة المفاتيح.','ذكّرهم بوظيفة مفتاح العالي (Shift)، وأنه يعمل كالجسر حيث يوصلنا للأحرف وعلامات الترقيم والرموز التي لا نستطيع استخدامها بشكل مباشر.'],close:['كيف نكتب علامات الترقيم؟','ما طرق تحريك مؤشر الكتابة؟']}},
+
+format:{u:3,n:'3.6',title:'تنسيق النص',short:'تنسيق النص',tool:WD,
+ desc:'يهدف الدرس إلى تعريف التلاميذ طرق تحديد (Select) الكلمات باستخدام الفأرة، وكذلك تحديدها باستخدام لوحة المفاتيح، بالإضافة لتغيير حجم النص، ولونه، ونوعه، وإضافة التأثيرات عليه.',
+ prior:{t:'ماذا نتذكر عن الكتابة؟',s:'مراجعة سريعة لدروس الكتابة',pairs:[['⇧ Shift','الرموز'],['⬅️ الأسهم','تحريك المؤشر'],['⌦ Delete','حذف'],['💾 Save','حفظ']]},
+ goals:[['🔠','تغيير حجم النص.'],['🎨','تغيير لون النص.'],['🔤','تغيير نوع الخط.'],['✨','إضافة التأثيرات إلى النص.']],
+ terms:[['🖍️','تحديد','Select','نظلّل الكلمة لنغيّرها.'],['🔠','حجم الخط','Font Size','كِبَر الحروف أو صِغَرها.'],['🎨','لون الخط','Font Color','لون الحروف.'],['🔤','نوع الخط','Font','شكل الحروف.'],['✨','تأثيرات النص','Text Effects','ظل أو توهّج أو ألوان مميزة للنص.']],
+ value:V('أختار بذوق',Q('أصمّم بطاقة لمعلمتي.',[['🌸','أختار ألوانًا واضحة جميلة',1],['🌈','أضع ألوانًا كثيرة لا تُقرأ',0]],'أحسنت! النص الواضح أجمل.','يجب أن تُقرأ البطاقة بسهولة، فكّر مرة أخرى.'),Q('زميلتي اختارت لونًا لا أحبه.',[['🙂','أحترم اختيارها',1],['😝','أسخر من اختيارها',0]],'رائع! لكل شخص ذوقه.','فكّر في مشاعرها، حاول مرة أخرى.')),
+ intro:{av:'girl',say:'كتبت «عيد وطني سعيد» 🇴🇲 وأريدها كبيرة وحمراء وجميلة!',cards:[{e:'🖍️',q:'قبل أن أغيّر الكلمة يجب أن…',o:[['🖍️','أحدّدها',1],['🗑️','أحذفها',0],['💾','أحفظها فقط',0]]},{e:'🔴',q:'لأجعلها حمراء أغيّر…',o:[['🎨','لون الخط',1],['🔠','حجم الخط',0],['↩️','التراجع',0]]}],today:'اليوم سنتعلّم تحديد النص وتغيير حجمه ولونه ونوعه وإضافة التأثيرات.'},
+ stations:[['🖍️','تنسيق النص وتحديده',96],['🔠','غيّر حجم النص',97],['🎨','غيّر لون الخط',98],['🔤','غيّر نوع الخط',99],['✨','أضف تأثيرات على النص',100],['🧪','جرّب: نسّق نصّك','word']],
+ race:{t:'سباق المنسّقين',m:['🖍️','🔠','🎨','✨'],q:[['قبل التنسيق يجب أن:','Before formatting we must:',[['Select','نحدّد النص',1],['Save','نحفظ',0]]],['لتكبير الحروف نغيّر:','To make letters bigger change:',[['Font Size','حجم الخط',1],['Font Color','لون الخط',0]]],['لتلوين الحروف نغيّر:','To colour letters change:',[['Font Color','لون الخط',1],['Font','نوع الخط',0]]],['الظل والتوهج من:','Shadow and glow are:',[['Text Effects','تأثيرات النص',1],['Font Size','حجم الخط',0]]]]},
+ chal:{t:'تحدي التنسيق',q:[['🖱️','نحدّد الكلمة بالفأرة بـ…','We select a word with the mouse by…',[['Click and drag','النقر والسحب',1],['Shake','الهز',0]]],['⇧','نحدّد بلوحة المفاتيح بـ…','We select with the keyboard using…',[['Shift + arrows','العالي + الأسهم',1],['Enter','الإدخال',0]]],['🎨','غيّرت اللون ولم يتغير النص! السبب…','I changed the colour but nothing happened…',[['Not selected','لم أحدّد النص',1],['Wrong keyboard','لوحة المفاتيح',0]]],['🔤','شكل الحروف يسمى…','The shape of letters is the…',[['Font','نوع الخط',1],['Size','الحجم',0]]],['✨','تأثير النص يختلف عن لون الخط لأنه…','Text effects differ from colour because…',[['Adds shadow/glow','يضيف ظلًا أو توهجًا',1],['Is the same','هما نفس الشيء',0]]]]},
+ teach:{warm:['كيف نجعل كتابتنا أجمل؟','ما الذي نفعله قبل أن نغيّر لون كلمة؟'],chal:['قد يواجه بعض التلاميذ صعوبة في تحديد النص بالفأرة مع الاستمرار في الضغط على الزر الأيسر.','قد يجرب بعض التلاميذ تغيير اللون دون تحديد النص؛ اسألهم: لماذا لم يتغير اللون؟'],close:['كيف نحدّد النص؟','كيف نغيّر حجم النص ولونه ونوعه؟','اذكر تأثيرًا أضفته إلى نصّك.'],extra:'من الدليل: شُرح الدرس لأسبوعين متتاليين.'}},
+
+practiceformat:{u:3,n:'3.7',title:'لنتدرب على تنسيق النص',short:'التدرب على التنسيق',tool:WD,
+ desc:'يهدف الدرس إلى تدريب التلاميذ على تنسيق النص، بتغيير لونه، وحجمه، ونوعه، وإضافة تأثيرات عليه.',
+ prior:{t:'ماذا نتذكر عن التنسيق؟',s:'مراجعة سريعة لدرس «تنسيق النص»',pairs:[['🖍️ Select','تحديد'],['🔠 Font Size','حجم الخط'],['🎨 Font Color','لون الخط'],['✨ Text Effects','تأثيرات النص']]},
+ goals:[['🎨','التدرب على تنسيق النص.']],
+ terms:[['🖍️','تحديد','Select','نظلّل الكلمة لنغيّرها.'],['🎨','لون الخط','Font Color','لون الحروف.'],['✨','تأثيرات النص','Text Effects','ظل أو توهج للنص.']],
+ value:V('أتقن عملي',Q('انتهيت من تنسيق بطاقتي.',[['👀','أراجعها وأتأكد أنها واضحة',1],['🏃','أتركها دون مراجعة',0]],'أحسنت! المراجعة تجعل عملك أجمل.','حاول مرة أخرى.'),Q('زميلي طلب رأيي في بطاقته.',[['💬','أمدح ما أعجبني وأقترح بلطف',1],['👎','أقول: سيئة!',0]],'رائع! الكلمة الطيبة تشجّع.','فكّر في مشاعره، حاول مرة أخرى.')),
+ intro:{av:'boy',say:'أريد أن أجعل اسمي ملوّنًا بتأثير لامع ✨ هل تذكرون الخطوات؟',cards:[{e:'1️⃣',q:'الخطوة الأولى دائمًا:',o:[['🖍️','تحديد النص',1],['💾','الحفظ',0],['🖨️','الطباعة',0]]},{e:'✨',q:'التأثير اللامع نجده في…',o:[['✨','تأثيرات النص',1],['🔠','حجم الخط',0],['⌨️','لوحة المفاتيح',0]]}],today:'اليوم سنتدرّب على تنسيق النص بالحجم واللون والنوع والتأثيرات.'},
+ stations:[['🎨','لنتدرب على تنسيق النص',101],['✨','طابق تأثير النص',102],['🔗','طابق الإجراءات بالنتيجة',103],['🔢','رقّم خطوات تغيير لون النص',104],['🧪','جرّب: بطاقة ملونة','word']],
+ race:{t:'سباق التنسيق',m:['🖍️','🎨','🔠','✨'],q:[['الخطوة 1 لتغيير اللون:','Step 1 to change colour:',[['Select','تحديد النص',1],['Save','حفظ',0]]],['الخطوة 2:','Step 2:',[['Font Color arrow','سهم لون الخط',1],['Delete','حذف',0]]],['الخطوة 3:','Step 3:',[['Pick a color','أختار اللون',1],['Close','أغلق',0]]],['لإضافة ظل للنص:','To add a shadow:',[['Text Effects','تأثيرات النص',1],['Font Size','الحجم',0]]]]},
+ chal:{t:'تحدي المنسّق',q:[['🔍','هل يمكن تكبير الخط دون تحديده؟','Can we enlarge text without selecting it?',[['No','لا، نحدّده أولًا',1],['Yes','نعم دائمًا',0]]],['🎨','تأثير النص هو نفسه تغيير اللون؟','Is a text effect the same as colour?',[['No','لا، مختلفان',1],['Yes','نعم',0]]],['🖱️','هل نحدّد النص بالفأرة فقط؟','Do we select only with the mouse?',[['No','لا، ولوحة المفاتيح أيضًا',1],['Yes','نعم فقط',0]]],['🔠','لتصغير العنوان نغيّر…','To make the title smaller change…',[['Font Size','حجم الخط',1],['Font Color','اللون',0]]],['🔤','لتغيير شكل الحروف…','To change letter shape…',[['Font','نوع الخط',1],['Effects','التأثيرات',0]]]]},
+ teach:{warm:['ما الفرق بين تأثير النص، وتغيير لون النص؟','هل يمكن تكبير حجم الخط دون تحديده؟'],chal:['قد يختلط لدى التلاميذ طرق تكبير النص، وتصغيره من خلال الأدوات الخاصة بحجم النص.','قد يظن بعض التلاميذ أن تأثيرات النص، هي نفسها تغيير لون النص.','قد يعتقد بعض التلاميذ أن تحديد النص يتم من خلال الفأرة فقط.'],close:['هل توجد طرق أخرى لتحديد النص؟ ما هي؟','ما التأثير الذي تفضّله، ولماذا؟']}},
+
+edit:{u:3,n:'3.8',title:'أساسيات تحرير النص',short:'تحرير النص',tool:WD,
+ desc:'يهدف الدرس إلى تعريف التلاميذ كيفية تحرير النص وتطبيق مهارات نسخ النص، ولصقه، بالإضافة لحذف جزء منه باستخدام مفتاح الحذف (Delete).',
+ prior:{t:'ماذا نتذكر عن التنسيق؟',s:'مراجعة سريعة لدروس التنسيق',pairs:[['🖍️ Select','تحديد النص'],['🎨 Font Color','لون الخط'],['🔠 Font Size','حجم الخط'],['✨ Effects','تأثيرات']]},
+ goals:[['🖍️','تحديد كلمة باستخدام الفأرة.'],['📑','نسخ ولصق جزء من النص باستخدام الفأرة.'],['⌦','حذف جزء من النص باستخدام مفتاح الحذف (Delete).']],
+ terms:[['⌦','مفتاح الحذف','Delete','يمسح النص المحدّد أو الحرف بعد المؤشر.'],['📑','نسخ','Copy','نأخذ نسخة من النص المحدّد.'],['📋','لصق','Paste','نضع النسخة في مكان المؤشر.'],['🖍️','تحديد','Select','نظلّل النص لنعمل عليه.']],
+ value:V('أنسب العمل لصاحبه',Q('وجدت جملة جميلة كتبها زميلك وأريد نسخها.',[['🙋','أستأذنه وأذكر أنها له',1],['🤐','أنسخها وأقول إنها لي',0]],'أحسنت! الأمانة أن ننسب العمل لصاحبه.','هذا ليس عدلًا مع زميلك، فكّر مرة أخرى.'),Q('أريد أن أكتب «أحب وطني» عشر مرات.',[['📑','أنسخها وألصقها بذكاء',1],['😩','أتضايق وأترك العمل',0]],'رائع! النسخ واللصق يوفّر الوقت.','هناك طريقة سهلة، حاول مرة أخرى.')),
+ intro:{av:'girl',say:'أريد أن أكتب «أحب وطني» في كل سطر 🇴🇲 هل يوجد طريقة سريعة؟',cards:[{e:'📑',q:'لأكرر الجملة بسرعة أستخدم…',o:[['📑','النسخ واللصق',1],['⌦','الحذف',0],['🔠','حجم الخط',0]]},{e:'⌦',q:'لأمسح كلمة محدّدة أضغط…',o:[['⌦','Delete الحذف',1],['↵','الإدخال',0],['␣','المسافة',0]]}],today:'اليوم سنتعلّم تحديد النص ونسخه ولصقه وحذف جزء منه.'},
+ stations:[['📑','أساسيات تحرير النص',105],['📋','النسخ واللصق',106],['🇴🇲','انسخ والصق «أحب وطني»',107],['✏️','انسخ الجملة',108],['🧪','جرّب: انسخ والصق واحذف','word']],
+ race:{t:'سباق المحرّرين',m:['🖍️','📑','📋','⌦'],q:[['قبل النسخ نقوم بـ:','Before copying we:',[['Select','تحديد',1],['Paste','لصق',0]]],['نأخذ نسخة من النص بـ:','We take a copy with:',[['Copy','نسخ',1],['Delete','حذف',0]]],['نضع النسخة بـ:','We put the copy with:',[['Paste','لصق',1],['Copy','نسخ',0]]],['نمسح النص المحدّد بـ:','We erase selected text with:',[['Delete','حذف',1],['Enter','إدخال',0]]]]},
+ chal:{t:'تحدي التحرير',q:[['📍','قبل اللصق نضع المؤشر…','Before pasting we place the cursor…',[['Where we want','في المكان المطلوب',1],['Anywhere','في أي مكان',0]]],['🖱️','النسخ بالفأرة: نحدّد ثم نضغط الزر…','Copy with the mouse: select, then click the…',[['Right button','الأيمن',1],['Left only','الأيسر فقط',0]]],['⌫','الفرق بين Backspace وDelete:','Backspace vs Delete:',[['Before/after cursor','قبل المؤشر/بعده',1],['No difference','لا فرق',0]]],['📑','بعد النسخ يبقى النص الأصلي؟','After copying, is the original still there?',[['Yes','نعم يبقى',1],['No','لا يختفي',0]]],['🔁','لنكتب كلمة 5 مرات بسرعة:','To write a word 5 times quickly:',[['Copy once, paste 5','ننسخ مرة ونلصق 5',1],['Type 5 times','نكتبها 5 مرات',0]]]]},
+ teach:{warm:['هل احتجتم لتكرار كلمة ما في تطبيق معالج الكلمات؟ كيف يتم ذلك؟','عندما نريد نقل كلمة من موضع لموضع آخر، ماذا نفعل؟','ما طرق الحذف في تطبيق معالج الكلمات؟'],chal:['قد ينسى بعض التلاميذ طرق تحديد النص.','قد يتداخل لدى بعض التلاميذ وظيفة مفتاح المسافة للخلف (Backspace)، ومفتاح الحذف (Delete).','قد ينسى بعضهم أهمية وضع المؤشر في المكان المحدد للصق النص فيه.'],close:['ما خطوات نسخ النص ولصقه؟','كيف نحذف جزءًا من النص؟'],extra:'من الدليل: يُشرح الدرس لأسبوعين متتاليين.'}}
+};
+
+const SECS=[['🏠','الرئيسية'],['🧠','التعلم القبلي'],['🎯','أهداف الدرس'],['📖','المصطلحات'],['❤️','القيمة الوجدانية'],['🚀','التمهيد'],['📚','محتوى الدرس'],['🎨','تعلّم بالتمايز'],['🤝','فردي وتعاوني'],['📝','التقويم الختامي'],['🏆','التحدي'],['🎉','إعلان الفائز'],['🧠','تحدي العباقرة']];
+
+/* ---------- reward board ---------- */
+const GN=['المجموعة الأولى','المجموعة الثانية','المجموعة الثالثة','المجموعة الرابعة'];
+let RB=store.get('board',{p:[0,0,0,0],sel:0,hist:[]});
+const saveRB=()=>store.set('board',RB);
+function board(){const d=$('#drawers');d.innerHTML=`<div class="dr"><div class="pn" role="dialog" aria-label="لوحة التعزيز"><h2>⭐ لوحة التعزيز<button id="xb" aria-label="إغلاق">✕</button></h2>
+ <div class="gr">${GN.map((g,i)=>`<button data-g="${i}" class="${RB.sel===i?'on':''}">${g}<b>${RB.p[i]}</b></button>`).join('')}</div>
+ <p style="font-weight:800;margin:14px 0 0">إضافة نقطة لـ ${GN[RB.sel]}:</p>
+ <div class="pts">${[['🤝','التعاون والعمل الجماعي'],['🙋','المشاركة والتفاعل'],['🤫','الهدوء والانضباط'],['🎯','إنجاز المهمة']].map(x=>`<button data-a="1"><i>${x[0]}</i>${x[1]} +1</button>`).join('')}</div>
+ <button class="neg" data-a="-1">⚠️ عدم الالتزام بقوانين الحصة −1</button>
+ <div class="rw2"><button id="un" ${RB.hist.length?'':'disabled'}>↶ تراجع</button><button id="rs">إعادة تعيين</button></div></div><div class="sh"></div></div>`;
+ const close=()=>d.innerHTML='';$('.sh',d).onclick=close;$('#xb').onclick=close;
+ $$('[data-g]',d).forEach(b=>b.onclick=()=>{RB.sel=+b.dataset.g;saveRB();board()});
+ $$('[data-a]',d).forEach(b=>b.onclick=()=>{const v=+b.dataset.a;RB.p[RB.sel]=Math.max(0,RB.p[RB.sel]+v);RB.hist.push([RB.sel,v]);saveRB();board();toast(v>0?`⭐ +1 ${GN[RB.sel]}`:`−1 ${GN[RB.sel]}`)});
+ $('#un').onclick=()=>{const h=RB.hist.pop();if(h){RB.p[h[0]]=Math.max(0,RB.p[h[0]]-h[1])}saveRB();board()};
+ $('#rs').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){RB.p=[0,0,0,0];RB.hist=[];saveRB();board();toast('تمت إعادة تعيين النقاط')}else{b.dataset.c=1;b.textContent='اضغط مرة أخرى للتأكيد';b.style.borderColor='#e11d48'}};
+}
+function guide(d){const x=$('#drawers');x.innerHTML=`<div class="dr"><div class="pn tn ${UNITS[d.u-1].t}" role="dialog" aria-label="دليل المعلم"><h2>📘 دليل المعلم<button id="xb" aria-label="إغلاق">✕</button></h2>
+ <h3>وصف الدرس</h3><p>${d.desc}</p><h3>التطبيق المستخدم</h3><p dir="ltr" style="text-align:right">${d.tool}</p>
+ <h3>التمهيد: أسئلة مقترحة</h3><ul>${d.teach.warm.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h3>التحديات المتوقعة</h3><ul>${d.teach.chal.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h3>غلق الدرس والتقويم</h3><ul>${d.teach.close.map(t=>`<li>${t}</li>`).join('')}</ul>
+ ${d.teach.extra?`<h3>نشاط إثرائي</h3><p>${d.teach.extra}</p>`:''}
+ <p style="margin-top:16px;color:var(--mute);font-weight:800">إعداد: ${BY}</p></div><div class="sh"></div></div>`;
+ const close=()=>x.innerHTML='';$('.sh',x).onclick=close;$('#xb').onclick=close}
+
+/* lesson card illustrations */
+const BGS=(c1,c2)=>`<defs><linearGradient id="g${c1.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="320" height="160" fill="url(#g${c1.slice(1)})"/><circle cx="40" cy="30" r="46" fill="#fff" opacity=".12"/><circle cx="290" cy="140" r="60" fill="#fff" opacity=".1"/><circle cx="270" cy="26" r="6" fill="#fff" opacity=".5"/>`;
+const SV=b=>`<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+const G1=['#e0692a','#f59e0b'],G2=['#1d62b3','#3b82f6'],G3=['#15803d','#22c55e'];
+const CUBE=(x,y,s,c1,c2,c3)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-20 34-3 0 14-34-3z" fill="${c1}"/><path d="M-34-3 0 14v40l-34-17z" fill="${c2}"/><path d="M34-3 0 14v40l34-17z" fill="${c3}"/></g>`;
+const DOC=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="120" height="104" rx="6" fill="#fff"/><rect width="120" height="16" rx="6" fill="#2b579a"/><text x="10" y="12" font-size="11" font-weight="800" fill="#fff" font-family="Tajawal">W</text>`;
+const KEY=(x,y,w,t,c='#fff')=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="30" rx="6" fill="#1b2540" opacity=".25" y="3"/><rect width="${w}" height="30" rx="6" fill="${c}"/><text x="${w/2}" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2540" font-family="Tajawal">${t}</text></g>`;
+const LI={
+'1.1':SV(BGS(...G1)+`<rect x="96" y="28" width="118" height="78" rx="8" fill="#1b2540"/><rect x="104" y="36" width="102" height="62" rx="4" fill="#bde8ff"/><circle cx="135" cy="62" r="10" fill="#fff"/><circle cx="175" cy="62" r="10" fill="#fff"/><circle cx="137" cy="63" r="4" fill="#1b2540"/><circle cx="177" cy="63" r="4" fill="#1b2540"/><path d="M140 80q15 10 30 0" stroke="#1b2540" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="144" y="106" width="22" height="12" fill="#1b2540"/><rect x="122" y="118" width="66" height="7" rx="3" fill="#1b2540"/><rect x="230" y="40" width="40" height="86" rx="6" fill="#e2e8f0"/><circle cx="250" cy="110" r="5" fill="#22c55e"/><rect x="34" y="84" width="48" height="36" rx="5" fill="#fff"/><rect x="40" y="76" width="36" height="12" fill="#e2e8f0"/><rect x="42" y="102" width="32" height="20" fill="#fff" stroke="#94a3b8"/><path d="M40 136h56" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="110" cy="138" rx="9" ry="12" fill="#fff"/>`),
+'1.2':SV(BGS(...G1)+`<rect x="60" y="24" width="200" height="112" rx="8" fill="#0b5cad"/><path d="M60 110c50-40 120-50 200-20v38a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8z" fill="#3b82f6"/><rect x="60" y="120" width="200" height="16" fill="#1b2540"/><rect x="70" y="123" width="12" height="10" rx="2" fill="#38bdf8"/><g fill="#fff"><rect x="76" y="36" width="22" height="18" rx="3"/><rect x="76" y="62" width="22" height="18" rx="3"/><rect x="76" y="88" width="22" height="18" rx="3"/></g><rect x="92" y="125" width="8" height="6" fill="#facc15"/><rect x="106" y="125" width="8" height="6" fill="#22c55e"/>`),
+'2.1':SV(BGS(...G2)+`<rect x="40" y="46" width="60" height="60" fill="#facc15"/><circle cx="150" cy="76" r="30" fill="#ef4444"/><path d="M220 46l34 60h-68z" fill="#22c55e"/><text x="70" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Tajawal">2D</text><path d="M110 76h8M178 76h8" stroke="#fff" stroke-width="3"/>${CUBE(250,40,.8,'#fde68a','#f59e0b','#d97706')}<text x="250" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#fde68a" font-family="Tajawal">3D</text>`),
+'2.2':SV(BGS(...G2)+`<path d="M40 128 160 98l120 30-120 30z" fill="#ffffff55"/><path d="M60 128 160 104l100 24" stroke="#fff" stroke-opacity=".4" fill="none"/>${CUBE(160,72,1.3,'#93c5fd','#3b82f6','#1d4ed8')}<path d="M210 40a44 44 0 0 1 20 40" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><path d="M232 82l-10-4 10-8z" fill="#facc15"/><g transform="translate(60 40)"><rect width="40" height="40" rx="8" fill="#fff"/><path d="M12 28l8-14 8 14z" fill="#ef4444"/></g>`),
+'2.3':SV(BGS(...G2)+`<path d="M30 132 160 100l130 32-130 30z" fill="#ffffff55"/>${CUBE(110,82,.9,'#fca5a5','#ef4444','#b91c1c')}<circle cx="200" cy="96" r="24" fill="#22c55e"/><circle cx="192" cy="88" r="7" fill="#bbf7d0"/><path d="M250 40l20 44h-40z" fill="#facc15"/><g transform="translate(40 30)"><circle r="16" fill="#fff"/><path d="M-6-4a8 8 0 1 1 0 8" stroke="#1d62b3" stroke-width="3" fill="none"/></g><text x="160" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Tajawal">لنتدرب!</text>`),
+'2.4':SV(BGS(...G2)+`<path d="M138 70h44l-22 72z" fill="#d97706"/><path d="M144 80l32 0M148 92h24M152 104h16" stroke="#92400e" stroke-width="3"/><circle cx="160" cy="58" r="24" fill="#f9a8d4"/><circle cx="140" cy="36" r="20" fill="#86efac"/><circle cx="180" cy="36" r="20" fill="#fde68a"/><circle cx="160" cy="14" r="16" fill="#a78bfa"/><g fill="#fff" opacity=".9"><rect x="40" y="50" width="54" height="22" rx="11"/><rect x="226" y="50" width="54" height="22" rx="11"/></g><text x="67" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#1d62b3" font-family="Tajawal">نسخ</text><text x="253" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#1d62b3" font-family="Tajawal">لصق</text>`),
+'2.5':SV(BGS(...G2)+`<path d="M30 134 160 104l130 30-130 26z" fill="#ffffff55"/><rect x="70" y="80" width="16" height="44" fill="#92400e"/><circle cx="78" cy="70" r="26" fill="#22c55e"/>${CUBE(170,86,.9,'#fde68a','#f59e0b','#d97706')}<path d="M136 80 170 58l34 22z" fill="#ef4444"/><g transform="translate(250 60)"><circle r="22" fill="#fff"/><circle r="9" fill="#1d62b3"/><circle r="4" fill="#fff"/></g>`),
+'2.6':SV(BGS(...G2)+`<text x="160" y="104" text-anchor="middle" font-size="62" font-weight="800" font-family="Tajawal" fill="#7f1d1d" transform="translate(5 5)">عُمان</text><text x="160" y="104" text-anchor="middle" font-size="62" font-weight="800" font-family="Tajawal" fill="#ef4444">عُمان</text><path d="M60 128 160 112l100 16" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"/><g transform="translate(260 40)"><rect x="-18" y="-14" width="36" height="28" rx="5" fill="#fff"/><path d="M0-6v12M-6 0l6 6 6-6" stroke="#1d62b3" stroke-width="3" fill="none"/></g>`),
+'3.1':SV(BGS(...G3)+DOC(30,30)+`<rect x="12" y="28" width="70" height="6" rx="3" fill="#cbd5e1"/><rect x="12" y="42" width="90" height="6" rx="3" fill="#cbd5e1"/><rect x="12" y="56" width="60" height="6" rx="3" fill="#cbd5e1"/><rect x="12" y="70" width="80" height="6" rx="3" fill="#cbd5e1"/></g>`+KEY(170,40,40,'⌫')+KEY(214,40,40,'↵')+KEY(258,40,40,'⇧')+KEY(170,80,128,'Space')+KEY(194,118,28,'←')+KEY(226,118,28,'↓')+KEY(258,118,28,'→')),
+'3.2':SV(BGS(...G3)+DOC(100,28)+`<text x="108" y="44" font-size="15" font-weight="800" fill="#1b2540" font-family="Tajawal" direction="rtl">أحب وطني</text><rect x="86" y="32" width="2" height="16" fill="#2b579a"/><text x="10" y="70" font-size="13" font-weight="800" fill="#1b2540" font-family="Tajawal">I love Oman</text></g><g transform="translate(40 70)"><circle r="22" fill="#fff"/><text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d" font-family="Tajawal">ع</text></g><g transform="translate(270 70)"><circle r="22" fill="#fff"/><text y="7" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d" font-family="Tajawal">EN</text></g>`),
+'3.3':SV(BGS(...G3)+DOC(40,28)+`<text x="110" y="42" font-size="12" font-weight="800" fill="#1b2540" font-family="Tajawal" text-anchor="end">اسمي سارة</text><text x="110" y="62" font-size="12" font-weight="800" fill="#1b2540" font-family="Tajawal" text-anchor="end">الصف الثاني</text><text x="110" y="82" font-size="12" font-weight="800" fill="#1b2540" font-family="Tajawal" text-anchor="end">مدرستي جميلة</text></g><g transform="translate(220 78)"><rect x="-34" y="-34" width="68" height="68" rx="10" fill="#fff"/><rect x="-22" y="-26" width="44" height="22" fill="#2b579a"/><rect x="-14" y="6" width="28" height="22" rx="2" fill="#cbd5e1"/></g>`),
+'3.4':SV(BGS(...G3)+DOC(30,28)+`<text x="110" y="46" font-size="14" font-weight="800" fill="#1b2540" font-family="Tajawal" text-anchor="end">ما اسمك؟</text><rect x="40" y="34" width="3" height="16" fill="#e11d48"/></g>`+KEY(180,34,56,'⇧ Shift','#fde68a')+KEY(244,34,40,'؟')+KEY(180,78,56,'Delete')+KEY(212,118,28,'←')+KEY(244,118,28,'→')),
+'3.5':SV(BGS(...G3)+KEY(50,40,40,'؟','#fde68a')+KEY(96,40,40,'!','#fde68a')+KEY(142,40,40,'.','#fde68a')+KEY(188,40,40,':','#fde68a')+KEY(70,92,72,'⇧ Shift')+KEY(180,92,28,'←')+KEY(212,92,28,'↑')+KEY(244,92,28,'→')+`<text x="160" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Tajawal">🏆 بطل المؤشر</text>`),
+'3.6':SV(BGS(...G3)+DOC(40,28)+`<rect x="14" y="30" width="92" height="28" fill="#bfdbfe"/><text x="60" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#ef4444" font-family="Tajawal" style="text-shadow:2px 2px 2px #0004">وطني</text><rect x="14" y="70" width="70" height="6" rx="3" fill="#cbd5e1"/></g><g transform="translate(190 40)"><rect width="100" height="84" rx="10" fill="#fff"/><text x="16" y="30" font-size="22" font-weight="800" fill="#1b2540" font-family="Georgia">A</text><text x="40" y="30" font-size="14" font-weight="800" fill="#1b2540">A</text><rect x="62" y="14" width="22" height="18" rx="3" fill="#ef4444"/><circle cx="20" cy="60" r="8" fill="#2563eb"/><circle cx="40" cy="60" r="8" fill="#16a34a"/><circle cx="60" cy="60" r="8" fill="#f97316"/><text x="82" y="66" font-size="16">✨</text></g>`),
+'3.7':SV(BGS(...G3)+`<g transform="translate(60 26)"><rect width="200" height="108" rx="12" fill="#fff"/><text x="100" y="44" text-anchor="middle" font-size="24" font-weight="800" fill="#db2777" font-family="Tajawal" style="text-shadow:0 0 6px #facc15">شكرًا معلمتي</text><text x="100" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#2563eb" font-family="Tajawal">أنتِ رائعة</text><text x="30" y="96" font-size="16">🌸</text><text x="160" y="96" font-size="16">🌸</text></g>`),
+'3.8':SV(BGS(...G3)+DOC(30,28)+`<text x="110" y="42" font-size="12" font-weight="800" fill="#1b2540" font-family="Tajawal" text-anchor="end">أحب وطني</text><text x="110" y="62" font-size="12" font-weight="800" fill="#1b2540" font-family="Tajawal" text-anchor="end">أحب وطني</text><text x="110" y="82" font-size="12" font-weight="800" fill="#1b2540" font-family="Tajawal" text-anchor="end">أحب وطني</text><rect x="40" y="30" width="72" height="16" fill="#93c5fd" opacity=".5"/></g><g transform="translate(190 40)"><rect width="46" height="56" rx="6" fill="#fff"/><rect x="10" y="-6" width="26" height="12" rx="3" fill="#94a3b8"/><rect x="10" y="18" width="26" height="4" fill="#cbd5e1"/><rect x="10" y="28" width="26" height="4" fill="#cbd5e1"/></g><g transform="translate(246 40)"><rect width="46" height="56" rx="6" fill="#fff"/><path d="M10 10h18l8 8v28H10z" fill="#e2e8f0"/><rect x="14" y="26" width="18" height="4" fill="#94a3b8"/></g><text x="214" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Tajawal">نسخ</text><text x="270" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Tajawal">لصق</text>`)
+};
+/* ---------- hub ---------- */
+function hub(){document.title='عالمي الرقمي – الصف الثاني';
+ $('#app').innerHTML=`<header class="hubtop"><div class="in"><b>💻 تقنية المعلومات · الصف الثاني</b><a class="tool" href="../" style="text-decoration:none">الصف الرابع ↗</a><button class="rwd" id="rb">⭐ لوحة التعزيز</button></div></header>
+ <section class="hero2b"><div class="in">
+ <div class="ht"><span class="chip">🏫 مدرسة رياض الشرقية للصفوف 1-4 · جنوب الشرقية</span>
+  <h1>عالمي الرقمي</h1><p>دروس تفاعلية لمنهج تقنية المعلومات: نتعلّم، نجرّب، ونتنافس في مجموعات لنصبح أبطال التقنية.</p>
+  <div class="tags"><span>📘 الصف الثاني</span><span>🗓️ الفصل الدراسي الأول</span></div>
+  <div class="by2">👩🏻‍🏫 إعداد: <b>${BY}</b></div>
+  <div class="stats"><div><b>3</b><span>وحدات</span></div><div><b>16</b><span>درسًا</span></div><div><b>15</b><span>درسًا تفاعليًا جديدًا</span></div></div>
+  <div class="hb"><a class="big g" href="#u1" id="sl">🚀 ابدأ التعلّم</a><button class="hw" id="rb2">⭐ لوحة التعزيز</button></div></div>
+ <div class="fan">${UNITS.map(u=>`<img src="${u.cover}" alt="غلاف الوحدة ${u.n}: ${u.name}">`).join('')}</div></div></section>
+ <nav class="ujump">${UNITS.map(u=>`<a class="${u.t}" href="#u${u.n}" data-u="${u.n}"><b>${u.n}</b>${u.name}</a>`).join('')}</nav>
+ <div class="units">${UNITS.map(u=>`<section class="${u.t}" id="unit${u.n}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length>2?u.lessons.length+' دروس':'درسان'}</small></div><div class="grid">${u.lessons.map(l=>{
+  const im=`<div class="im">${LI[l.n]}<span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
+  if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
+  return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
+ <footer class="hfoot"><div class="in"><div class="fs">🏫</div><div><b>مدرسة رياض الشرقية للصفوف 1-4</b><span>محافظة جنوب الشرقية</span></div><div class="fl"><span>إعداد وتصميم: <b>${BY}</b></span><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span></div></div></footer>`;
+ $$('.lc em').forEach(e=>e.style.fontStyle='normal');$('#rb').onclick=board;$('#rb2').onclick=board;$$('.ujump a,#sl').forEach(a=>a.onclick=e=>{e.preventDefault();const n=a.dataset.u||1;$('#unit'+n).scrollIntoView({behavior:'smooth'})});scrollTo(0,0)}
+
+/* ---------- lesson ---------- */
+let D,K,sec=0;
+function lesson(id){D=L[id];K=id;sec=0;const u=UNITS[D.u-1];document.title=D.title+' – الدرس '+D.n;
+ $('#app').innerHTML=`<div class="${u.t}"><header class="lh"><div class="in"><button class="rwd" id="rb">⭐ لوحة التعزيز</button><nav class="nav" id="nav">${SECS.map((s,i)=>`<button data-s="${i}">${s[0]} ${s[1]}</button>`).join('')}</nav><button class="tool" id="gd" title="دليل المعلم">📘</button><a class="tool home" href="#">🏠 كل الدروس</a></div><div class="prog"><i id="pr"></i></div></header>
+ <main class="ls" id="main"></main>
+ <footer class="lf"><div class="in"><button class="prev" id="pv">‹ السابق</button><div class="mid"><small>المرحلة</small><b id="ct"></b><small class="by">إعداد: ${BY}</small></div><button class="next" id="nx">التالي ›</button></div></footer></div>`;
+ $('#rb').onclick=board;$('#gd').onclick=()=>guide(D);
+ $$('#nav button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
+ $('#pv').onclick=()=>go(sec-1);$('#nx').onclick=()=>go(sec+1);
+ go(0)}
+function go(i){if(i<0||i>12)return;sec=i;$$('#nav button').forEach((b,j)=>b.classList.toggle('on',j===i));const on=$(`#nav [data-s="${i}"]`);on&&on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ $('#ct').textContent=`${i+1} من 13`;$('#pr').style.width=((i+1)/13*100)+'%';$('#pv').disabled=i===0;$('#nx').disabled=i===12;
+ const m=$('#main');m.innerHTML=`<section class="st">${R[i]()}</section>`;(I[i]||(()=>{}))(m);scrollTo({top:0})}
+
+const R=[],I=[];
+/* 0 cover */
+R[0]=()=>{const u=UNITS[D.u-1];return `<div class="cover"><div class="frame"><img src="${u.cover}" alt=""><div class="ttl"><span class="num">الدرس ${D.n}</span><h1>${D.title}</h1></div></div>
+ <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span><span class="s">مديرة المدرسة: أ. منى الراسبية</span></div>
+ <button class="big g" id="st">🚀 ابدأ رحلة التعلم</button><a class="ghost" href="#" style="text-decoration:none;display:inline-flex;align-items:center">↩ العودة إلى كل الدروس</a></div>`};
+I[0]=m=>$('#st',m).onclick=()=>go(1);
+/* 1 prior: memory game */
+R[1]=()=>`<h1>${D.prior.t} 🧠</h1><p class="sub">${D.prior.s}</p><div class="card"><h3 style="text-align:center;color:var(--ac);margin-bottom:10px">🎮 لعبة الأزواج: اقلب بطاقتين متطابقتين</h3><div class="mstat"><span class="pill g" id="mv">المحاولات: 0</span><span class="pill y" id="mp">الأزواج: 0 / ${D.prior.pairs.length}</span><button class="ghost" id="mr">🔄 العب من جديد</button></div><div class="mem" id="mem"></div></div><div class="center"><button class="big" id="dn">✅ أنهيت المراجعة</button></div>`;
+I[1]=m=>{const P=D.prior.pairs;const start=()=>{const cards=shuffle(P.flatMap((p,i)=>[[p[0],i],[p[1],i]]));$('#mem').innerHTML=cards.map(c=>`<button class="mc" data-k="${c[1]}"><span class="in"><span class="f">❓</span><span class="b">${c[0]}</span></span></button>`).join('');let open=[],moves=0,got=0,lock=0;
+  $$('.mc').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('on')||c.classList.contains('ok'))return;c.classList.add('on');open.push(c);if(open.length===2){moves++;$('#mv').textContent='المحاولات: '+moves;const[a,b]=open;if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');got++;$('#mp').textContent=`الأزواج: ${got} / ${P.length}`;open=[];if(got===P.length){confetti();toast('أحسنت! أكملت المراجعة 🎉')}}else{lock=1;setTimeout(()=>{a.classList.remove('on');b.classList.remove('on');open=[];lock=0},900)}}})};start();$('#mr').onclick=start;$('#dn').onclick=()=>{toast('رائع! هيا ننتقل إلى أهداف الدرس');setTimeout(()=>go(2),700)}};
+/* 2 goals */
+R[2]=()=>`<h1>ماذا سأتعلم اليوم؟ 🎯</h1><p class="sub">في نهاية الدرس أستطيع أن...</p><div class="cards3">${D.goals.map((g,i)=>`<div class="gl" style="animation-delay:${i*.12}s"><i>${g[0]}</i><b>${g[1]}</b></div>`).join('')}</div>`;
+/* 3 terms */
+R[3]=()=>`<h1>مصطلحاتي الجديدة 📖</h1><p class="sub">اضغط البطاقة لمعرفة المعنى والاستماع إلى النطق</p><div class="cards3">${D.terms.map(t=>`<button class="flip" data-en="${t[2]}"><span class="in"><span class="f"><i>${t[0]}</i><b>${t[1]} (${t[2]})</b><small>اضغط لمعرفة المعنى</small></span><span class="b"><i>${t[0]}</i><p>${t[3]}</p><span class="sp">🔊 ${t[2]}</span></span></span></button>`).join('')}</div>`;
+I[3]=m=>$$('.flip',m).forEach(f=>f.onclick=()=>{f.classList.toggle('on');if(f.classList.contains('on'))speak(f.dataset.en)});
+/* 4 value */
+R[4]=()=>`<h1>${D.value.t} ❤️</h1><p class="sub">ماذا تفعل لو كنت مكانه؟</p><div class="stack">${D.value.items.map((v,i)=>`<div class="card" data-v="${i}"><p class="qs">${v.q} 🤔</p><div class="ch2">${v.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]} ${o[1]}</button>`).join('')}</div><div class="fbk hide"></div></div>`).join('')}</div>`;
+I[4]=m=>$$('[data-v]',m).forEach(c=>{const v=D.value.items[c.dataset.v];$$('.opt',c).forEach(b=>b.onclick=()=>{const r=v.o[b.dataset.j][2];$$('.opt',c).forEach(x=>x.classList.remove('r','w'));b.classList.add(r?'r':'w');const f=$('.fbk',c);f.className='fbk '+(r?'r':'w');f.textContent=(r?'🌟 ':'💭 ')+(r?v.ok:v.no);if(r)confetti()})});
+/* 5 intro */
+R[5]=()=>{const t=D.intro;return `<h1>🚀 هيا نكتشف!</h1><div class="hero2" style="margin-top:14px"><div class="av"><img src="img/${t.av}.png" alt=""></div><div class="bub">${t.say}</div></div>
+ <div class="ib">${t.cards.map((c,i)=>`<div class="ic" data-c="${i}">${c.img?`<div style="width:150px;height:110px;border-radius:16px;overflow:hidden;${c.dark?'filter:brightness(.4)':''}">${SC[c.img]}</div>`:`<div class="e">${c.e}</div>`}<p>${c.q}</p><div class="tiles">${c.o.map((o,j)=>`<button class="tile" data-j="${j}"><i>${o[0]}</i>${o[1]}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="today">«${t.today}»</div><div class="center"><button class="big" id="lg">🚀 هيا نبدأ</button></div>`};
+I[5]=m=>{$$('.ic',m).forEach(c=>{const C=D.intro.cards[c.dataset.c];$$('.tile',c).forEach(b=>b.onclick=()=>{const r=C.o[b.dataset.j][2];$$('.tile',c).forEach(x=>x.classList.remove('r','w'));b.classList.add(r?'r':'w');if(r){toast('إجابة صحيحة! 👏');const d=c.querySelector('div[style]');if(d&&C.dark)d.style.filter='none'}})});$('#lg',m).onclick=()=>go(6)};
+/* 6 content */
+let stn=0;
+R[6]=()=>`<h1>محتوى الدرس 📚</h1><p class="sub">تنقّل بين المحطات، وجرّب بنفسك في محطات 🧪</p><div class="sts" id="sts">${D.stations.map((s,i)=>`<button data-i="${i}" class="${typeof s[2]==='string'?'lab':''}">${s[0]} المحطة ${i+1}</button>`).join('')}</div><div class="card sp" id="sp"></div><div class="sn"><button class="ghost" id="sb">‹ المحطة السابقة</button><button class="big" style="min-height:44px;font-size:16px;padding:6px 20px" id="sf">المحطة التالية ›</button></div>`;
+I[6]=m=>{stn=0;const seen=new Set();const show=i=>{stn=i;seen.add(i);const s=D.stations[i];$$('#sts button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('seen',seen.has(j))});$('#sb').disabled=i===0;$('#sf').textContent=i===D.stations.length-1?'إلى التعلّم بالتمايز ›':'المحطة التالية ›';
+  const sp=$('#sp');if(typeof s[2]==='number'){sp.innerHTML=`<h2>${s[0]} ${s[1]}</h2><div class="pg"><img src="${pg(s[2])}" alt="صفحة الكتاب: ${s[1]}"><button class="zm">🔍 تكبير</button></div>`;const open=()=>{const v=document.createElement('div');v.className='viewer';v.innerHTML=`<button>✕ إغلاق</button><img src="${pg(s[2])}" alt="">`;v.onclick=e=>{if(e.target.tagName!=='IMG')v.remove()};document.body.append(v)};$('img',sp).onclick=open;$('.zm',sp).onclick=open}
+  else{sp.innerHTML=`<h2>${s[0]} ${s[1]}</h2><div id="lab"></div>`;LAB[s[2]]($('#lab'))}
+  const b=$(`#sts [data-i="${i}"]`);b&&b.scrollIntoView({block:'nearest',inline:'nearest'})};
+ $$('#sts button').forEach(b=>b.onclick=()=>show(+b.dataset.i));$('#sb').onclick=()=>stn>0&&show(stn-1);$('#sf').onclick=()=>stn<D.stations.length-1?(show(stn+1),$('#sp').scrollIntoView({behavior:'smooth',block:'start'})):go(7);show(0)};
+/* 7 race */
+R[7]=()=>{const r=D.race;return `<h1>🏆 ${r.t}</h1><div class="track" id="tk">${r.m.map((e,i)=>`<span class="m" data-m="${i}">${e}</span>`).join('')}<span class="m" data-m="${r.m.length}">🏆</span><span class="runner" id="rn">🏃</span></div><div id="rq"></div>`};
+I[7]=m=>{const r=D.race;let k=0;const tk=$('#tk'),rn=$('#rn');const place=()=>{const ms=$$('.m',tk),t=ms[Math.min(k,ms.length-1)];const tr=tk.getBoundingClientRect(),mr=t.getBoundingClientRect();rn.style.insetInlineStart=(tr.right-mr.right+mr.width/2-20)+'px';ms.forEach((x,j)=>x.classList.toggle('d',j<k))};
+ const ask=()=>{place();if(k>=r.q.length){$('#rq').innerHTML=`<div class="qc res"><div class="big2">🏆</div><b>وصلت إلى خط النهاية!</b><p style="margin:0;font-weight:700">أنت بطل ${D.short} 🌟</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 السباق من جديد</button><button class="big" id="tc" style="min-height:44px;font-size:16px">إلى التحدي ›</button></div></div>`;confetti();$('#ag').onclick=()=>{k=0;ask()};$('#tc').onclick=()=>go(10);return}
+  const q=r.q[k];$('#rq').innerHTML=`<div class="qc"><div class="lv">المرحلة ${k+1} من ${r.q.length}</div><h3>${q[0]}</h3><div class="en">${q[1]}</div><div class="bo">${shuffle(q[2]).map(o=>`<button data-r="${o[2]}"><span dir="ltr">${o[0]}</span>${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}</div></div>`;
+  $$('#rq .bo button').forEach(b=>b.onclick=()=>{if(b.dataset.r==='1'){b.classList.add('r');k++;setTimeout(ask,650)}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w');toast('حاول مرة أخرى 💪')}})};
+ requestAnimationFrame(ask);addEventListener('resize',place)};
+/* 8 challenge */
+R[8]=()=>`<h1>🏆 ${D.chal.t}</h1><div class="dots" id="dt">${D.chal.q.map(()=>'<i></i>').join('')}</div><p class="sub" id="qn"></p><div id="cq"></div>`;
+I[8]=m=>{const Q=D.chal.q;let k=0,sc=0;const ask=()=>{$$('#dt i').forEach((d,j)=>{d.className=j<k?'d':j===k?'c':''});
+ if(k>=Q.length){$('#qn').textContent='';const st=sc===Q.length?3:sc>=Q.length-2?2:1;$('#cq').innerHTML=`<div class="qc res"><div class="big2">${'⭐'.repeat(st)}</div><b>${sc} / ${Q.length}</b><p style="margin:0;font-weight:800">${st===3?'ممتاز! أنت بطل التقنية 👑':st===2?'أحسنت! راجع ما أخطأت فيه 👍':'لا بأس، حاول مرة أخرى 💪'}</p><div class="center" style="margin-top:6px"><button class="ghost" id="ag">🔄 أعد التحدي</button><button class="big" id="wn" style="min-height:44px;font-size:16px">🎉 إعلان الفائز ›</button></div></div>`;if(st===3)confetti();$('#ag').onclick=()=>{k=0;sc=0;ask()};$('#wn').onclick=()=>go(11);return}
+ const q=Q[k];$('#qn').textContent=`السؤال ${k+1} من ${Q.length}`;$('#cq').innerHTML=`<div class="qc"><div class="e">${q[0]}</div><h3>${q[1]}</h3><div class="en">${q[2]}</div><div class="bo">${q[3].map(o=>`<button data-r="${o[2]}"><span dir="ltr">${o[0]}</span><small>${o[1]}</small></button>`).join('')}</div></div>`;
+ $$('#cq .bo button').forEach(b=>b.onclick=()=>{if($('#cq .bo').dataset.done)return;$('#cq .bo').dataset.done=1;const r=b.dataset.r==='1';if(r)sc++;b.classList.add(r?'r':'w');if(!r)$('#cq [data-r="1"]').classList.add('r');setTimeout(()=>{k++;ask()},r?800:1500)})};ask()};
+/* 9 winner */
+R[9]=()=>{const mx=Math.max(...RB.p);const w=RB.p.indexOf(mx);const ties=RB.p.filter(p=>p===mx).length;const name=mx===0?'لم تُسجَّل نقاط بعد':ties>1?RB.p.map((p,i)=>p===mx?GN[i]:null).filter(Boolean).join(' و'):GN[w];
+ return `<h1>🏆 المجموعة الفائزة – أبطال التقنية</h1><p class="sub">حسب نقاط لوحة التعزيز</p><div class="win"><div class="tr">🏆</div><h2>${name}</h2><div class="pt">⭐ ${mx} نقطة</div><div style="font-weight:800;color:#475569">👑 أبطال التقنية</div><p style="margin:4px 0 0;font-weight:800">${mx?'مبارك! أنتم أبطال التقنية لهذا اليوم 🌟':'أضيفي النقاط من لوحة التعزيز ⭐ ثم عودي إلى هنا'}</p></div>
+ <div class="rank">${RB.p.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]).map(([p,i])=>`<div><b>${GN[i]}</b><span><i style="width:${mx?p/mx*100:0}%"></i></span><b>${p}</b></div>`).join('')}</div>
+ <div class="center"><button class="ghost" id="ob">⭐ فتح لوحة التعزيز</button><button class="big" id="tg">🧠 تحدي العباقرة ›</button></div>`};
+I[9]=m=>{if(Math.max(...RB.p)>0)confetti();$('#ob',m).onclick=board;$('#tg',m).onclick=()=>go(12)};
+
+/* ---------- labs ---------- */
+const LAB={};
+const ckl=(el,items)=>{el.insertAdjacentHTML('afterbegin',`<div class="ck">${items.map(x=>`<span data-c="${x[0]}">${x[1]}</span>`).join('')}</div>`);return c=>{const s=$(`.ck [data-c="${c}"]`,el);if(s&&!s.classList.contains('d')){s.classList.add('d');if($$('.ck span',el).every(x=>x.classList.contains('d'))){confetti();toast('أنجزت كل المهام! 🎉')}}}};
+
+/* 1.1 parts explorer + sort */
+LAB.parts=el=>{const P=[['🖥️','الشاشة','Monitor',0,'نرى عليها الصور والكتابة'],['⌨️','لوحة المفاتيح','Keyboard',0,'نكتب بها الحروف والأرقام'],['🖱️','الفأرة','Mouse',0,'نحرّك بها المؤشر وننقر'],['🗄️','وحدة النظام','System Unit',0,'فيها عقل الحاسوب وأجزاؤه الداخلية'],['🖨️','الطابعة','Printer',1,'تطبع على الورق'],['📠','الماسح الضوئي','Scanner',1,'ينقل الصور الورقية إلى الحاسوب'],['🔊','مكبر الصوت','Speakers',1,'نسمع منه الصوت'],['🎧','سماعات الأذن','Headphones',1,'نسمع بها وحدنا'],['🎤','الميكروفون','Microphone',1,'نسجّل به صوتنا'],['📷','كاميرا الويب','Webcam',1,'تصوّرنا أثناء المكالمة'],['🥽','نظارات الواقع الافتراضي','VR Glasses',1,'نرى بها عالمًا افتراضيًا'],['💽','القرص الصلب الخارجي','External Hard Disk',1,'نحفظ عليه الملفات وننقلها'],['🧠','المعالج','Processor',2,'عقل الحاسوب'],['🟩','اللوحة الأم','Motherboard',2,'تربط كل الأجزاء ببعضها'],['🧩','رقاقات الذاكرة','Memory Chips',2,'تساعد الحاسوب على العمل بسرعة'],['💾','القرص الصلب','Hard Disc Drive',2,'يحفظ الملفات داخل الحاسوب']];
+ const B=['جزء أساسي','جهاز ملحق','داخل وحدة النظام'];
+ el.innerHTML=`<p style="text-align:center;font-weight:800;margin-top:0">انقر الجهاز لتتعرّف إليه، ثم اختر صندوقه الصحيح 👇</p><div class="dev">${P.map((p,i)=>`<button data-i="${i}"><i>${p[0]}</i>${p[1]}</button>`).join('')}</div><div class="card info" id="inf"><b>👆 اختر جهازًا</b></div><div class="bx">${B.map((b,i)=>`<button class="bxb b${i}" data-b="${i}">${['🖥️','🔌','🔍'][i]} ${b}<small id="bc${i}">0</small></button>`).join('')}</div><div class="fbk hide" id="pf"></div>`;
+ const ck=ckl(el,[['0','الأجزاء الأساسية'],['1','الأجهزة الملحقة'],['2','داخل وحدة النظام']]);let cur=null,done=0;const cnt=[0,0,0];
+ $$('.dev button',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;$$('.dev button',el).forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=+b.dataset.i;const p=P[cur];$('#inf').innerHTML=`<i style="font-style:normal;font-size:44px">${p[0]}</i><div><b style="font-size:20px">${p[1]}</b> <span dir="ltr" class="pill g">${p[2]}</span><p style="margin:4px 0 0">${p[4]}</p></div>`;speak(p[2])});
+ $$('.bxb',el).forEach(b=>b.onclick=()=>{if(cur===null){toast('اختر جهازًا أولًا 👆');return}const p=P[cur],k=+b.dataset.b,t=$(`.dev [data-i="${cur}"]`,el);if(p[3]===k){t.classList.remove('on');t.classList.add('ok','k'+k);cnt[k]++;$('#bc'+k).textContent=cnt[k];done++;toast('أحسنت! ✅');if(cnt[k]===P.filter(x=>x[3]===k).length)ck(String(k));cur=null;if(done===P.length){const f=$('#pf');f.className='fbk r';f.textContent='🎉 رائع! عرفت كل أجزاء الحاسوب.'}}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w');toast('فكّر مرة أخرى 🤔')}})};
+
+/* 2.1 shapes sort */
+const SHP={square:'<rect x="15" y="15" width="70" height="70" fill="#f59e0b"/>',circle:'<circle cx="50" cy="50" r="36" fill="#ef4444"/>',triangle:'<path d="M50 14 88 84H12z" fill="#22c55e"/>',rect:'<rect x="8" y="28" width="84" height="44" fill="#3b82f6"/>',
+ cube:'<path d="M50 12 86 30 50 48 14 30z" fill="#fcd34d"/><path d="M14 30 50 48v40L14 70z" fill="#f59e0b"/><path d="M86 30 50 48v40l36-18z" fill="#d97706"/>',sphere:'<defs><radialGradient id="sg" cx=".35" cy=".35"><stop offset="0" stop-color="#fecaca"/><stop offset="1" stop-color="#dc2626"/></radialGradient></defs><circle cx="50" cy="50" r="38" fill="url(#sg)"/>',
+ cone:'<defs><linearGradient id="cg"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs><path d="M50 10 84 80H16z" fill="url(#cg)"/><ellipse cx="50" cy="80" rx="34" ry="9" fill="#16a34a"/>',cylinder:'<defs><linearGradient id="yg"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect x="22" y="20" width="56" height="62" fill="url(#yg)"/><ellipse cx="50" cy="82" rx="28" ry="8" fill="#1d4ed8"/><ellipse cx="50" cy="20" rx="28" ry="8" fill="#bfdbfe"/>',
+ pyramid:'<path d="M50 10 88 74 50 88z" fill="#a855f7"/><path d="M50 10 12 74 50 88z" fill="#d8b4fe"/>'};
+LAB.shapes=el=>{const S=[['square','مربع',0],['cube','مكعب',1],['circle','دائرة',0],['sphere','كرة',1],['triangle','مثلث',0],['cone','مخروط',1],['rect','مستطيل',0],['cylinder','أسطوانة',1],['pyramid','هرم',1]];
+ el.innerHTML=`<p style="text-align:center;font-weight:800;margin-top:0">اختر الشكل، ثم انقر صندوقه: مسطّح أم مجسّم؟</p><div class="dev sh">${shuffle(S.map((s,i)=>[s,i])).map(([s,i])=>`<button data-i="${i}"><svg viewBox="0 0 100 100">${SHP[s[0]]}</svg>${s[1]}</button>`).join('')}</div><div class="bx two"><button class="bxb b0" data-b="0">⬛ ثنائي الأبعاد 2D<small>مسطّح: طول وعرض</small></button><button class="bxb b1" data-b="1">🧊 ثلاثي الأبعاد 3D<small>مجسّم: طول وعرض وارتفاع</small></button></div><div class="fbk hide" id="sf2"></div>`;
+ let cur=null,n=0;$$('.dev button',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;$$('.dev button',el).forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=+b.dataset.i});
+ $$('.bxb',el).forEach(b=>b.onclick=()=>{if(cur===null){toast('اختر شكلًا أولًا 👆');return}const t=$(`.dev [data-i="${cur}"]`,el);if(S[cur][2]===+b.dataset.b){t.classList.remove('on');t.classList.add('ok','k'+b.dataset.b);n++;cur=null;toast('أحسنت! ✅');if(n===S.length){const f=$('#sf2');f.className='fbk r';f.textContent='🎉 رائع! ميّزت كل الأشكال.';confetti()}}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w');toast('فكّر: هل نستطيع أن نمسكه من كل الجهات؟')}})};
+
+/* 2.2–2.6 Tinkercad-style designer */
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.min(255,Math.round(r*f));g=Math.min(255,Math.round(g*f));b=Math.min(255,Math.round(b*f));return `rgb(${r},${g},${b})`};
+const draw3=(t,c,view,txt)=>{const L=shade(c,1.35),D=shade(c,.7);
+ if(t==='text')return `<span class="t3d" style="color:${c};text-shadow:${[1,2,3,4,5,6].map(i=>`${i}px ${i}px 0 ${D}`).join(',')}">${esc(txt||'نص')}</span>`;
+ if(view==='top'){if(t==='box')return `<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" fill="${L}" stroke="${D}" stroke-width="3"/></svg>`;return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="${t==='sphere'?c:L}" stroke="${D}" stroke-width="3"/>${t==='cone'?`<circle cx="50" cy="50" r="5" fill="${D}"/>`:''}</svg>`}
+ if(t==='box')return view==='front'?`<svg viewBox="0 0 100 100"><path d="M50 10 88 29 50 48 12 29z" fill="${L}"/><path d="M12 29 50 48v42L12 71z" fill="${c}"/><path d="M88 29 50 48v42l38-19z" fill="${D}"/></svg>`:`<svg viewBox="0 0 100 100"><path d="M20 14h64l-8 12H12z" fill="${L}"/><rect x="12" y="26" width="64" height="62" fill="${c}"/><path d="M76 26l8-12v62l-8 12z" fill="${D}"/></svg>`;
+ if(t==='sphere')return `<svg viewBox="0 0 100 100"><defs><radialGradient id="r${c.slice(1)}" cx=".35" cy=".32"><stop offset="0" stop-color="${L}"/><stop offset="1" stop-color="${D}"/></radialGradient></defs><circle cx="50" cy="52" r="38" fill="url(#r${c.slice(1)})"/></svg>`;
+ if(t==='cone')return `<svg viewBox="0 0 100 100"><defs><linearGradient id="k${c.slice(1)}"><stop offset="0" stop-color="${L}"/><stop offset="1" stop-color="${D}"/></linearGradient></defs><path d="M50 8 86 82H14z" fill="url(#k${c.slice(1)})"/><ellipse cx="50" cy="82" rx="36" ry="9" fill="${D}"/></svg>`;
+ if(t==='cyl')return `<svg viewBox="0 0 100 100"><defs><linearGradient id="y${c.slice(1)}"><stop offset="0" stop-color="${L}"/><stop offset="1" stop-color="${D}"/></linearGradient></defs><rect x="20" y="18" width="60" height="66" fill="url(#y${c.slice(1)})"/><ellipse cx="50" cy="84" rx="30" ry="9" fill="${D}"/><ellipse cx="50" cy="18" rx="30" ry="9" fill="${L}"/></svg>`};
+const TOOLS={basic:{shapes:['box','sphere','cone','cyl'],tasks:[['a','أضف شكلًا'],['c','غيّر اللون'],['s','غيّر الحجم'],['r','أدر الشكل'],['d','احذف شكلًا'],['u','استخدم التراجع']]},
+ model:{shapes:['box','sphere','cone','cyl'],tasks:[['a','أضف مخروطًا وكرة'],['r','أدر المخروط'],['m','حرّك شكلًا بالسحب'],['p','انسخ والصق'],['v','غيّر طريقة العرض'],['sv','احفظ المشروع']]},
+ text:{shapes:['text','box','sphere'],tasks:[['n','أعد تسمية المشروع'],['t','أضف نصًا ثلاثي الأبعاد'],['c','غيّر لون النص'],['e','صدّر التصميم'],['o','افتح التصميم']]}};
+const SN={box:'🟧 مكعب',sphere:'🔴 كرة',cone:'🔺 مخروط',cyl:'🥫 أسطوانة',text:'🔤 نص'};
+const COLS=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7','#ec4899','#8b5a2b','#f5f5f4','#1f2937'];
+function tinker(el,mode){const T=TOOLS[mode];let S=[],sel=-1,view='persp',clip=null,hist=[],name='تصميمي الأول';
+ el.innerHTML=`<div class="tk"><div class="tkbar"><span class="tklogo">TIN<br>KER<br>CAD</span><button class="tkname" id="nm2" title="إعادة تسمية">✏️ <span id="nmv"></span></button><span style="flex:1"></span>${mode==='text'?'<button class="tkb" id="ex2">📤 تصدير</button><button class="tkb" id="op2">📂 فتح</button>':''}${mode==='model'?'<button class="tkb" id="sv2">💾 حفظ</button>':''}</div>
+ <div class="tkmain"><div class="tklib"><b>الأشكال الأساسية</b>${T.shapes.map(s=>`<button data-s="${s}"><span class="tic">${draw3(s,'#3b82f6','persp','أ')}</span>${SN[s]}</button>`).join('')}</div>
+ <div class="tkcol"><div class="tktools"><button id="cp" title="نسخ">📑 نسخ</button><button id="ps2" title="لصق">📋 لصق</button><button id="dl2" title="حذف">🗑️ حذف</button><button id="un2" title="تراجع">↩️ تراجع</button></div>
+ <div class="plane v-persp" id="pl"><div class="grid"></div><div id="objs"></div><div class="views"><button data-v="persp" class="on">🏠</button><button data-v="front">أمامي</button><button data-v="top">علوي</button><button data-v="right">أيمن</button></div></div></div>
+ <div class="tkprop" id="pp"><b>الشكل المحدّد</b><p class="hint2">انقر شكلًا لتحديده</p></div></div></div><div id="dlg"></div>`;
+ const ck=ckl(el,T.tasks),pl=$('#pl',el);$('#nmv').textContent=name;
+ const push=()=>{hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()};
+ const render=()=>{const o=$('#objs',el);o.innerHTML=S.map((s,i)=>`<div class="ob ${i===sel?'sel':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;width:${s.t==='text'?'auto':s.z+'px'};height:${s.t==='text'?'auto':s.z+'px'};font-size:${s.z/2.2}px;transform:translate(-50%,-50%) rotate(${s.r}deg)">${draw3(s.t,s.c,view==='persp'?'front':view,s.txt)}</div>`).join('');
+  $$('.ob',o).forEach(d=>{d.onpointerdown=e=>{e.preventDefault();sel=+d.dataset.i;props();render();const s=S[sel],r=pl.getBoundingClientRect();let moved=false;push();const mv=ev=>{moved=true;s.x=Math.max(5,Math.min(95,(ev.clientX-r.left)/r.width*100));s.y=Math.max(8,Math.min(92,(ev.clientY-r.top)/r.height*100));const n=$(`.ob[data-i="${sel}"]`,el);if(n){n.style.left=s.x+'%';n.style.top=s.y+'%'}};const upf=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',upf);if(moved)ck('m');else hist.pop()};addEventListener('pointermove',mv);addEventListener('pointerup',upf)}})};
+ const props=()=>{const p=$('#pp',el);if(sel<0||!S[sel]){p.innerHTML='<b>الشكل المحدّد</b><p class="hint2">انقر شكلًا لتحديده</p>';return}const s=S[sel];
+  p.innerHTML=`<b>${SN[s.t]}</b>${s.t==='text'?`<label class="pl2">الكلمة<input id="tx2" maxlength="14" value=""></label>`:''}<span class="pl2">🎨 اللون</span><div class="cols">${COLS.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===s.c?'on':''}" aria-label="لون"></button>`).join('')}</div><label class="pl2">↔️ الحجم<input type="range" id="sz2" min="40" max="160" value="${s.z}"></label><label class="pl2">🔄 التدوير <span id="rv">${s.r}°</span><input type="range" id="rt2" min="-180" max="180" step="15" value="${s.r}"></label>`;
+  const tx=$('#tx2',p);if(tx){tx.value=s.txt;tx.oninput=()=>{s.txt=tx.value;render()};tx.onchange=()=>{if(tx.value.trim())ck('t')}}
+  $$('.cols button',p).forEach(b=>b.onclick=()=>{push();s.c=b.dataset.c;render();props();ck('c')});
+  $('#sz2',p).onpointerdown=push;$('#sz2',p).oninput=e=>{s.z=+e.target.value;render();ck('s')};
+  $('#rt2',p).onpointerdown=push;$('#rt2',p).oninput=e=>{s.r=+e.target.value;$('#rv',p).textContent=s.r+'°';render();ck('r')}};
+ $$('.tklib button',el).forEach(b=>b.onclick=()=>{push();const t=b.dataset.s;S.push({t,c:t==='text'?'#ef4444':'#3b82f6',x:30+Math.random()*40,y:35+Math.random()*30,z:t==='text'?70:90,r:0,txt:t==='text'?'عُمان':''});sel=S.length-1;render();props();if(t==='text')ck('t');ck('a');if(mode==='model'&&S.some(s=>s.t==='cone')&&S.some(s=>s.t==='sphere'))ck('a');else if(mode==='model'){$('.ck [data-c="a"]',el).classList.remove('d')}});
+ $('#cp',el).onclick=()=>{if(sel<0){toast('حدّد شكلًا أولًا');return}clip={...S[sel]};toast('📑 تم النسخ')};
+ $('#ps2',el).onclick=()=>{if(!clip){toast('انسخ شكلًا أولًا');return}push();S.push({...clip,x:Math.min(90,clip.x+8),y:Math.max(10,clip.y-8)});clip={...S[S.length-1]};sel=S.length-1;render();props();ck('p')};
+ $('#dl2',el).onclick=()=>{if(sel<0){toast('حدّد شكلًا أولًا');return}push();S.splice(sel,1);sel=-1;render();props();ck('d')};
+ $('#un2',el).onclick=()=>{if(!hist.length){toast('لا يوجد ما نتراجع عنه');return}S=JSON.parse(hist.pop());sel=-1;render();props();ck('u')};
+ $$('.views button',el).forEach(b=>b.onclick=()=>{view=b.dataset.v;$$('.views button',el).forEach(x=>x.classList.toggle('on',x===b));pl.className='plane v-'+view;render();if(view!=='persp')ck('v')});
+ const dlg=(h,ok)=>{const d=$('#dlg',el);d.innerHTML=`<div class="dlgb"><div class="card">${h}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="dok">موافق</button><button class="btn alt" id="dcx">إلغاء</button></div></div></div>`;$('#dcx',d).onclick=()=>d.innerHTML='';$('#dok',d).onclick=()=>{ok(d);d.innerHTML=''}};
+ $('#nm2',el).onclick=()=>dlg(`<h3>✏️ إعادة تسمية المشروع</h3><input id="nmi" style="width:100%;border:2px solid #e2e8f0;border-radius:12px;padding:8px;min-height:44px">`,d=>{const v=$('#nmi',d).value.trim();if(v){name=v;$('#nmv').textContent=name;ck('n')}});setTimeout(()=>{},0);
+ const sv=$('#sv2',el);sv&&(sv.onclick=()=>{toast('💾 تم حفظ «'+name+'»');ck('sv')});
+ const ex=$('#ex2',el);let exported=false;ex&&(ex.onclick=()=>{if(!S.length){toast('أضف شكلًا أولًا');return}dlg(`<h3>📤 تصدير</h3><p>اختر نوع الملف:</p><div class="row"><span class="pill g">.STL</span><span class="pill g">.OBJ</span><span class="pill y">.GLB</span></div>`,()=>{exported=true;toast('📤 تم تصدير «'+name+'» إلى مجلد التنزيلات');ck('e')})});
+ const op=$('#op2',el);op&&(op.onclick=()=>{if(!exported){toast('صدّر التصميم أولًا');return}dlg(`<h3>📂 التنزيلات</h3><p>📄 ${esc(name)}.stl</p>`,()=>{toast('📂 تم فتح التصميم');ck('o')})});
+ render()}
+LAB.tinker=el=>tinker(el,['model3d','practicemodel'].includes(K)?'model':'basic');
+LAB.tinkertext=el=>tinker(el,'text');
+
+/* 3.x keyboard trainer */
+const KROWS=[['1','2','3','4','5','6','7','8','9','0','BKSP'],['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج','DEL'],['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ENTER'],['SHIFT','ئ','ء','ؤ','ر','ى','ة','و','ز','ظ','.'],['SPACE']];
+const SYM={'1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':')','0':'(','.':'؟','ر':'ـ','و':','};
+const KI={BKSP:['⌫','المسافة للخلف','Backspace','يمسح الحرف الذي قبل المؤشر'],DEL:['⌦','الحذف','Delete','يمسح الحرف الذي بعد المؤشر'],ENTER:['↵','الإدخال','Enter','ينقلنا إلى سطر جديد'],SHIFT:['⇧','العالي','Shift','نضغطه مع مفتاح آخر لنكتب الرمز الذي في أعلاه'],SPACE:['␣','المسافة','Spacebar','يضع مسافة بين الكلمات'],LEFT:['←','السهم الأيسر','Left Arrow','يحرّك المؤشر'],RIGHT:['→','السهم الأيمن','Right Arrow','يحرّك المؤشر'],UP:['↑','السهم الأعلى','Up Arrow','يصعد بالمؤشر سطرًا'],DOWN:['↓','السهم الأسفل','Down Arrow','ينزل بالمؤشر سطرًا']};
+const KQ={wp:[['SPACE','اضغط المفتاح الذي يضع مسافة بين الكلمات'],['ENTER','اضغط المفتاح الذي ينقلك إلى سطر جديد'],['BKSP','اضغط المفتاح الذي يمسح الحرف قبل المؤشر'],['LEFT','اضغط مفتاحًا يحرّك المؤشر'],['UP','اضغط المفتاح الذي يصعد بالمؤشر سطرًا']],
+ cursor:[['SHIFT','اضغط المفتاح الجسر الذي يكتب الرموز'],['DEL','اضغط المفتاح الذي يمسح الحرف بعد المؤشر'],['RIGHT','اضغط السهم الأيمن'],['DOWN','اضغط السهم الأسفل'],['BKSP','اضغط المفتاح الذي يمسح الحرف قبل المؤشر']]};
+KQ.practicetype=KQ.wp;KQ.practicecursor=KQ.cursor;
+LAB.keys=el=>{let txt=[...'أحب '],car=txt.length,shift=false;const Qs=KQ[K]||KQ.wp;let qi=0;
+ el.innerHTML=`<div class="kq" id="kq"></div><div class="kdoc" id="kd" aria-live="polite"></div><div class="card info" id="ki"><b>👆 اضغط أي مفتاح لتعرف وظيفته</b></div><div class="kb" id="kb"></div>`;
+ const kb=$('#kb',el);
+ const drawKB=()=>{kb.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(k=>{const sp=KI[k];return `<button data-k="${k}" class="${sp?'sp k-'+k:''} ${k==='SHIFT'&&shift?'on':''}">${sp?`${sp[0]}<small>${sp[2]}</small>`:(shift&&SYM[k]?`<b>${SYM[k]}</b>`:`${SYM[k]?`<sup>${SYM[k]}</sup>`:''}${k}`)}</button>`}).join('')}</div>`).join('')+`<div class="kr ar"><button data-k="UP" class="sp">↑</button></div><div class="kr ar"><button data-k="RIGHT" class="sp">→</button><button data-k="DOWN" class="sp">↓</button><button data-k="LEFT" class="sp">←</button></div>`;$$('button',kb).forEach(b=>b.onclick=()=>press(b.dataset.k))};
+ const doc=()=>{const s=txt.map(esc);s.splice(car,0,'<i class="caret"></i>');$('#kd').innerHTML=s.join('').replace(/\n/g,'<br>')||'<i class="caret"></i>'};
+ const lineInfo=()=>{const before=txt.slice(0,car).join('');const ls=before.lastIndexOf('\n')+1;return {col:car-ls,ls}};
+ const ask=()=>{const q=Qs[qi];$('#kq').innerHTML=q?`🎯 تحدٍّ ${qi+1} من ${Qs.length}: <b>${q[1]}</b>`:'🏆 أنهيت التحدي! أنت بطل لوحة المفاتيح';if(!q)confetti()};
+ function press(k){const sp=KI[k];if(sp){$('#ki').innerHTML=`<i style="font-style:normal;font-size:40px">${sp[0]}</i><div><b style="font-size:20px">${sp[1]}</b> <span class="pill g" dir="ltr">${sp[2]}</span><p style="margin:4px 0 0">${sp[3]}</p></div>`;speak(sp[2])}
+  const q=Qs[qi];if(q&&(q[0]===k||(q[0]==='LEFT'&&['LEFT','RIGHT'].includes(k)))){qi++;toast('أحسنت! ✅');ask()}else if(q&&sp){toast('ليس هذا المفتاح، حاول مرة أخرى 🤔')}
+  if(k==='SHIFT'){shift=!shift;drawKB();return}
+  if(k==='SPACE')txt.splice(car++,0,' ');else if(k==='ENTER')txt.splice(car++,0,'\n');else if(k==='BKSP'){if(car>0)txt.splice(--car,1)}else if(k==='DEL'){txt.splice(car,1)}
+  else if(k==='LEFT'){car=Math.min(txt.length,car+1)}else if(k==='RIGHT'){car=Math.max(0,car-1)}
+  else if(k==='UP'||k==='DOWN'){const {col,ls}=lineInfo();if(k==='UP'){if(ls>0){const pe=ls-1,ps=txt.slice(0,pe).join('').lastIndexOf('\n')+1;car=Math.min(pe,ps+col)}}else{const s=txt.join(''),ne=s.indexOf('\n',car);if(ne>=0){const nn=s.indexOf('\n',ne+1),end=nn<0?s.length:nn;car=Math.min(end,ne+1+col)}}}
+  else if(!sp){txt.splice(car++,0,shift&&SYM[k]?SYM[k]:k);if(shift){shift=false;drawKB()}}
+  doc();const kbn=$(`[data-k="${k}"]`,kb);kbn&&(kbn.classList.add('hit'),setTimeout(()=>kbn.classList.remove('hit'),180))}
+ const map={Backspace:'BKSP',Delete:'DEL',Enter:'ENTER',Shift:'SHIFT',' ':'SPACE',ArrowLeft:'LEFT',ArrowRight:'RIGHT',ArrowUp:'UP',ArrowDown:'DOWN'};
+ const kh=e=>{if(!document.body.contains(el)){removeEventListener('keydown',kh);return}if(e.target.closest('input,textarea,[contenteditable]'))return;const k=map[e.key];if(k){e.preventDefault();press(k)}};addEventListener('keydown',kh);
+ drawKB();doc();ask()};
+
+/* 3.x Word-style editor */
+const WM={typing:{init:'',tasks:[['w','اكتب نصًا'],['en','اضغط Enter لسطر جديد'],['l','غيّر لغة الكتابة'],['dr','غيّر اتجاه النص'],['sv','احفظ المستند']],tools:['lang','dir','file']},
+ practicetype:{init:'',tasks:[['w','اكتب اسمك'],['en','اكتب 3 أسطر'],['sv','احفظ الملف'],['op','افتح الملف']],tools:['lang','dir','file']},
+ cursor:{init:'أحب وطنننني عمان\nعمان بلد جمييل',tasks:[['ar','حرّك المؤشر بالأسهم'],['de','استخدم Delete'],['sy','اكتب رمزًا مثل ؟ أو !'],['sv','احفظ']],tools:['file','sym']},
+ practicecursor:{init:'ما اسمك\nكم عمرك',tasks:[['ar','حرّك المؤشر بالأسهم'],['sy','أضف «؟» بعد كل سؤال'],['sv','احفظ']],tools:['file','sym']},
+ format:{init:'عيد وطني سعيد\nأحب عُمان',tasks:[['sel','حدّد كلمة'],['fs','غيّر حجم الخط'],['fc','غيّر لون الخط'],['ff','غيّر نوع الخط'],['fx','أضف تأثيرًا']],tools:['fmt','file']},
+ practiceformat:{init:'شكرًا معلمتي\nأنتِ رائعة',tasks:[['sel','حدّد كلمة'],['fs','غيّر حجم الخط'],['fc','غيّر لون الخط'],['ff','غيّر نوع الخط'],['fx','أضف تأثيرًا'],['sv','احفظ البطاقة']],tools:['fmt','file']},
+ edit:{init:'أحب وطني',tasks:[['sel','حدّد الجملة'],['cp','انسخ'],['pa','الصق'],['de','احذف جزءًا بـ Delete'],['sv','احفظ']],tools:['edit','file']}};
+const FONTS=[['Tajawal','تجوال'],['Baloo Bhaijaan 2','بالو'],['Georgia, serif','نسخ'],['Courier New, monospace','آلة كاتبة']];
+const FC=['#1f2937','#ef4444','#f97316','#16a34a','#2563eb','#7c3aed','#db2777','#0d9488'];
+const FX=[['shadow','ظل','2px 2px 3px rgba(0,0,0,.45)'],['glow','توهّج','0 0 6px #facc15,0 0 12px #facc15'],['outline','مخطّط','-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000']];
+LAB.word=el=>{const W=WM[K]||WM.typing;let lang='ar',dir='rtl',saved=store.get('docs',[]),clip='';
+ const tl=t=>W.tools.includes(t);
+ el.innerHTML=`<div class="wd"><div class="wtitle"><b>W</b> <span id="fn">مستند1</span> - Word</div><div class="wrib"><button data-t="file">ملف</button><button data-t="home" class="on">الصفحة الرئيسية</button></div><div class="wtools" id="wt"></div><div class="wpage"><div class="wdoc" id="wdoc" contenteditable="true" dir="rtl" spellcheck="false"></div></div><div class="wstat"><span id="wl">🌐 العربية</span><span id="wc">0 كلمة</span></div></div><div id="dlg"></div>`;
+ const ck=ckl(el,W.tasks),d=$('#wdoc',el);d.innerText=W.init;
+ let rng=null;document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&d.contains(s.anchorNode)){rng=s.getRangeAt(0).cloneRange();if(!s.isCollapsed&&s.toString().trim())ck('sel')}});
+ const restore=()=>{d.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}};
+ const needSel=()=>{const s=getSelection();if(!rng||rng.collapsed||!s.toString().trim()){toast('✋ حدّد النص أولًا');return false}return true};
+ const wrap=(fn)=>{restore();if(!needSel())return false;try{document.execCommand('styleWithCSS',false,true)}catch(e){}document.execCommand('fontName',false,'__w');$$('[style*="__w"],font[face="__w"]',d).forEach(n=>{let sp=n;if(n.tagName==='FONT'){sp=document.createElement('span');sp.innerHTML=n.innerHTML;n.replaceWith(sp)}sp.style.fontFamily='';fn(sp)});return true};
+ const home=()=>{let h='';
+  if(tl('lang'))h+=`<button id="lg">🌐 <span id="lgv">ع → EN</span></button>`;
+  if(tl('dir'))h+=`<button data-dir="rtl" title="من اليمين إلى اليسار">⇐ يمين لليسار</button><button data-dir="ltr" title="من اليسار إلى اليمين">⇒ يسار لليمين</button>`;
+  if(tl('fmt'))h+=`<select id="ff2" aria-label="نوع الخط"><option value="">نوع الخط</option>${FONTS.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')}</select><select id="fs2" aria-label="حجم الخط"><option value="">الحجم</option>${[12,16,20,28,36,48].map(n=>`<option>${n}</option>`).join('')}</select><span class="fcs">${FC.map(c=>`<button data-fc="${c}" style="background:${c}" aria-label="لون الخط"></button>`).join('')}</span>${FX.map(f=>`<button data-fx="${f[0]}">✨ ${f[1]}</button>`).join('')}`;
+  if(tl('sym'))h+=`<span class="syh">⇧ Shift +</span>${['؟','!','.','،',':'].map(s=>`<button data-sym="${s}">${s}</button>`).join('')}`;
+  if(tl('edit'))h+=`<button id="cp3">📑 نسخ</button><button id="pa3">📋 لصق</button><button id="de3">⌦ حذف</button>`;
+  h+=`<button id="sv3">💾 حفظ</button>`;return h};
+ const file=()=>`<button id="sa">💾 حفظ باسم</button><button id="op3">📂 فتح</button><button id="nw3">📄 جديد</button>`;
+ const tab=t=>{$$('.wrib button',el).forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#wt').innerHTML=t==='file'?file():home();bind()};
+ const dlg=(h,ok)=>{const x=$('#dlg',el);x.innerHTML=`<div class="dlgb"><div class="card">${h}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="dok">موافق</button><button class="btn alt" id="dcx">إلغاء</button></div></div></div>`;$('#dcx',x).onclick=()=>x.innerHTML='';$('#dok',x).onclick=()=>{if(ok(x)!==false)x.innerHTML=''}};
+ const saveAs=()=>dlg(`<h3>💾 حفظ باسم</h3><p style="margin:0 0 6px">📁 المستندات</p><input id="fni" placeholder="اكتب اسم الملف" style="width:100%;border:2px solid #e2e8f0;border-radius:12px;padding:8px;min-height:44px">`,x=>{const v=$('#fni',x).value.trim();if(!v){toast('اكتب اسم الملف');return false}saved=saved.filter(f=>f.n!==v);saved.push({n:v,h:d.innerHTML});store.set('docs',saved.slice(-10));$('#fn').textContent=v;ck('sv');toast('💾 تم حفظ «'+v+'» في المستندات')});
+ function bind(){const q=s=>$(s,el);
+  q('#lg')&&(q('#lg').onclick=()=>{lang=lang==='ar'?'en':'ar';q('#lgv').textContent=lang==='ar'?'ع → EN':'EN → ع';$('#wl').textContent=lang==='ar'?'🌐 العربية':'🌐 English';ck('l');toast(lang==='ar'?'اللغة: العربية':'Language: English (اكتب بلوحة المفاتيح الإنجليزية)')});
+  $$('[data-dir]',el).forEach(b=>b.onmousedown=e=>e.preventDefault());$$('[data-dir]',el).forEach(b=>b.onclick=()=>{dir=b.dataset.dir;d.dir=dir;d.style.textAlign=dir==='rtl'?'right':'left';ck('dr')});
+  $$('#wt button,#wt select',el).forEach(b=>b.addEventListener('mousedown',e=>{if(b.tagName==='BUTTON')e.preventDefault()}));
+  q('#ff2')&&(q('#ff2').onchange=e=>{const v=e.target.value;if(v&&wrap(sp=>sp.style.fontFamily=v))ck('ff');e.target.value=''});
+  q('#fs2')&&(q('#fs2').onchange=e=>{const v=e.target.value;if(v&&wrap(sp=>sp.style.fontSize=v+'px'))ck('fs');e.target.value=''});
+  $$('[data-fc]',el).forEach(b=>b.onclick=()=>{if(wrap(sp=>sp.style.color=b.dataset.fc))ck('fc')});
+  $$('[data-fx]',el).forEach(b=>b.onclick=()=>{const f=FX.find(x=>x[0]===b.dataset.fx);if(wrap(sp=>sp.style.textShadow=f[2]))ck('fx')});
+  $$('[data-sym]',el).forEach(b=>b.onclick=()=>{restore();document.execCommand('insertText',false,b.dataset.sym);ck('sy')});
+  q('#cp3')&&(q('#cp3').onclick=()=>{restore();const t=getSelection().toString();if(!t.trim()){toast('✋ حدّد النص أولًا');return}clip=t;ck('cp');toast('📑 تم النسخ: '+t.slice(0,20))});
+  q('#pa3')&&(q('#pa3').onclick=()=>{if(!clip){toast('انسخ نصًا أولًا');return}restore();document.execCommand('insertText',false,clip);ck('pa')});
+  q('#de3')&&(q('#de3').onclick=()=>{restore();if(getSelection().isCollapsed){document.execCommand('forwardDelete')}else document.execCommand('delete');ck('de')});
+  q('#sv3')&&(q('#sv3').onclick=saveAs);q('#sa')&&(q('#sa').onclick=saveAs);
+  q('#op3')&&(q('#op3').onclick=()=>{if(!saved.length){toast('لا توجد ملفات محفوظة بعد');return}dlg(`<h3>📂 فتح</h3><div class="stack" style="gap:6px">${saved.map((f,i)=>`<label class="opf"><input type="radio" name="of" value="${i}" ${i===saved.length-1?'checked':''}> 📄 <span></span></label>`).join('')}</div>`,x=>{const i=+$('input[name=of]:checked',x).value;d.innerHTML=saved[i].h;$('#fn').textContent=saved[i].n;ck('op');toast('📂 تم فتح «'+saved[i].n+'»')});$$('#dlg .opf span',el).forEach((s,i)=>s.textContent=saved[i].n)});
+  q('#nw3')&&(q('#nw3').onclick=()=>{d.innerHTML='';$('#fn').textContent='مستند1';tab('home')})}
+ const cnt=()=>{const t=d.innerText.trim();$('#wc').textContent=(t?t.split(/\s+/).length:0)+' كلمة';if(t&&t!==W.init.trim())ck('w');if((d.innerText.match(/\n/g)||[]).length>=(K==='practicetype'?2:1)&&t)ck('en');if(/[؟!?]/.test(t))ck('sy')};
+ d.addEventListener('input',cnt);d.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))ck('ar');if(e.key==='Delete')ck('de');if(e.key==='Enter')setTimeout(cnt,0);if((e.ctrlKey||e.metaKey)&&e.key==='c'){clip=getSelection().toString();ck('cp')}if((e.ctrlKey||e.metaKey)&&e.key==='v')setTimeout(()=>ck('pa'),0)});
+ d.addEventListener('copy',()=>{clip=getSelection().toString();if(clip)ck('cp')});d.addEventListener('paste',()=>ck('pa'));
+ $$('.wrib button',el).forEach(b=>b.onclick=()=>tab(b.dataset.t));tab('home');cnt()};
+
+/* ---------- new: differentiation, individual/cooperative, geniuses ---------- */
+const M=(lv,d)=>({lv:'🌱',n:'مستوى أساسي',k:'mcq',d});
+const O=(t,d)=>({lv:'🌿',n:'مستوى متوسط',k:'order',t,d});
+const A=(t,d,q)=>({lv:'🌳',n:'مستوى متقدم',k:'task',t,d,q});
+const STEPS_ADD=['اختر الشكل من مكتبة الأشكال','اسحبه إلى مستوى العمل','انقر عليه لتحديده','غيّر لونه أو حجمه'];
+const STEPS_SAVE=['انقر قائمة «ملف» (File)','اختر «حفظ باسم» (Save As)','اكتب اسم الملف','انقر «حفظ» (Save)'];
+const X={
+parts:{tam:[M(0,[['نكتب الحروف بـ…',['لوحة المفاتيح','الطابعة','السماعات'],0],['نرى الصور على…',['الشاشة','الفأرة','الميكروفون'],0],['أي جهاز ملحق؟',['الطابعة','المعالج','اللوحة الأم'],0]]),O('رتّب ما نحتاجه لنطبع رسمة',['نرسم الرسمة في الحاسوب','نشغّل الطابعة','نضغط «طباعة»','نأخذ الورقة من الطابعة']),A('اختر مكانًا في بيتك أو صفك فيه حاسوب، ثم:',['عدّ الأجزاء الأساسية','عدّ الأجهزة الملحقة','ارسم الحاسوب بأجزائه'],'اكتب أسماء الأجزاء التي وجدتها:')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «اكتشف الأجزاء»','انقر كل جهاز واستمع لاسمه','صنّف الأجهزة: أساسي أو ملحق','أخبر معلمتك بثلاثة أجزاء داخل وحدة النظام']},
+ team:{t:'لعبة «من أنا؟»',d:'يصف أحد أفراد المجموعة جهازًا دون أن يذكر اسمه (مثل: أنا أطبع على الورق)، ويخمّن الباقون اسمه. المجموعة التي تعرف أكثر الأجهزة تفوز.'},
+ gen:{q:[['🧠','أنا داخل وحدة النظام وأنا عقل الحاسوب. من أنا؟',['المعالج','الطابعة','الفأرة'],0],['🎥','أريد أن أصوّر نفسي وأنا أتحدث مع جدتي. أحتاج…',['كاميرا الويب','الماسح الضوئي','الطابعة'],0],['💻','حاسوب ليس له وحدة نظام منفصلة:',['الحاسوب متعدد الإمكانات','الحاسوب المكتبي العادي','الطابعة'],0]],m:'ابحث في بيتك عن جهاز ذكي (تلفاز، جوال، لوح). ما الأجزاء التي يشترك فيها مع الحاسوب؟'}},
+intro3d:{tam:[M(0,[['المربع شكل…',['ثنائي الأبعاد','ثلاثي الأبعاد'],0],['الكرة شكل…',['ثلاثي الأبعاد','ثنائي الأبعاد'],0],['نصمّم المجسّمات بتطبيق…',['تنكركاد','الطابعة'],0]]),O('رتّب الأشكال من المسطّح إلى المجسّم',['خط','مربع','مكعب']),A('ابحث في الصف عن أشياء تشبه المجسّمات:',['شيء يشبه المكعب','شيء يشبه الكرة','شيء يشبه الأسطوانة','شيء يشبه المخروط'],'اكتب أسماء الأشياء التي وجدتها:')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «صنّف الأشكال»','صنّف كل الأشكال','ارسم في دفترك مربعًا ومكعبًا','اكتب تحت كل شكل: 2D أو 3D']},
+ team:{t:'سلة المجسّمات',d:'تأخذ المجموعة مجسّمات من سلة المعلمة، وتصنّفها في صندوقين: «ثنائي الأبعاد» و«ثلاثي الأبعاد»، ثم يشرح المتحدث سبب التصنيف.'},
+ gen:{q:[['🧊','كم وجهًا للمكعب؟',['6','4','3'],0],['⚽','لماذا الكرة شكل ثلاثي الأبعاد؟',['لأن لها حجمًا نمسكه من كل الجهات','لأنها مسطّحة','لأنها مرسومة'],0],['🔺','ظل المخروط على الأرض يشبه…',['دائرة أو مثلث','مكعب','كرة'],0]],m:'ابحث في مطبخ بيتك عن 3 أشياء ثلاثية الأبعاد، وارسم كل واحد منها.'}},
+shape3d:{tam:[M(0,[['لنلفّ الشكل نستخدم…',['التدوير','الحذف'],0],['زر يُرجع الخطأ…',['التراجع','الحذف'],0],['لنمسح الشكل…',['الحذف','التدوير'],0]]),O('رتّب خطوات إضافة شكل',STEPS_ADD),A('في محطة «صمّم بنفسك»:',['أضف مكعبًا','غيّر لونه إلى الأحمر','كبّر حجمه','أدره قليلًا'],'صف تصميمك:')],
+ solo:{t:'مهمتي الفردية',d:['أضف مكعبًا في محطة «صمّم بنفسك»','غيّر لونه وحجمه','أدره','أضف كرة ثم احذفها','جرّب زر التراجع']},
+ team:{t:'برج الألوان',d:'تصمّم المجموعة برجًا من 4 أشكال، كل عضو يضيف شكلًا ويختار لونه، ثم يعرضه المتحدث على الصف.'},
+ gen:{q:[['🔄','أدرت المكعب ربع دورة. كم درجة؟',['90','45','180'],0],['↩️','حذفت شكلين بالخطأ. كم مرة أضغط تراجع؟',['مرتين','مرة','لا أضغط'],0],['🎨','أريد مكعبًا أخضر صغيرًا. أغيّر…',['اللون والحجم','التدوير فقط','الحذف'],0]],m:'اكتشف: ماذا يحدث إذا ضغطت Ctrl + Z في تطبيقات أخرى مثل الرسام؟'}},
+practice3d:{tam:[M(0,[['نختار الأشكال من…',['مكتبة الأشكال','سلة المحذوفات'],0],['نحدّد الشكل بـ…',['النقر عليه','الحذف'],0],['السهم الدائري أداة…',['التدوير','الحذف'],0]]),O('رتّب خطوات إضافة شكل وتغيير لونه',STEPS_ADD),A('صمّم «وجهًا مبتسمًا» من الأشكال:',['كرة كبيرة للوجه','كرتان للعينين','شكل للفم','لوّن كل جزء'],'ما الأشكال التي استخدمتها؟')],
+ solo:{t:'مهمتي الفردية',d:['أضف 3 أشكال مختلفة','لوّن كل شكل بلون','أدر شكلًا واحدًا','احذف شكلًا ثم تراجع']},
+ team:{t:'سباق الأدوات',d:'تقول المعلمة اسم أداة (تدوير، حذف، تراجع، لون)، وتتسابق المجموعات في إظهارها على الشاشة، ويشرح المتحدث وظيفتها.'},
+ gen:{q:[['🎯','أضفت شكلًا ولم يتغير لونه عندما اخترت اللون. لماذا؟',['لم أحدّده أولًا','اللون معطّل','الحاسوب مطفأ'],0],['🔄','لأجعل المخروط مقلوبًا أديره…',['180 درجة','10 درجات','لا أديره'],0],['🧩','أي ترتيب صحيح؟',['أختار ← أضع ← أحدّد ← ألوّن','ألوّن ← أختار ← أضع','أحذف ← ألوّن'],0]],m:'صمّم في دفترك شكلًا من خيالك من 4 مجسّمات، واكتب الأدوات التي ستستخدمها.'}},
+model3d:{tam:[M(0,[['للعرض من الأعلى…',['العرض العلوي','العرض الأيمن'],0],['لأخذ نسخة…',['نسخ','حذف'],0],['لوضع النسخة…',['لصق','تراجع'],0]]),O('رتّب خطوات صنع كرة المثلجات',['أضف مخروطًا','أدره ليصبح مقلوبًا','أضف كرة فوقه','انسخ الكرة والصقها','لوّن الكرات']),A('صمّم نموذجًا جديدًا من خيالك:',['استخدم 3 أشكال على الأقل','كرّر شكلًا بالنسخ واللصق','انظر إليه من الأعلى والجانب','احفظ المشروع'],'ما اسم نموذجك؟')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «اصنع المثلجات»','أضف مخروطًا وكرة','انسخ الكرة والصقها مرتين','لوّن كل كرة بنكهة','غيّر طريقة العرض']},
+ team:{t:'محل المثلجات',d:'تصمّم كل مجموعة كرة مثلجات بنكهات مختلفة، ثم تعرضها وتشرح الأدوات المستخدمة (تدوير، نسخ، لصق، ألوان).'},
+ gen:{q:[['🍦','أريد 4 كرات. نسخت مرة. كم مرة ألصق؟',['3 مرات','مرة','4 مرات'],0],['👁️','النموذج يبدو دائرة فقط. أنا أنظر من…',['الأعلى','الأمام','الجانب'],0],['🏠','بعد تغيير العرض أريد العودة للأصل. أختار…',['العرض الرئيسي','الحذف','التصدير'],0]],m:'صمّم في دفترك نموذجًا لشيء تحبه (سيارة، بيت، شجرة)، واكتب الأشكال التي يتكوّن منها.'}},
+practicemodel:{tam:[M(0,[['الصورة من الأعلى اسمها…',['العرض العلوي','العرض الأيمن'],0],['تكرار الشكل بـ…',['النسخ واللصق','الحذف'],0],['حتى لا يضيع التصميم…',['نحفظه','نغلقه'],0]]),O('رتّب خطوات تكرار النموذج',['حدّد الشكل','انقر نسخ','انقر لصق','حرّك النسخة إلى مكانها']),A('صمّم نموذجًا يحاكي كائنًا واقعيًا:',['اختر الكائن (شجرة، بيت…)','ابنه من أشكال مختلفة','كرّر شكلًا واحدًا على الأقل','انظر إليه من 3 جهات'],'ما الكائن الذي صمّمته؟')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «نموذجك الخاص»','أضف 4 أشكال','كرّر شكلًا','جرّب العروض الثلاثة','رتّب خطوات الحفظ في دفترك']},
+ team:{t:'مدينتنا الصغيرة',d:'تصمّم كل مجموعة جزءًا من مدينة (بيت، شجرة، مسجد، سيارة) بالأشكال، ثم نجمع الصور معًا في «مدينة الصف».'},
+ gen:{q:[['🌳','لصنع شجرة نستخدم…',['أسطوانة وكرة','مربع ودائرة مسطّحة','خط'],0],['📑','نسخت الشكل لكن لم يظهر شيء جديد. نسيت…',['اللصق','التدوير','اللون'],0],['👁️','لأتأكد أن الأجزاء فوق بعضها تمامًا أنظر من…',['الأمام والجانب','لا أنظر','الأعلى فقط'],0]],m:'شاهد مع والديك صورة لمبنى عُماني (قلعة أو برج)، وفكّر: ما الأشكال ثلاثية الأبعاد التي يتكوّن منها؟'}},
+text3d:{tam:[M(0,[['كلمات مجسّمة اسمها…',['نص ثلاثي الأبعاد','شكل مسطّح'],0],['لتغيير اسم المشروع…',['إعادة تسمية','حذف'],0],['لحفظ التصميم ملفًا…',['تصدير','تراجع'],0]]),O('رتّب خطوات إضافة نص ثلاثي الأبعاد',['اختر «النص» من الأشكال','ضعه على مستوى العمل','اكتب الكلمة','غيّر لونه','صدّر التصميم']),A('صمّم لوحة باسمك:',['أضف اسمك بنص ثلاثي الأبعاد','لوّن كل حرف بلون','أضف شكلًا زخرفيًا','أعد تسمية المشروع باسمك'],'اكتب اسم مشروعك:')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «اكتب اسمك مجسّمًا»','اكتب اسمك','غيّر لونه','أعد تسمية المشروع','صدّر التصميم']},
+ team:{t:'لوحة «أحب عُمان»',d:'تكتب المجموعة كلمة «عُمان» أو «أحب وطني» بنص ثلاثي الأبعاد، كل عضو يلوّن حرفًا، ثم يعرضها المتحدث.'},
+ gen:{q:[['📤','صدّرت التصميم. أين أجده غالبًا؟',['مجلد التنزيلات','الطابعة','سلة المحذوفات'],0],['✏️','لماذا نعيد تسمية المشروع؟',['لنعرفه بسهولة لاحقًا','ليصبح أكبر','ليتغير لونه'],0],['🔤','كتبت اسمي وأريد كل حرف بلون. أفعل…',['أحدّد كل حرف وألوّنه','ألوّن الكل مرة واحدة فقط','أحذف الاسم'],0]],m:'صمّم في دفترك شعارًا لمدرستك يجمع نصًا ثلاثي الأبعاد وشكلًا، ولوّنه.'}},
+wp:{tam:[M(0,[['نكتب القصص بتطبيق…',['معالجة الكلمات','تنكركاد'],0],['مسافة بين الكلمات…',['Spacebar','Enter'],0],['سطر جديد…',['Enter','Backspace'],0]]),O('رتّب ما نفعله لنكتب جملة',['نضغط على الحروف','نضع مسافة بين الكلمات','نضغط Enter لسطر جديد']),A('اذكر 3 استخدامات لمعالجة الكلمات في حياتك:',['بطاقة تهنئة','قصة','واجب أو دعوة'],'اكتب استخدامًا آخر من عندك:')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «لوحة المفاتيح السحرية»','اضغط كل مفتاح واستمع لوظيفته','أنجز تحدي المفاتيح','ارسم مفتاح Enter في دفترك']},
+ team:{t:'لوحة المفاتيح البشرية',d:'كل عضو يحمل بطاقة مفتاح (Space، Enter، Backspace، الأسهم)، وتقرأ المعلمة وظيفة فيرفع صاحب المفتاح الصحيح بطاقته.'},
+ gen:{q:[['🔤','لماذا لا تكون الحروف في لوحة المفاتيح بالترتيب الهجائي؟',['لتكون الكتابة أسرع وأسهل','لأنها خطأ','لا يوجد سبب'],0],['⌨️','عدد مفاتيح الأسهم:',['4','2','10'],0],['💡','مفتاح يُستخدم في الكتابة وفي الألعاب للقفز:',['المسافة','الإدخال','الحذف'],0]],m:'ابحث مع والديك: ما اسم لوحة المفاتيح الإنجليزية الشهيرة؟ (تلميح: أول 6 حروف في صفها العلوي)'}},
+typing:{tam:[M(0,[['الخط الذي يومض…',['المؤشر','الفأرة'],0],['العربية تُكتب من…',['اليمين','اليسار'],0],['حتى لا يضيع عملي…',['أحفظه','أغلقه'],0]]),O('رتّب خطوات حفظ المستند',STEPS_SAVE),A('في محطة «معالج الكلمات»:',['اكتب اسمك','اضغط Enter واكتب اسم مدرستك','غيّر اللغة واكتب Oman','احفظ المستند'],'اكتب اسم الملف الذي حفظته:')],
+ solo:{t:'مهمتي الفردية',d:['اكتب «أحب وطني»','اضغط Enter','غيّر اللغة واكتب اسمك بالإنجليزية','غيّر اتجاه النص','احفظ عملك']},
+ team:{t:'قصة المجموعة',d:'يكتب كل عضو سطرًا من قصة قصيرة على حاسوب المجموعة (يضغط Enter بعد سطره)، ثم يحفظ القائد القصة ويقرؤها المتحدث.'},
+ gen:{q:[['↔️','كتبت كلمة إنجليزية فظهرت من اليمين. ماذا أغيّر؟',['اتجاه النص','لون الخط','حجم الخط'],0],['🌐','اختصار تغيير اللغة في ويندوز:',['Alt + Shift','Ctrl + P','Enter'],0],['💾','نسيت اسم الملف الذي حفظته. أبحث في…',['المستندات','الطابعة','الشاشة'],0]],m:'اكتب في دفترك 3 أشياء تريد أن تكتبها بالحاسوب هذا الأسبوع (بطاقة، قصة، قائمة).'}},
+practicetype:{tam:[M(0,[['المفتاح الطويل…',['المسافة','الإدخال'],0],['مسح حرف قبل المؤشر…',['Backspace','Enter'],0],['أول خطوة للحفظ…',['ملف File','طباعة'],0]]),O('رتّب خطوات حفظ عملك',STEPS_SAVE),A('اكتب قائمة مشترياتك:',['كل غرض في سطر (Enter)','5 أغراض على الأقل','صحّح الأخطاء بـ Backspace','احفظ الملف باسم «قائمتي»'],'اكتب قائمتك هنا:')],
+ solo:{t:'مهمتي الفردية',d:['اكتب اسمك في السطر الأول','اكتب صفك في السطر الثاني','اكتب مدرستك في السطر الثالث','احفظ الملف']},
+ team:{t:'محطة المفاتيح',d:'تتناوب المجموعة على الحاسوب: عضو يكتب، وعضو يضع مسافة، وعضو يضغط Enter، والرابع يحفظ. ثم يتبادلون الأدوار.'},
+ gen:{q:[['🧮','كتبت 3 كلمات بينها مسافات. كم مرة ضغطت المسافة؟',['2','3','1'],0],['💾','الفرق بين «حفظ» و«حفظ باسم»:',['حفظ باسم يسمح باسم جديد','لا فرق','حفظ يحذف الملف'],0],['↵','ضغطت Enter مرتين. ماذا يحدث؟',['يظهر سطر فارغ','تُحذف الكلمة','يُحفظ الملف'],0]],m:'اكتب في دفترك خطوات حفظ الملف بالترتيب، وارسم أيقونة الحفظ 💾.'}},
+cursor:{tam:[M(0,[['لكتابة الرموز العلوية…',['Shift','Enter'],0],['يمسح الحرف بعد المؤشر…',['Delete','Backspace'],0],['نحرّك المؤشر بـ…',['الأسهم والفأرة','الطابعة'],0]]),O('رتّب خطوات كتابة علامة الاستفهام',['ضع المؤشر في مكانها','اضغط مع الاستمرار على Shift','اضغط مفتاح «؟»','اترك المفتاحين']),A('في محطة «صحّح النص»:',['حرّك المؤشر للكلمة الخطأ','امسح الحرف الزائد بـ Delete','أضف علامة ترقيم بـ Shift','احفظ'],'اكتب جملة فيها «؟» و«!»:')],
+ solo:{t:'مهمتي الفردية',d:['افتح المستند المحفوظ','حرّك المؤشر بالأسهم','حرّكه بالفأرة','اكتب «؟» و«!» بـ Shift','احذف حرفًا بـ Delete']},
+ team:{t:'لعبة «أين المؤشر؟»',d:'تكتب المعلمة جملة على الشاشة، وتعطي أوامر (سهم يمين مرتين، سهم أسفل…)، وتخمّن المجموعات مكان المؤشر قبل التنفيذ.'},
+ gen:{q:[['🔤','لكتابة حرف إنجليزي كبير A نستخدم…',['Shift + a','Enter + a','Delete'],0],['⌫','المؤشر بين حرفين. Backspace ثم Delete يمسحان…',['الحرف قبله وبعده','حرفين قبله','لا شيء'],0],['🧭','أسرع طريقة للوصول لبداية السطر:',['مفتاح Home','الأسهم 50 مرة','Delete'],0]],m:'اكتشف: ما وظيفة مفتاحي Home وEnd في لوحة المفاتيح؟ جرّبهما واكتب ما حدث.'}},
+practicecursor:{tam:[M(0,[['المفتاح الجسر للرموز…',['Shift','Space'],0],['لننزل سطرًا…',['السهم الأسفل','السهم الأعلى'],0],['علامة «؟» بـ…',['Shift + مفتاحها','Enter'],0]]),O('رتّب حركة المؤشر من آخر السطر الثاني إلى أول السطر الأول',['اضغط السهم الأعلى','اضغط السهم الأيمن حتى البداية','ابدأ الكتابة']),A('اكتب جملة فيها 3 علامات ترقيم:',['نقطة .','علامة استفهام ؟','علامة تعجب !','استخدم Shift عند الحاجة'],'اكتب جملتك:')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «لوحة المفاتيح»','أنجز تحدي الأسهم','اكتب الرموز «؟ ! :» في محطة الكتابة','احفظ']},
+ team:{t:'سباق الرموز',d:'تعرض المعلمة رمزًا، ويتسابق كاتب كل مجموعة لكتابته بـ Shift، والمجموعة الأسرع تحصل على نقطة في لوحة التعزيز.'},
+ gen:{q:[['🎹','كم مفتاحًا نضغط لكتابة «!»؟',['2 معًا','1','3'],0],['📍','المؤشر بعد آخر حرف. لأضيف حرفًا في الوسط…',['أحرّك المؤشر للوسط ثم أكتب','أمسح كل شيء','أضغط Enter'],0],['⇧','يوجد مفتاحا Shift في لوحة المفاتيح. لماذا؟',['لنستخدم أي يد','لأنه خطأ','لا يعمل أحدهما'],0]],m:'ابحث في لوحة مفاتيح بيتك عن 5 رموز تحتاج Shift، وارسمها في دفترك.'}},
+format:{tam:[M(0,[['قبل التنسيق…',['أحدّد النص','أحفظ'],0],['لتلوين النص…',['لون الخط','حجم الخط'],0],['الظل والتوهّج…',['تأثيرات النص','نوع الخط'],0]]),O('رتّب خطوات تغيير حجم النص',['حدّد النص','افتح قائمة حجم الخط','اختر الرقم الأكبر']),A('صمّم بطاقة «عيد وطني سعيد»:',['عنوان كبير بلون أحمر','نوع خط جميل','تأثير على العنوان','سطر باسمك بلون أخضر'],'اكتب نص بطاقتك:')],
+ solo:{t:'مهمتي الفردية',d:['اكتب اسمك في محطة «نسّق نصّك»','حدّده','كبّر حجمه','غيّر لونه ونوعه','أضف تأثيرًا']},
+ team:{t:'معرض البطاقات',d:'تصمّم كل مجموعة بطاقة تهنئة بعيد وطني، كل عضو مسؤول عن تنسيق سطر، ثم تعرض المجموعات بطاقاتها.'},
+ gen:{q:[['🎨','غيّرت اللون ولم يتغيّر النص! السبب…',['لم أحدّد النص','الشاشة صغيرة','لوحة المفاتيح'],0],['🔠','رقم حجم 36 أكبر أم 12؟',['36','12','متساويان'],0],['✨','أريد ظلًا للعنوان. أختار…',['تأثيرات النص','حجم الخط','الحذف'],0]],m:'اكتشف: ما فائدة أزرار B و I و U في شريط الأدوات؟ جرّبها واكتب ملاحظتك.'}},
+practiceformat:{tam:[M(0,[['الخطوة 1 دائمًا…',['تحديد النص','الحفظ'],0],['تأثير النص = تغيير اللون؟',['لا','نعم'],0],['نحدّد بالفأرة و…',['لوحة المفاتيح','الطابعة'],0]]),O('رتّب خطوات تغيير لون النص',['حدّد النص','انقر سهم «لون الخط»','اختر اللون']),A('صمّم «بطاقة شكر» لمعلمتك:',['عنوان بتأثير','نص بلون هادئ','اسمك بنوع خط مختلف','احفظ البطاقة'],'اكتب نص بطاقتك:')],
+ solo:{t:'مهمتي الفردية',d:['افتح محطة «بطاقة ملونة»','نسّق 3 كلمات بثلاثة ألوان','غيّر حجم كلمة','أضف تأثيرًا لكلمة','احفظ']},
+ team:{t:'تحدي التنسيق السريع',d:'تعرض المعلمة كلمة منسّقة على الشاشة، وتحاول كل مجموعة تقليد التنسيق نفسه (لون، حجم، نوع، تأثير) بأسرع وقت.'},
+ gen:{q:[['🖱️','طريقة لتحديد كلمة بسرعة بالفأرة:',['النقر المزدوج عليها','النقر مرة على الشاشة','الضغط على Enter'],0],['🔤','نحدّد كل النص بلوحة المفاتيح باختصار…',['Ctrl + A','Ctrl + P','Alt'],0],['🎨','أريد كل حرف من اسمي بلون. أفعل…',['أحدّد كل حرف وحده وألوّنه','ألوّن مرة واحدة','لا يمكن'],0]],m:'صمّم بطاقة تهنئة لأحد أفراد أسرتك على الحاسوب في البيت (بمساعدة الكبار)، وأحضرها للصف.'}},
+edit:{tam:[M(0,[['قبل النسخ…',['أحدّد','ألصق'],0],['نضع النسخة بـ…',['لصق','حذف'],0],['نمسح المحدّد بـ…',['Delete','Enter'],0]]),O('رتّب خطوات نسخ ولصق «أحب وطني»',['حدّد الجملة','انقر بالزر الأيمن واختر «نسخ»','ضع المؤشر في سطر جديد','انقر بالزر الأيمن واختر «لصق»']),A('في محطة «انسخ والصق واحذف»:',['اكتب «أحب وطني»','انسخها والصقها 3 مرات','احذف كلمة واحدة','احفظ'],'كم مرة ظهرت الجملة؟')],
+ solo:{t:'مهمتي الفردية',d:['حدّد كلمة بالفأرة','انسخها','الصقها في مكان آخر','احذف كلمة بـ Delete','احفظ عملك']},
+ team:{t:'سلسلة النسخ',d:'يكتب العضو الأول جملة، وينسخها الثاني، ويلصقها الثالث في سطر جديد، ويغيّر الرابع كلمة فيها ثم يحفظ. تتبادل الأدوار في الجولة التالية.'},
+ gen:{q:[['⌨️','اختصار النسخ في لوحة المفاتيح:',['Ctrl + C','Ctrl + V','Ctrl + Z'],0],['📋','اختصار اللصق:',['Ctrl + V','Ctrl + C','Enter'],0],['✂️','أريد نقل كلمة (لا تكرارها). أستخدم…',['القص ثم اللصق','النسخ فقط','الحذف فقط'],0]],m:'اكتشف: ما الفرق بين «نسخ» و«قص» (Cut)؟ جرّب الاثنين واكتب ما لاحظته.'}}
+};
+const ROLES=[['🧭','قائد المجموعة','ينظّم العمل ويوزّع المهام'],['✍️','الكاتب','يكتب الأفكار والإجابات'],['🎨','المصمم','يهتم بالشكل والتنفيذ على الحاسوب'],['🎤','المتحدث','يعرض عمل المجموعة على الصف']];
+const steps=(a,id)=>`<div class="chk" id="${id}">${a.map((s,i)=>`<label><input type="checkbox"><span>${i+1}. ${s}</span></label>`).join('')}</div>`;
+const chkInit=(el,msg)=>{const bs=$$('input',el);bs.forEach(b=>b.onchange=()=>{b.parentNode.classList.toggle('d',b.checked);if(bs.every(x=>x.checked)){confetti();toast(msg)}})};
+/* 7 differentiation */
+const RT=()=>`<h1>تعلّم بالتمايز 🎨</h1><p class="sub">اختر المستوى الذي يناسبك، وانتقل للمستوى الأعلى متى ما استطعت!</p>
+ <div class="lvs">${X[K].tam.map((l,i)=>`<button class="lvb l${i}" data-l="${i}"><i>${l.lv}</i><b>${l.n}</b><span>${['تذكّر وتعرّف','افهم ورتّب','طبّق وأبدع'][i]}</span><em class="hide">⭐ أنجزته</em></button>`).join('')}</div><div id="lvp"></div>`;
+const IT=m=>{const T=X[K].tam;const done=lv=>{const b=$(`.lvb[data-l="${lv}"]`);b.classList.add('ok');$('em',b).classList.remove('hide');confetti();toast(lv<2?'أحسنت! جرّب المستوى التالي 💪':'رائع! أنجزت المستوى المتقدم 🌳')};
+ const open=i=>{$$('.lvb').forEach(b=>b.classList.toggle('on',+b.dataset.l===i));const L2=T[i],p=$('#lvp');
+  if(L2.k==='mcq'){p.innerHTML=`<div class="card stack">${L2.d.map((q,j)=>`<div data-q="${j}"><p class="qs" style="text-align:start;margin-bottom:8px">${j+1}. ${q[0]}</p><div class="tiles" style="justify-content:flex-start">${q[1].map((o,k)=>`<button class="tile" style="width:auto;padding:8px 16px" data-k="${k}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;let got=new Set();
+   $$('[data-q]',p).forEach(d=>$$('.tile',d).forEach(b=>b.onclick=()=>{const q=L2.d[d.dataset.q];const r=+b.dataset.k===q[2];$$('.tile',d).forEach(x=>x.classList.remove('r','w'));b.classList.add(r?'r':'w');if(r){got.add(d.dataset.q);if(got.size===L2.d.length)done(i)}}))}
+  if(L2.k==='order'){const sh=shuffle(L2.d.map((t,j)=>[t,j]));p.innerHTML=`<div class="card"><p class="qs">${L2.t}: انقر الخطوات بالترتيب 👇</p><div class="steps" id="os">${sh.map(s=>`<button data-j="${s[1]}">${s[0]}</button>`).join('')}</div><div class="center" style="margin-top:10px"><button class="ghost" id="orr">🔄 من جديد</button></div></div>`;let k=0;
+   $$('#os button').forEach(b=>b.onclick=()=>{if(+b.dataset.j===k){b.classList.add('r');b.disabled=true;b.textContent=(k+1)+'. '+b.textContent;k++;if(k===L2.d.length)done(i)}else{b.classList.remove('w');void b.offsetWidth;b.classList.add('w')}});$('#orr').onclick=()=>open(i)}
+  if(L2.k==='task'){p.innerHTML=`<div class="card"><p class="qs" style="text-align:start">${L2.t}</p>${steps(L2.d,'tk')}<label class="wr"><b>${L2.q}</b><textarea id="tw" rows="3" placeholder="اكتب هنا…"></textarea></label><div class="center"><button class="big" id="tdn">✅ أنجزت المهمة</button></div></div>`;chkInit($('#tk'),'أنجزت كل الخطوات 👏');$('#tdn').onclick=()=>{if($$('#tk input').some(x=>!x.checked)){toast('أكمل كل الخطوات أولًا ✋');return}done(i)}}
+ };$$('.lvb').forEach(b=>b.onclick=()=>open(+b.dataset.l));open(0)};
+/* 8 individual / cooperative */
+const RC=()=>`<h1>تعلّم فردي أو تعاوني 🤝</h1><p class="sub">اختاري طريقة التعلّم المناسبة للحصة</p><div class="mode"><button data-m="0" class="on">👤 تعلّم فردي</button><button data-m="1">👥 تعلّم تعاوني</button></div><div id="mdp"></div>`;
+const IC=m=>{const x=X[K];let tm,left=0;const show=i=>{clearInterval(tm);$$('.mode button').forEach(b=>b.classList.toggle('on',+b.dataset.m===i));const p=$('#mdp');
+ if(!i){p.innerHTML=`<div class="card"><h3 style="color:var(--ac);text-align:center">👤 ${x.solo.t}</h3>${steps(x.solo.d,'so')}<p class="qs" style="margin-top:16px">كيف كان أدائي؟</p><div class="tiles" id="self">${[['😀','ممتاز'],['🙂','جيد'],['😐','أحتاج مساعدة']].map(f=>`<button class="tile"><i>${f[0]}</i>${f[1]}</button>`).join('')}</div></div>`;chkInit($('#so'),'أحسنت! أنجزت مهمتك الفردية 🌟');$$('#self .tile').forEach(b=>b.onclick=()=>{$$('#self .tile').forEach(t=>t.classList.remove('r'));b.classList.add('r');toast(b.textContent.includes('مساعدة')?'ارفع يدك وستساعدك المعلمة 🙋':'رائع! استمر 💪')});return}
+ p.innerHTML=`<div class="card"><h3 style="color:var(--ac);text-align:center">👥 ${x.team.t}</h3><p style="text-align:center;font-weight:700;font-size:18px">${x.team.d}</p><div class="roles">${ROLES.map(r=>`<div><i>${r[0]}</i><b>${r[1]}</b><span>${r[2]}</span></div>`).join('')}</div>
+  <div class="timer"><b id="tv">05:00</b><div class="row" style="justify-content:center">${[3,5,10].map(n=>`<button class="ghost" data-t="${n}">${n} دقائق</button>`).join('')}<button class="btn" id="tgo">▶ ابدأ</button><button class="btn alt" id="tst">⏸ إيقاف</button></div></div>
+  <p class="qs" style="margin-top:14px">أنهت المجموعة المهمة؟ أعطوها نقطة ⭐</p><div class="gp">${GN.map((g,j)=>`<button data-g="${j}">${g}<small>+1 إنجاز المهمة</small></button>`).join('')}</div></div>`;
+ left=300;const fmt=()=>{$('#tv').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('#tv').classList.toggle('lo',left<=30)};fmt();
+ $$('[data-t]',p).forEach(b=>b.onclick=()=>{clearInterval(tm);left=+b.dataset.t*60;fmt()});
+ $('#tgo').onclick=()=>{clearInterval(tm);tm=setInterval(()=>{if(!document.body.contains(p)){clearInterval(tm);return}left=Math.max(0,left-1);fmt();if(!left){clearInterval(tm);toast('⏰ انتهى الوقت!')}},1000)};$('#tst').onclick=()=>clearInterval(tm);
+ $$('[data-g]',p).forEach(b=>b.onclick=()=>{const j=+b.dataset.g;RB.p[j]++;RB.hist.push([j,1]);saveRB();toast(`⭐ +1 ${GN[j]}`)})};
+ $$('.mode button').forEach(b=>b.onclick=()=>show(+b.dataset.m));show(0)};
+/* 12 geniuses */
+const RG=()=>`<h1>🧠 تحدي العباقرة</h1><p class="sub">تعلّم ذاتي: فكّر جيدًا، فهذه الأسئلة للأذكياء فقط!</p><div id="gq"></div>`;
+const IG=m=>{const G=X[K].gen;let k=0,sc=0;const ask=()=>{if(k>=G.q.length){$('#gq').innerHTML=`<div class="card stack"><div class="qc res" style="border:0;box-shadow:none"><div class="big2">${sc===G.q.length?'🧠':'💡'}</div><b>${sc} / ${G.q.length}</b><p style="margin:0;font-weight:800">${sc===G.q.length?'عبقري! استحققت شهادة العباقرة 🏅':'جيد! أعد المحاولة لتحصل على الشهادة 💪'}</p></div>
+  <div class="mis"><b>🔭 مهمة التعلّم الذاتي</b><p>${G.m}</p><textarea id="ms" rows="3" placeholder="اكتب ما اكتشفته…"></textarea></div>
+  ${sc===G.q.length?`<div class="row" style="justify-content:center"><input id="nm" placeholder="اكتب اسمك" style="border:2px solid #e2e8f0;border-radius:12px;padding:6px 12px;min-height:44px"><button class="big" id="cert" style="min-height:44px;font-size:16px">🏅 أظهر شهادتي</button></div><div id="cv"></div>`:''}
+  <div class="center"><button class="ghost" id="ga">🔄 أعد التحدي</button><a class="big" href="#" style="text-decoration:none;display:inline-flex;align-items:center">🏠 كل الدروس</a></div></div>`;if(sc===G.q.length)confetti();$('#ga').onclick=()=>{k=0;sc=0;ask()};
+  const c=$('#cert');c&&(c.onclick=()=>{const n=$('#nm').value.trim()||'البطل';$('#cv').innerHTML=`<div class="cert"><div class="ce">🏅</div><small>شهادة</small><h2>عبقري التقنية</h2><p>تُمنح للطالب/ـة</p><b id="cn"></b><p>لاجتياز «تحدي العباقرة» في درس<br><strong>${D.title}</strong></p><div class="cs"><span>إعداد: ${BY}</span><span>مدرسة رياض الشرقية للصفوف 1-4</span></div></div>`;$('#cn').textContent=n;confetti()});return}
+ const q=G.q[k];$('#gq').innerHTML=`<div class="qc gen"><div class="lv">لغز ${k+1} من ${G.q.length}</div><div class="e">${q[0]}</div><h3>${q[1]}</h3><div class="bo" style="margin-top:14px">${shuffle(q[2].map((o,j)=>[o,j])).map(o=>`<button data-j="${o[1]}">${o[0]}</button>`).join('')}</div></div>`;
+ $$('#gq .bo button').forEach(b=>b.onclick=()=>{if($('#gq .bo').dataset.done)return;$('#gq .bo').dataset.done=1;const r=+b.dataset.j===q[3];if(r)sc++;b.classList.add(r?'r':'w');if(!r)$(`#gq [data-j="${q[3]}"]`).classList.add('r');setTimeout(()=>{k++;ask()},r?800:1600)})};ask()};
+R.splice(7,0,RT,RC);I.splice(7,0,IT,IC);R.push(RG);I.push(IG);
+
+/* ---------- router ---------- */
+const route=()=>{try{speechSynthesis.cancel()}catch(e){}$('#drawers').innerHTML='';const h=location.hash.slice(1);if(L[h])lesson(h);else hub()};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

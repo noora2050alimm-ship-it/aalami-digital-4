@@ -654,7 +654,7 @@ const LI={
 };
 /* ---------- hub ---------- */
 function hub(){document.title='عالمي الرقمي – الصف الرابع';
- $('#app').innerHTML=`<header class="hubtop"><div class="in"><b>💻 تقنية المعلومات · الصف الرابع</b><button class="rwd" id="rb">⭐ لوحة التعزيز</button></div></header>
+ $('#app').innerHTML=`<header class="hubtop"><div class="in"><b>💻 تقنية المعلومات · الصف الرابع</b><a class="tool" href="grade2/" style="text-decoration:none">الصف الثاني ↗</a><button class="rwd" id="rb">⭐ لوحة التعزيز</button></div></header>
  <section class="hero2b"><div class="in">
  <div class="ht"><span class="chip">🏫 مدرسة رياض الشرقية للصفوف 1-4 · جنوب الشرقية</span>
   <h1>عالمي الرقمي</h1><p>دروس تفاعلية لمنهج تقنية المعلومات: نتعلّم، نجرّب، ونتنافس في مجموعات لنصبح أبطال التقنية.</p>
@@ -664,7 +664,7 @@ function hub(){document.title='عالمي الرقمي – الصف الرابع
   <div class="hb"><a class="big g" href="#u1" id="sl">🚀 ابدأ التعلّم</a><button class="hw" id="rb2">⭐ لوحة التعزيز</button></div></div>
  <div class="fan">${UNITS.map(u=>`<img src="${u.cover}" alt="غلاف الوحدة ${u.n}: ${u.name}">`).join('')}</div></div></section>
  <nav class="ujump">${UNITS.map(u=>`<a class="${u.t}" href="#u${u.n}" data-u="${u.n}"><b>${u.n}</b>${u.name}</a>`).join('')}</nav>
- <div class="units">${UNITS.map(u=>`<section class="${u.t}" id="unit${u.n}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length} دروس</small></div><div class="grid">${u.lessons.map(l=>{
+ <div class="units">${UNITS.map(u=>`<section class="${u.t}" id="unit${u.n}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length>2?u.lessons.length+' دروس':'درسان'}</small></div><div class="grid">${u.lessons.map(l=>{
   const im=`<div class="im">${LI[l.n]}<span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
   if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
   return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
