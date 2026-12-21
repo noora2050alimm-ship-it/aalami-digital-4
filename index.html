@@ -6,7 +6,7 @@
 <title>عالمي الرقمي – الصف الرابع</title>
 <meta name="claude:search" content="موقع دروس تفاعلية بالعربية لتقنية المعلومات للصف الرابع، الفصل الأول. كل درس تطبيق من عشر مراحل: غلاف، تعلم قبلي، أهداف، مصطلحات، قيمة وجدانية، تمهيد، محطات محتوى من الكتاب، سباق تقويم، تحدٍّ، وإعلان المجموعة الفائزة، مع لوحة تعزيز لأربع مجموعات. تصميم مرح بألوان فاتحة وبطاقات مستديرة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#f3f7f7;--card:#fff;--ink:#1b2540;--mute:#64748b;--mint:#c9efe6;--soft:#eef3f5;--sun:#fff4d6;--sunb:#f4d27a;--ok:#16a34a;--bad:#e11d48;--ac:#0f8f80;--ac2:#e6f6f3}
 .t1{--ac:#0f8f80;--ac2:#e3f6f2}.t2{--ac:#8c1d40;--ac2:#fbe9ef}.t3{--ac:#2563eb;--ac2:#e8f0ff}
@@ -18,7 +18,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14p
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 a{color:inherit}.hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.by .dz{white-space:nowrap}.dz{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:1.15em;letter-spacing:0;color:#8c1d40}.dz b{font-family:inherit;background:linear-gradient(90deg,#b8860b,#d4a017,#8c1d40);-webkit-background-clip:text;background-clip:text;color:transparent}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -633,7 +633,7 @@ function guide(d){const x=$('#drawers');x.innerHTML=`<div class="dr"><div class=
  <h3>التحديات المتوقعة</h3><ul>${d.teach.chal.map(t=>`<li>${t}</li>`).join('')}</ul>
  <h3>غلق الدرس والتقويم</h3><ul>${d.teach.close.map(t=>`<li>${t}</li>`).join('')}</ul>
  ${d.teach.extra?`<h3>نشاط إثرائي</h3><p>${d.teach.extra}</p>`:''}
- <p style="margin-top:16px;color:var(--mute);font-weight:800">إعداد: ${BY}</p></div><div class="sh"></div></div>`;
+ <p style="margin-top:16px;color:var(--mute);font-weight:800"><span class="dz">تصميم: <b>${BY}</b></span></p></div><div class="sh"></div></div>`;
  const close=()=>x.innerHTML='';$('.sh',x).onclick=close;$('#xb').onclick=close}
 
 /* lesson card illustrations */
@@ -668,7 +668,7 @@ function hub(){document.title='عالمي الرقمي – الصف الرابع
   const im=`<div class="im">${LI[l.n]}<span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
   if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
   return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
- <footer class="hfoot"><div class="in"><div class="fs">🏫</div><div><b>مدرسة رياض الشرقية للصفوف 1-4</b><span>محافظة جنوب الشرقية</span></div><div class="fl"><span>إعداد وتصميم: <b>${BY}</b></span><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span></div></div></footer>`;
+ <footer class="hfoot"><div class="in"><div class="fs">🏫</div><div><b>مدرسة رياض الشرقية للصفوف 1-4</b><span>محافظة جنوب الشرقية</span></div><div class="fl"><span><span class="dz">تصميم: <b>${BY}</b></span></span><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span></div></div></footer>`;
  $$('.lc em').forEach(e=>e.style.fontStyle='normal');$('#rb').onclick=board;$('#rb2').onclick=board;$$('.ujump a,#sl').forEach(a=>a.onclick=e=>{e.preventDefault();const n=a.dataset.u||1;$('#unit'+n).scrollIntoView({behavior:'smooth'})});scrollTo(0,0)}
 
 /* ---------- lesson ---------- */
@@ -676,7 +676,7 @@ let D,K,sec=0;
 function lesson(id){D=L[id];K=id;sec=0;const u=UNITS[D.u-1];document.title=D.title+' – الدرس '+D.n;
  $('#app').innerHTML=`<div class="${u.t}"><header class="lh"><div class="in"><button class="rwd" id="rb">⭐ لوحة التعزيز</button><nav class="nav" id="nav">${SECS.map((s,i)=>`<button data-s="${i}">${s[0]} ${s[1]}</button>`).join('')}</nav><button class="tool" id="gd" title="دليل المعلم">📘</button><a class="tool home" href="#">🏠 كل الدروس</a></div><div class="prog"><i id="pr"></i></div></header>
  <main class="ls" id="main"></main>
- <footer class="lf"><div class="in"><button class="prev" id="pv">‹ السابق</button><div class="mid"><small>المرحلة</small><b id="ct"></b><small class="by">إعداد: ${BY}</small></div><button class="next" id="nx">التالي ›</button></div></footer></div>`;
+ <footer class="lf"><div class="in"><button class="prev" id="pv">‹ السابق</button><div class="mid"><small>المرحلة</small><b id="ct"></b><small class="by"><span class="dz">تصميم: <b>${BY}</b></span></small></div><button class="next" id="nx">التالي ›</button></div></footer></div>`;
  $('#rb').onclick=board;$('#gd').onclick=()=>guide(D);
  $$('#nav button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
  $('#pv').onclick=()=>go(sec-1);$('#nx').onclick=()=>go(sec+1);
@@ -688,7 +688,7 @@ function go(i){if(i<0||i>12)return;sec=i;$$('#nav button').forEach((b,j)=>b.clas
 const R=[],I=[];
 /* 0 cover */
 R[0]=()=>{const u=UNITS[D.u-1];return `<div class="cover"><div class="frame"><img src="${u.cover}" alt=""><div class="ttl"><span class="num">الدرس ${D.n}</span><h1>${D.title}</h1></div></div>
- <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span></div>
+ <div class="who"><span><span class="dz">تصميم: <b>${BY}</b></span></span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span></div>
  <button class="big g" id="st">🚀 ابدأ رحلة التعلم</button><a class="ghost" href="#" style="text-decoration:none;display:inline-flex;align-items:center">↩ العودة إلى كل الدروس</a></div>`};
 I[0]=m=>$('#st',m).onclick=()=>go(1);
 /* 1 prior: memory game */
@@ -905,7 +905,7 @@ const IG=m=>{const G=X[K].gen;let k=0,sc=0;const ask=()=>{if(k>=G.q.length){$('#
   <div class="mis"><b>🔭 مهمة التعلّم الذاتي</b><p>${G.m}</p><textarea id="ms" rows="3" placeholder="اكتب ما اكتشفته…"></textarea></div>
   ${sc===G.q.length?`<div class="row" style="justify-content:center"><input id="nm" placeholder="اكتب اسمك" style="border:2px solid #e2e8f0;border-radius:12px;padding:6px 12px;min-height:44px"><button class="big" id="cert" style="min-height:44px;font-size:16px">🏅 أظهر شهادتي</button></div><div id="cv"></div>`:''}
   <div class="center"><button class="ghost" id="ga">🔄 أعد التحدي</button><a class="big" href="#" style="text-decoration:none;display:inline-flex;align-items:center">🏠 كل الدروس</a></div></div>`;if(sc===G.q.length)confetti();$('#ga').onclick=()=>{k=0;sc=0;ask()};
-  const c=$('#cert');c&&(c.onclick=()=>{const n=$('#nm').value.trim()||'البطل';$('#cv').innerHTML=`<div class="cert"><div class="ce">🏅</div><small>شهادة</small><h2>عبقري التقنية</h2><p>تُمنح للطالب/ـة</p><b id="cn"></b><p>لاجتياز «تحدي العباقرة» في درس<br><strong>${D.title}</strong></p><div class="cs"><span>إعداد: ${BY}</span><span>مدرسة رياض الشرقية للصفوف 1-4</span></div></div>`;$('#cn').textContent=n;confetti()});return}
+  const c=$('#cert');c&&(c.onclick=()=>{const n=$('#nm').value.trim()||'البطل';$('#cv').innerHTML=`<div class="cert"><div class="ce">🏅</div><small>شهادة</small><h2>عبقري التقنية</h2><p>تُمنح للطالب/ـة</p><b id="cn"></b><p>لاجتياز «تحدي العباقرة» في درس<br><strong>${D.title}</strong></p><div class="cs"><span><span class="dz">تصميم: <b>${BY}</b></span></span><span>مدرسة رياض الشرقية للصفوف 1-4</span></div></div>`;$('#cn').textContent=n;confetti()});return}
  const q=G.q[k];$('#gq').innerHTML=`<div class="qc gen"><div class="lv">لغز ${k+1} من ${G.q.length}</div><div class="e">${q[0]}</div><h3>${q[1]}</h3><div class="bo" style="margin-top:14px">${shuffle(q[2].map((o,j)=>[o,j])).map(o=>`<button data-j="${o[1]}">${o[0]}</button>`).join('')}</div></div>`;
  $$('#gq .bo button').forEach(b=>b.onclick=()=>{if($('#gq .bo').dataset.done)return;$('#gq .bo').dataset.done=1;const r=+b.dataset.j===q[3];if(r)sc++;b.classList.add(r?'r':'w');if(!r)$(`#gq [data-j="${q[3]}"]`).classList.add('r');setTimeout(()=>{k++;ask()},r?800:1600)})};ask()};
 R.splice(7,0,RT,RC);I.splice(7,0,IT,IC);R.push(RG);I.push(IG);
