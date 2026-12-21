@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبر نفسك – مبادرة نحو جيل ذكي</title>
+<meta name="description" content="مبادرة «اختبر نفسك»: اختبر مهاراتك… طوّر قدراتك… وارتقِ بتميزك. اختبارات تفاعلية في تقنية المعلومات للصفين الثاني والرابع.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@500;700;800&family=Aref+Ruqaa:wght@700&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--o1:#fbbf24;--o2:#f97316;--o3:#c2410c;--pur:#7c3aed;--cy:#06b6d4;--ink:#1e1b4b;--mute:#64748b;--ok:#16a34a;--bad:#dc2626;--bg:#fff8ef}
+html,body{margin:0;overflow-x:hidden}
+body{font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);background:radial-gradient(70% 50% at 100% 0%,#ffe4c4 0%,transparent 60%),radial-gradient(70% 50% at 0% 100%,#ede9fe 0%,transparent 60%),var(--bg);min-height:100vh;line-height:1.7}
+h1,h2,h3,.bb{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;line-height:1.4}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+.hide{display:none!important}
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;background:#ffffffe6;backdrop-filter:blur(10px);border-bottom:1px solid #fde6cc}
+.bar .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 19px "Baloo Bhaijaan 2",sans-serif;color:var(--o3);margin-inline-end:auto;white-space:nowrap}
+.brand i{font-style:normal;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--o1),var(--o2));display:grid;place-items:center;color:#fff;font-size:19px}
+.chip{border:0;background:#fff3e6;color:#7c2d12;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;white-space:nowrap;min-height:38px}
+.chip.home{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff}
+.pts{background:#fef3c7;color:#92400e}
+main{max-width:1100px;margin:auto;padding:18px 14px 60px}
+/* home */
+.hero{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff3e0 100%);box-shadow:0 18px 44px #f9731622;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;padding:20px 10px}
+.hero .k img{width:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.hero .c{text-align:center}
+.tagini{display:inline-block;background:#ede9fe;color:#6d28d9;font-weight:800;border-radius:999px;padding:3px 16px;font-size:14px}
+.hero h1{margin:6px 0 0;font-size:clamp(40px,7vw,78px);background:linear-gradient(180deg,#f97316,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #fff)}
+.slogan{font:800 clamp(15px,2.1vw,22px)/1.9 "Tajawal",sans-serif;color:#1e1b4b;margin:8px 0 0}
+.slogan span{color:var(--o2)}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.gate{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;border-radius:26px;padding:20px 22px;overflow:hidden;box-shadow:0 14px 30px #0002;transition:transform .2s;border:0;text-align:right;font:inherit}
+.gate:hover{transform:translateY(-4px)}
+.gate.g2{background:linear-gradient(135deg,#22d3ee,#0e7490)}
+.gate.g4{background:linear-gradient(135deg,#a855f7,#6d28d9)}
+.gate .n{width:68px;height:68px;border-radius:22px;background:#ffffff2e;display:grid;place-items:center;font:800 38px "Baloo Bhaijaan 2",sans-serif;flex:none}
+.gate h2{margin:0;font-size:26px}
+.gate p{margin:2px 0 0;font-weight:700;opacity:.92;font-size:15px}
+.gate b.go{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.gate.g2 b.go{color:#0e7490}.gate.g4 b.go{color:#6d28d9}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.tool{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #fde6cc;border-radius:22px;padding:16px 18px;text-decoration:none;font:inherit;text-align:right;transition:transform .2s;color:var(--ink)}
+.tool:hover{transform:translateY(-3px)}
+.tool i{font-style:normal;font-size:32px}
+.tool h3{margin:0;font-size:20px}.tool p{margin:0;color:var(--mute);font-weight:700;font-size:14px}
+.how{margin-top:18px;background:#fff;border-radius:24px;padding:16px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.how div{font-weight:700;font-size:14px;color:#334155;line-height:1.8}
+.how b{display:block;font-size:30px;line-height:1.3}
+.credit{margin-top:18px;text-align:center;font-weight:800;color:#4c1d95;line-height:2.1}
+.credit span{display:inline-block;background:#fff;border-radius:999px;padding:4px 16px;margin:3px;box-shadow:0 6px 16px #4c1d9512}
+/* section header */
+.sh{display:flex;align-items:center;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
+.sh h1{margin:0;font-size:clamp(26px,4vw,36px)}
+.sh .who{margin-inline-start:auto;background:#fff;border-radius:16px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:0 6px 16px #0000000d}
+.back{border:0;background:#fff;border-radius:14px;padding:8px 14px;font-weight:800;box-shadow:0 6px 16px #0000000f;text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:42px}
+/* units */
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.unit{background:#fff;border-radius:26px;padding:18px;box-shadow:0 12px 30px #0000000f;border:2px solid #fff;display:flex;flex-direction:column;gap:10px}
+.unit .top{display:flex;align-items:center;gap:12px}
+.unit .ic{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--a,#fbbf24),var(--b,#f97316));display:grid;place-items:center;font-size:30px;flex:none}
+.unit h2{margin:0;font-size:22px}.unit small{color:var(--mute);font-weight:700}
+.unit .ls{font-size:13.5px;color:#475569;font-weight:600;line-height:1.9}
+.medals{display:flex;gap:8px}
+.medal{flex:1;text-align:center;border-radius:16px;padding:8px 4px;background:#f1f5f9;font-weight:800;font-size:12.5px;color:#94a3b8;line-height:1.6}
+.medal b{display:block;font-size:26px;filter:grayscale(1);opacity:.4}
+.medal.on{color:#1e1b4b;background:#fffbeb}.medal.on b{filter:none;opacity:1}
+.unit .btn{margin-top:auto}
+.btn{border:0;border-radius:16px;padding:12px 16px;font:800 18px "Baloo Bhaijaan 2","Tajawal",sans-serif;color:#fff;background:linear-gradient(135deg,var(--o1),var(--o2));box-shadow:0 10px 22px #f9731640;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:50px}
+.btn.alt{background:#fff;color:var(--o3);box-shadow:0 6px 16px #0000000f;border:2px solid #fed7aa}
+.btn.pur{background:linear-gradient(135deg,#a855f7,#6d28d9);box-shadow:0 10px 22px #7c3aed40}
+.btn.grn{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 10px 22px #16a34a40}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* levels */
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lvl{position:relative;background:#fff;border-radius:26px;padding:20px 16px;text-align:center;box-shadow:0 12px 30px #0000000f;border:3px solid transparent;display:flex;flex-direction:column;gap:8px;align-items:center}
+.lvl.l1{border-color:#fcd9b6}.lvl.l2{border-color:#e2e8f0}.lvl.l3{border-color:#fde68a}
+.lvl .md{font-size:56px;line-height:1.2}
+.lvl h2{margin:0;font-size:24px}
+.lvl p{margin:0;color:#475569;font-weight:600;font-size:14.5px;line-height:1.8}
+.lvl .best{font-weight:800;color:var(--o3);font-size:14px}
+.lvl.lock{filter:grayscale(.9);opacity:.7}
+.lvl.lock:after{content:"🔒";position:absolute;top:12px;left:14px;font-size:24px}
+.lvl .stars{font-size:22px;letter-spacing:2px}
+.certbox{margin-top:18px;border-radius:26px;padding:18px;text-align:center;background:linear-gradient(135deg,#fffbeb,#fff);border:3px dashed #fbbf24;font-weight:700;line-height:1.9}
+/* quiz */
+.qwrap{max-width:780px;margin:auto}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.qhead .lv{font-weight:800;background:#fff;border-radius:999px;padding:4px 14px;font-size:14px;box-shadow:0 4px 12px #0000000d}
+.qhead .sc{margin-inline-start:auto;font-weight:800;color:var(--o3);font-size:15px}
+.prog{height:14px;background:#fde6cc;border-radius:999px;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--o1),var(--o2));border-radius:999px;transition:width .4s}
+.pn{text-align:center;font-weight:800;color:var(--mute);font-size:13.5px;margin-bottom:12px}
+.qcard{background:#fff;border-radius:28px;padding:22px 18px;box-shadow:0 16px 40px #0000000f;animation:qin .35s}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}}
+.qtype{display:inline-block;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px;background:#ede9fe;color:#6d28d9;margin-bottom:8px}
+.q{font:800 clamp(19px,2.8vw,25px)/1.8 "Tajawal",sans-serif;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid #e2e8f0;background:#f8fafc;border-radius:18px;padding:13px 16px;text-align:right;font:700 18px/1.7 "Tajawal",sans-serif;color:var(--ink);transition:.15s;display:flex;align-items:center;gap:10px}
+.opt:hover:not(:disabled){border-color:#fdba74;background:#fff7ed}
+.opt .lt{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:800;flex:none;box-shadow:0 2px 6px #0000000f}
+.opt.ok{border-color:var(--ok);background:#dcfce7}.opt.bad{border-color:var(--bad);background:#fee2e2}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfrow .opt{justify-content:center;font-size:22px;padding:18px}
+.fb{margin-top:14px;border-radius:16px;padding:12px 16px;font-weight:800;font-size:17px;line-height:1.8;animation:qin .25s}
+.fb.ok{background:#dcfce7;color:#166534}.fb.bad{background:#fee2e2;color:#991b1b}
+.qnav{display:flex;justify-content:center;margin-top:16px;gap:10px}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mi{border:3px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:10px 12px;font:700 16.5px/1.7 "Tajawal",sans-serif;color:var(--ink);text-align:center;min-height:56px}
+.mi.sel{border-color:var(--o2);background:#fff7ed;box-shadow:0 0 0 4px #fed7aa}
+.mi.done{color:#fff;border-color:transparent}
+.mi.wrong{border-color:var(--bad);background:#fee2e2}
+.mi.right{outline:3px solid var(--ok);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);font-weight:700;margin:-8px 0 12px}
+/* sort */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:3px dashed #fdba74;border-radius:18px;background:#fffbf5;margin-bottom:12px}
+.it{border:2px solid #fed7aa;background:#fff;border-radius:14px;padding:8px 14px;font:700 16px/1.6 "Tajawal",sans-serif;color:var(--ink);touch-action:none;user-select:none}
+.it.sel{background:var(--o2);color:#fff;border-color:var(--o2)}
+.it.ok{border-color:var(--ok);background:#dcfce7}.it.bad{border-color:var(--bad);background:#fee2e2}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.bin{border:3px solid #c4b5fd;background:#faf5ff;border-radius:20px;padding:10px;min-height:130px}
+.bin h4{margin:0 0 8px;text-align:center;font:800 17px "Baloo Bhaijaan 2",sans-serif;color:#6d28d9}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bin.over,.bin.can{border-color:var(--o2);background:#fff7ed}
+/* order */
+.ord{display:grid;gap:8px}
+.or{display:flex;align-items:center;gap:10px;border:3px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:8px 10px;font:700 17px/1.7 "Tajawal",sans-serif}
+.or .num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.or .tx{flex:1}
+.or .mv{display:flex;flex-direction:column;gap:4px}
+.or .mv button{border:0;background:#fff;border-radius:8px;width:38px;height:30px;font-size:16px;box-shadow:0 2px 6px #0000001a}
+.or.ok{border-color:var(--ok);background:#dcfce7}.or.bad{border-color:var(--bad);background:#fee2e2}
+/* result */
+.res{text-align:center}
+.res .big{font:800 64px "Baloo Bhaijaan 2",sans-serif;line-height:1.2}
+.res .stars{font-size:44px;letter-spacing:6px}
+.res .msg{font:800 22px/1.8 "Tajawal",sans-serif}
+.res .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.badgeNew{display:inline-block;margin:10px auto 0;font-size:90px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+/* celebration + certificate */
+.celebrate{text-align:center;background:linear-gradient(135deg,#fffbeb,#fff7ed);border-radius:30px;padding:22px 16px;box-shadow:0 16px 40px #f9731626}
+.celebrate .cup{font-size:96px;animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
+.celebrate h2{font-size:clamp(22px,3.4vw,32px);margin:6px 0;color:#9a3412;line-height:1.7}
+#certCanvas{width:100%;height:auto;border-radius:16px;box-shadow:0 16px 40px #0000001f;margin-top:16px;background:#fff}
+.certbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:#1e1b4b99;display:grid;place-items:center;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.mbox{background:#fff;border-radius:28px;padding:22px 20px;width:min(460px,100%);box-shadow:0 30px 80px #0005;text-align:center;animation:qin .3s}
+.mbox .wave{font-size:58px;line-height:1.2}
+.mbox h2{margin:4px 0;font-size:26px}
+.mbox p{color:#475569;font-weight:700;margin:0 0 14px}
+.fld{text-align:right;margin-bottom:12px}
+.fld label{display:block;font-weight:800;margin-bottom:6px}
+.fld input,.fld select{width:100%;border:3px solid #fed7aa;border-radius:14px;padding:11px 14px;font:700 18px "Tajawal",sans-serif;background:#fffbf5;color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--o2)}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:22px}
+/* library & contact */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;padding:6px;border-radius:20px;box-shadow:0 8px 20px #0000000d;margin-bottom:16px}
+.tab{border:0;background:transparent;border-radius:16px;padding:11px;font:800 18px "Baloo Bhaijaan 2",sans-serif;color:var(--mute)}
+.tab.on{background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:18px}
+.lib{background:#fff;border-radius:22px;padding:16px;box-shadow:0 10px 26px #0000000d;display:flex;flex-direction:column;gap:8px}
+.lib i{font-style:normal;font-size:40px}
+.lib h3{margin:0;font-size:20px}
+.lib p{margin:0;color:#475569;font-weight:600;font-size:14.5px;line-height:1.8}
+.soon{font-weight:800;color:#92400e;background:#fef3c7;border-radius:12px;padding:8px 12px;text-align:center;font-size:14px}
+.sumu{background:#fff;border-radius:22px;padding:14px 16px;margin-bottom:12px;box-shadow:0 8px 20px #0000000a}
+.sumu summary{font:800 19px "Baloo Bhaijaan 2",sans-serif;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.sumu summary:after{content:"⌄";margin-inline-start:auto;font-size:22px;transition:.2s}
+.sumu[open] summary:after{transform:rotate(180deg)}
+.sumu h4{margin:12px 0 4px;color:var(--o3);font-size:17px}
+.sumu ul{margin:0;padding-inline-start:22px;line-height:2;font-weight:600;color:#334155}
+.ct{background:#fff;border-radius:26px;padding:20px;box-shadow:0 12px 30px #0000000f}
+.ct h2{margin:0 0 6px}
+.ct ul{line-height:2.1;font-weight:700;color:#334155;padding-inline-start:22px}
+.snd.off{opacity:.55}
+footer{text-align:center;color:#6b7280;font-weight:700;font-size:13.5px;padding:10px 12px 24px;line-height:2}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:16px 10px}
+ .hero .k{display:none}
+ .gates,.tools{grid-template-columns:1fr}
+ .how{grid-template-columns:1fr 1fr}
+ .lvls{grid-template-columns:1fr}
+ .brand span{display:none}
+ .mgrid{gap:8px}.mi{font-size:15px;padding:8px}
+}
+@media print{body *{visibility:hidden}#certCanvas,#certCanvas *{visibility:visible}#certCanvas{position:fixed;inset:0;width:100%;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="brand" href="#"><i>⭐</i><span>اختبر نفسك</span></a>
+  <span class="chip pts" id="pts" title="نقاطي">⭐ 0</span>
+  <button class="chip snd" id="snd" title="الصوت">🔊</button>
+  <a class="chip home" href="../jeel/">🏠 الواجهة الرئيسية</a>
+</div></header>
+<main id="app"></main>
+<footer>مبادرة «اختبر نفسك» · نحو جيل ذكي<br>تصميم: أ. بدرية بنت ناصر المشايخية · مديرة المدرسة: أ. منى الراسبية<br>مدرسة رياض الشرقية للتعليم الأساسي (1–4)</footer>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =====================================================================
+   الإعدادات – غيّري هنا الروابط ونسبة الاجتياز بسهولة
+   ===================================================================== */
+const CONFIG={
+  passPercent:80,            // نسبة الاجتياز للانتقال للمستوى التالي
+  questionsPerLevel:10,      // عدد الأسئلة في كل مستوى
+  forms:{                    // روابط نماذج Google Forms (اتركيها فارغة حتى تجهز)
+    student:'',
+    parent:''
+  },
+  library:{                  // روابط المكتبة الرقمية لكل صف
+    g2:{book:'',guide:''},
+    g4:{book:'',guide:''}
+  },
+  lessonsSite:{g2:'../grade2/',g4:'../'}
+};
+</script>
+<script>
+/* =====================================================================
+   بنك الأسئلة – مبادرة «اختبر نفسك»
+   أنواع الأسئلة:
+   mc    اختيار من متعدد  {t:'mc',q:'السؤال',o:['خيار صحيح',...],a:0}  (a رقم الخيار الصحيح، يبدأ من 0)
+   tf    صواب أو خطأ      {t:'tf',q:'العبارة',a:true}
+   match مطابقة           {t:'match',q:'...',p:[['يمين','يسار'],...]}
+   sort  سحب وإفلات       {t:'sort',q:'...',b:['سلة 1','سلة 2'],i:[['عنصر',رقم السلة],...]}
+   order ترتيب الخطوات    {t:'order',q:'...',s:['الخطوة 1','الخطوة 2',...]}
+   ===================================================================== */
+const BANK={
+/* ======================= الصف الثاني ======================= */
+g2:{name:'الصف الثاني',units:[
+{id:'u1',n:1,name:'حاسوبي',ico:'🖥️',lessons:['أجزاء جهاز الحاسوب','سطح المكتب'],
+sum:[['أجزاء جهاز الحاسوب',['الأجزاء الأساسية: الشاشة ولوحة المفاتيح والفأرة ووحدة النظام.','الملحقات: الطابعة والسماعات والميكروفون وكاميرا الويب.','وحدة النظام بداخلها أجزاء مهمة تشغّل الحاسوب.']],['سطح المكتب',['أول شاشة تظهر بعد تشغيل الحاسوب.','فيه الخلفية والأيقونات وشريط المهام.','زر «ابدأ» يفتح قائمة البرامج، وسلة المحذوفات تجمع الملفات المحذوفة.']]],
+L:[
+[{t:'mc',q:'أي جزء نرى عليه الصور والكتابة؟',o:['الشاشة','الفأرة','الطابعة'],a:0},
+{t:'mc',q:'أي جزء نكتب به الحروف والأرقام؟',o:['لوحة المفاتيح','السماعات','الشاشة'],a:0},
+{t:'tf',q:'الفأرة تساعدنا على التأشير والنقر.',a:true},
+{t:'tf',q:'السماعات تُخرج الصوت.',a:true},
+{t:'mc',q:'أي جهاز يطبع الأوراق؟',o:['الطابعة','الميكروفون','كاميرا الويب'],a:0},
+{t:'tf',q:'الميكروفون يُخرج الصوت للخارج.',a:false},
+{t:'mc',q:'أين توجد الأجزاء التي تشغّل الحاسوب؟',o:['داخل وحدة النظام','على الشاشة','تحت الفأرة'],a:0},
+{t:'mc',q:'أول شاشة تظهر بعد تشغيل الحاسوب هي…',o:['سطح المكتب','الطابعة','لوحة المفاتيح'],a:0},
+{t:'tf',q:'الأيقونات صور صغيرة على سطح المكتب.',a:true},
+{t:'mc',q:'الشريط الموجود أسفل سطح المكتب يسمى…',o:['شريط المهام','شريط اللعب','شريط الصور'],a:0}],
+[{t:'sort',q:'صنّف الأجزاء: أساسي أم ملحق؟',b:['أساسي','ملحق'],i:[['الشاشة',0],['لوحة المفاتيح',0],['الطابعة',1],['السماعات',1],['الفأرة',0],['الميكروفون',1]]},
+{t:'match',q:'صل كل جزء بعمله:',p:[['الشاشة','نرى عليها'],['لوحة المفاتيح','نكتب بها'],['السماعات','نسمع منها'],['الميكروفون','نتحدث فيه']]},
+{t:'match',q:'صل كل جزء من سطح المكتب بوصفه:',p:[['الخلفية','الصورة خلف الأيقونات'],['الأيقونات','صور صغيرة للبرامج'],['شريط المهام','الشريط في الأسفل'],['سلة المحذوفات','تجمع الملفات المحذوفة']]},
+{t:'mc',q:'أريد أن أتحدث مع جدتي بالصوت والصورة. ماذا أحتاج؟',o:['كاميرا ويب وميكروفون','طابعة فقط','فأرة فقط'],a:0},
+{t:'mc',q:'أريد أن أفتح برنامجًا من سطح المكتب. ماذا أفعل؟',o:['أنقر نقرًا مزدوجًا على أيقونته','أطفئ الشاشة','أضغط على السماعة'],a:0},
+{t:'sort',q:'ضع كل شيء في مكانه:',b:['على سطح المكتب','أجزاء الجهاز'],i:[['الأيقونات',0],['الفأرة',1],['شريط المهام',0],['الطابعة',1],['الخلفية',0]]},
+{t:'tf',q:'زر «ابدأ» يفتح قائمة البرامج.',a:true},
+{t:'mc',q:'أين أجد الساعة على سطح المكتب؟',o:['في شريط المهام','على الخلفية','داخل الطابعة'],a:0},
+{t:'mc',q:'أريد أن أسمع قصة دون أن أزعج زملائي. أستخدم…',o:['سماعات الرأس','الطابعة','الميكروفون'],a:0},
+{t:'tf',q:'يمكنني تغيير صورة خلفية سطح المكتب.',a:true}],
+[{t:'order',q:'رتّب خطوات تشغيل الحاسوب واستخدامه:',s:['أضغط زر التشغيل','أنتظر ظهور سطح المكتب','أنقر على أيقونة البرنامج','أستخدم البرنامج']},
+{t:'mc',q:'الحاسوب يعمل لكن لا أسمع أي صوت. أفحص…',o:['السماعات','الطابعة','لوحة المفاتيح'],a:0},
+{t:'mc',q:'كتبت كلمة لكنها لم تظهر. ما الجزء الذي أفحصه؟',o:['لوحة المفاتيح','السماعات','الميكروفون'],a:0},
+{t:'mc',q:'حذفت ملفًا بالخطأ. أين أبحث عنه؟',o:['في سلة المحذوفات','في الطابعة','في الساعة'],a:0},
+{t:'mc',q:'المؤشر لا يتحرك على الشاشة. ما السبب المحتمل؟',o:['الفأرة غير متصلة','الشاشة كبيرة','الطابعة مطفأة'],a:0},
+{t:'order',q:'رتّب خطوات طباعة رسمتك:',s:['أفتح الرسمة','أختار «طباعة»','أتأكد أن الطابعة تعمل','آخذ الورقة من الطابعة']},
+{t:'tf',q:'من الصواب أن أشرب العصير بجانب لوحة المفاتيح.',a:false},
+{t:'mc',q:'أي جهاز يُدخل صوتي إلى الحاسوب؟',o:['الميكروفون','السماعات','الشاشة'],a:0},
+{t:'sort',q:'هل الجهاز يُدخل المعلومات أم يُخرجها؟',b:['إدخال','إخراج'],i:[['لوحة المفاتيح',0],['الشاشة',1],['الميكروفون',0],['الطابعة',1],['الفأرة',0],['السماعات',1]]},
+{t:'mc',q:'انتهيت من العمل على الحاسوب. ماذا أفعل؟',o:['أغلق البرامج ثم أوقف التشغيل','أنزع السلك فورًا','أتركه يعمل طوال الليل'],a:0}]
+]},
+{id:'u2',n:2,name:'هيا نصمم',ico:'🧊',lessons:['مقدمة إلى الرسم ثلاثي الأبعاد','التعامل مع شكل ثلاثي الأبعاد','لنتدرب على التعامل مع شكل ثلاثي الأبعاد','إنشاء نموذج ثلاثي الأبعاد','لنتدرب على النماذج ثلاثية الأبعاد','استكشاف النص الثلاثي الأبعاد'],
+sum:[['مقدمة إلى الرسم ثلاثي الأبعاد',['الشكل ثنائي الأبعاد مسطّح مثل المربع والدائرة.','الشكل ثلاثي الأبعاد مجسّم له طول وعرض وارتفاع مثل المكعب والكرة.']],['التعامل مع شكل ثلاثي الأبعاد',['نسحب الشكل من قائمة الأشكال إلى مستوى العمل.','نغيّر لونه وحجمه وندوّره بالأسهم، ونحذفه بزر الحذف.']],['إنشاء نموذج ثلاثي الأبعاد',['النموذج يتكوّن من عدة أشكال مجمّعة.','ننسخ الشكل ونلصقه لنصنع نسخًا منه، ونغيّر زاوية الرؤية بمكعب العرض.']],['استكشاف النص الثلاثي الأبعاد',['نضيف نصًا ثلاثي الأبعاد من قائمة الأشكال.','نغيّر الكلمة ولونها وحجمها.']]],
+L:[
+[{t:'mc',q:'أي شكل ثلاثي الأبعاد؟',o:['المكعب','المربع','الدائرة'],a:0},
+{t:'mc',q:'أي شكل ثنائي الأبعاد (مسطّح)؟',o:['المثلث','الكرة','الأسطوانة'],a:0},
+{t:'tf',q:'الكرة شكل ثلاثي الأبعاد.',a:true},
+{t:'tf',q:'المربع له ارتفاع مثل المكعب.',a:false},
+{t:'mc',q:'الكرة تشبه…',o:['كرة القدم','ورقة الدفتر','الشاشة المسطحة'],a:0},
+{t:'mc',q:'البرنامج الذي نصمم فيه المجسمات في كتابنا هو…',o:['تنكركاد Tinkercad','الآلة الحاسبة','الساعة'],a:0},
+{t:'tf',q:'نضع الأشكال على مستوى العمل لنصممها.',a:true},
+{t:'mc',q:'علبة العصير تشبه شكل…',o:['الأسطوانة','المربع','المثلث'],a:0},
+{t:'mc',q:'الأشكال ثلاثية الأبعاد لها…',o:['طول وعرض وارتفاع','طول فقط','لون فقط'],a:0},
+{t:'tf',q:'يمكن أن نلمس الشكل ثلاثي الأبعاد ونمسكه بأيدينا.',a:true}],
+[{t:'match',q:'صل الشكل المسطّح بالمجسّم الذي يشبهه:',p:[['المربع','المكعب'],['الدائرة','الكرة'],['المثلث','الهرم']]},
+{t:'sort',q:'صنّف الأشكال:',b:['ثنائي الأبعاد','ثلاثي الأبعاد'],i:[['المربع',0],['المكعب',1],['الدائرة',0],['الكرة',1],['المثلث',0],['المخروط',1]]},
+{t:'match',q:'صل كل أداة بعملها في تنكركاد:',p:[['🗑️ الحذف','إزالة الشكل'],['↩️ التراجع','إلغاء آخر خطوة'],['🎨 اللون','تغيير لون الشكل'],['🔄 السهم المنحني','تدوير الشكل']]},
+{t:'mc',q:'أريد تكبير المكعب. ماذا أسحب؟',o:['المربعات الصغيرة حول الشكل','زر الحذف','الخلفية'],a:0},
+{t:'mc',q:'أريد أن يكون لدي مكعبان متشابهان. أستخدم…',o:['النسخ ثم اللصق','الحذف','التراجع'],a:0},
+{t:'tf',q:'يمكن تغيير لون الشكل بعد وضعه على مستوى العمل.',a:true},
+{t:'mc',q:'أريد رؤية تصميمي من الأعلى. أستخدم…',o:['مكعب العرض','زر الحذف','قائمة الألوان'],a:0},
+{t:'mc',q:'أخطأت وحذفت شكلي. أضغط…',o:['التراجع ↩️','الحذف 🗑️','النسخ'],a:0},
+{t:'sort',q:'ما الشكل الذي تحتاجه لكل نموذج؟',b:['شجرة','بيت'],i:[['أسطوانة بنية (الجذع)',0],['كرة خضراء (الأوراق)',0],['مكعب (الجدران)',1],['هرم (السقف)',1]]},
+{t:'mc',q:'أضيف كلمة «عُمان» مجسّمة من…',o:['النص ثلاثي الأبعاد','الدائرة','الأسطوانة'],a:0}],
+[{t:'order',q:'رتّب خطوات إضافة شكل وتلوينه:',s:['أختار الشكل من القائمة','أسحبه إلى مستوى العمل','أنقر عليه لتحديده','أختار اللون الجديد']},
+{t:'order',q:'رتّب خطوات صنع بيت من الأشكال:',s:['أضع مكعبًا للجدران','أضع هرمًا فوق المكعب','أضيف مكعبًا صغيرًا للباب','ألوّن الأجزاء']},
+{t:'mc',q:'وضعت الهرم لكنه بعيد عن المكعب. ماذا أفعل؟',o:['أسحبه ليصبح فوق المكعب','أحذف المكعب','أغلق البرنامج'],a:0},
+{t:'mc',q:'أريد أن أصنع دلّة قهوة عُمانية. أي الأشكال أختار؟',o:['أسطوانة ومخروط','مربع ودائرة مسطّحان','خط فقط'],a:0},
+{t:'mc',q:'الشكل مقلوب على جانبه. ماذا أستخدم؟',o:['سهم التدوير','الحذف','تغيير اللون'],a:0},
+{t:'order',q:'رتّب خطوات إضافة اسمك نصًا مجسّمًا:',s:['أختار «النص» من الأشكال','أسحبه إلى مستوى العمل','أكتب اسمي في مربع النص','أغيّر لونه وحجمه']},
+{t:'tf',q:'إذا نسخت شكلًا ولصقته يظهر شكل جديد مطابق له.',a:true},
+{t:'mc',q:'أريد أن يعرف الجميع أن هذا تصميمي. ماذا أفعل؟',o:['أغيّر اسم المشروع إلى اسمي','أحذف التصميم','أغيّر الخلفية'],a:0},
+{t:'mc',q:'صممت شجرة نخيل. أي ترتيب صحيح؟',o:['جذع أسطوانة ثم أوراق فوقه','أوراق تحت الأرض','جذع داخل الأوراق'],a:0},
+{t:'mc',q:'زميلي لم يعرف كيف يدوّر الشكل. ماذا أفعل؟',o:['أشرح له بلطف خطوة بخطوة','أصمم بدلًا عنه','أضحك عليه'],a:0}]
+]},
+{id:'u3',n:3,name:'هيا نكتب',ico:'⌨️',lessons:['مقدمة إلى معالجة الكلمات','كتابة نص','لنتدرب على الكتابة','التحرك داخل النص','لنتدرب على تحريك المؤشر','تنسيق النص','لنتدرب على تنسيق النص','أساسيات تحرير النص'],
+sum:[['مقدمة إلى معالجة الكلمات',['معالج الكلمات برنامج نكتب فيه النصوص مثل «وورد».','نفتح مستندًا فارغًا لنبدأ الكتابة.']],['كتابة نص',['مفتاح المسافة يضع فراغًا بين الكلمات، ومفتاح Enter ينقلنا لسطر جديد.','نغيّر اللغة بين العربية والإنجليزية، ونغيّر اتجاه النص.']],['التحرك داخل النص',['المؤشر خط صغير يومض يوضح مكان الكتابة.','الأسهم تحرك المؤشر، وBackspace يحذف ما قبله، وDelete يحذف ما بعده، وShift لكتابة الرموز العلوية.']],['تنسيق النص',['نحدد النص أولًا ثم ننسّقه.','نغيّر نوع الخط وحجمه ولونه ونضيف التأثيرات.']],['أساسيات تحرير النص',['نسخ Ctrl+C، لصق Ctrl+V.','نحفظ العمل باسم مناسب ونفتحه لاحقًا.']]],
+L:[
+[{t:'mc',q:'البرنامج الذي نكتب فيه النصوص يسمى…',o:['معالج الكلمات','الآلة الحاسبة','الرسام'],a:0},
+{t:'mc',q:'أي مفتاح يضع فراغًا بين الكلمات؟',o:['مفتاح المسافة Space','مفتاح Enter','مفتاح Delete'],a:0},
+{t:'mc',q:'أي مفتاح ينقلني إلى سطر جديد؟',o:['Enter','Space','Shift'],a:0},
+{t:'tf',q:'المؤشر خط صغير يومض ويوضح مكان الكتابة.',a:true},
+{t:'tf',q:'مفتاح Backspace يحذف الحرف الذي قبل المؤشر.',a:true},
+{t:'mc',q:'أي مفتاح يحذف الحرف الذي بعد المؤشر؟',o:['Delete','Enter','Space'],a:0},
+{t:'mc',q:'أحرك المؤشر داخل النص باستخدام…',o:['مفاتيح الأسهم','السماعات','الطابعة'],a:0},
+{t:'tf',q:'لا يمكن الكتابة بالإنجليزية في معالج الكلمات.',a:false},
+{t:'mc',q:'لكتابة علامة الاستفهام «؟» أضغط مع مفتاحها…',o:['Shift','Enter','Delete'],a:0},
+{t:'mc',q:'قبل تنسيق الكلمة يجب أن…',o:['أحددها','أحذفها','أطبعها'],a:0}],
+[{t:'match',q:'صل كل مفتاح بعمله:',p:[['Enter','سطر جديد'],['Space','مسافة بين الكلمات'],['Backspace','حذف ما قبل المؤشر'],['Shift','الرموز العلوية']]},
+{t:'match',q:'صل كل اختصار بعمله:',p:[['Ctrl + C','نسخ'],['Ctrl + V','لصق'],['Ctrl + S','حفظ']]},
+{t:'sort',q:'هل هذا تنسيق أم تحرير؟',b:['تنسيق','تحرير'],i:[['تغيير لون الخط',0],['نسخ النص',1],['تكبير الخط',0],['لصق النص',1],['تغيير نوع الخط',0],['حذف كلمة',1]]},
+{t:'mc',q:'كتبت «أحب وطنى» بخطأ. المؤشر بعد الكلمة. أضغط…',o:['Backspace مرة ثم أكتب «ي»','Enter','Shift'],a:0},
+{t:'mc',q:'أريد كتابة اسمي بالإنجليزية. أولًا…',o:['أغيّر اللغة إلى الإنجليزية','أطفئ الحاسوب','أضغط Enter'],a:0},
+{t:'mc',q:'أريد كلمة «عُمان» بلون أحمر. الخطوة الأولى…',o:['تحديد الكلمة','حفظ الملف','إغلاق البرنامج'],a:0},
+{t:'tf',q:'يمكن أن أغيّر حجم الخط ليصبح أكبر.',a:true},
+{t:'mc',q:'أريد كتابة «أحب وطني» ثلاث مرات بسرعة. أستخدم…',o:['النسخ واللصق','الحذف','التراجع'],a:0},
+{t:'mc',q:'النص الإنجليزي يُكتب من…',o:['اليسار إلى اليمين','اليمين إلى اليسار','الأسفل إلى الأعلى'],a:0},
+{t:'tf',q:'«حفظ باسم» يسمح لي بتسمية ملفي.',a:true}],
+[{t:'order',q:'رتّب خطوات كتابة جملة وحفظها:',s:['أفتح معالج الكلمات','أختار مستندًا فارغًا','أكتب الجملة','أحفظ الملف باسم مناسب']},
+{t:'order',q:'رتّب خطوات تغيير لون كلمة:',s:['أحدد الكلمة','أفتح قائمة لون الخط','أختار اللون','أنقر خارج الكلمة لأرى النتيجة']},
+{t:'order',q:'رتّب خطوات نسخ جملة ولصقها:',s:['أحدد الجملة','أضغط Ctrl + C','أضع المؤشر في المكان الجديد','أضغط Ctrl + V']},
+{t:'mc',q:'كتبت «مدرستي جميلة» وأريد كلمة «جدًا» في آخرها. أضع المؤشر…',o:['بعد كلمة «جميلة»','قبل كلمة «مدرستي»','في سطر جديد'],a:0},
+{t:'mc',q:'نسيت حفظ عملي وأُغلق البرنامج. ماذا أتعلم؟',o:['أحفظ عملي باستمرار','لا أكتب مرة أخرى','أطفئ الحاسوب دائمًا'],a:0},
+{t:'mc',q:'ظهرت الحروف إنجليزية وأنا أريد العربية. الحل…',o:['تغيير لغة الإدخال','حذف البرنامج','الضغط على Enter'],a:0},
+{t:'mc',q:'أريد بطاقة تهنئة بالعيد الوطني. أي تنسيق أنسب؟',o:['خط كبير بألوان العلم','خط صغير جدًا','نص بلا مسافات'],a:0},
+{t:'tf',q:'أكتب اسم صاحب العمل عندما أنسخ فقرة من كتاب.',a:true},
+{t:'mc',q:'المؤشر في بداية السطر وأريد حذف أول حرف. أضغط…',o:['Delete','Backspace','Shift'],a:0},
+{t:'order',q:'رتّب خطوات فتح ملف محفوظ:',s:['أفتح معالج الكلمات','أختار «فتح»','أبحث عن اسم ملفي','أنقر عليه ليفتح']}]
+]}
+]},
+/* ======================= الصف الرابع ======================= */
+g4:{name:'الصف الرابع',units:[
+{id:'u1',n:1,name:'حاسوبي',ico:'🎬',lessons:['كيفية عمل الحاسوب','أجهزة الوسائط المتعددة','التعامل مع الوسائط المتعددة','تطبيق التأثيرات على الصور','إنشاء فيديو'],
+sum:[['كيفية عمل الحاسوب',['المكونات المادية أجزاء نلمسها، والبرمجيات برامج تشغّل الحاسوب.','يعمل الحاسوب بثلاث مراحل: إدخال ← معالجة ← إخراج.']],['أجهزة الوسائط المتعددة',['أجهزة إدخال: الميكروفون، الكاميرا، الماسح الضوئي.','أجهزة إخراج: السماعات، الشاشة، جهاز العرض.']],['التعامل مع الوسائط المتعددة',['نسجل الصوت بتطبيق مسجل الصوت.','نعرض الصور ونقصها وندورها بتطبيق الصور.']],['تطبيق التأثيرات على الصور',['المرشحات (الفلاتر) تغيّر مظهر الصورة.','نعدّل السطوع والتباين، ونحفظ نسخة جديدة.']],['إنشاء فيديو',['نضيف الصور والمقاطع إلى محرر الفيديو.','نضيف النص والموسيقى والانتقالات ثم نصدّر الفيديو.']]],
+L:[
+[{t:'mc',q:'الأجزاء التي نستطيع لمسها في الحاسوب تسمى…',o:['المكونات المادية','البرمجيات','الإنترنت'],a:0},
+{t:'mc',q:'البرامج التي تشغّل الحاسوب تسمى…',o:['البرمجيات','المكونات المادية','الملحقات'],a:0},
+{t:'tf',q:'الميكروفون جهاز إدخال.',a:true},
+{t:'tf',q:'السماعات جهاز إدخال.',a:false},
+{t:'mc',q:'أي جهاز يحوّل الورقة إلى صورة على الحاسوب؟',o:['الماسح الضوئي','السماعات','جهاز العرض'],a:0},
+{t:'mc',q:'أي تطبيق نستخدمه لتسجيل الصوت؟',o:['مسجل الصوت','الآلة الحاسبة','المفكرة'],a:0},
+{t:'mc',q:'قص الصورة يعني…',o:['إزالة الأجزاء غير المرغوبة','تغيير لونها','حذفها كاملة'],a:0},
+{t:'tf',q:'المرشحات (الفلاتر) تغيّر مظهر الصورة.',a:true},
+{t:'mc',q:'جهاز يعرض الصورة كبيرة على الحائط هو…',o:['جهاز العرض (البروجكتر)','الطابعة','الميكروفون'],a:0},
+{t:'mc',q:'الفيديو يتكوّن من…',o:['صور ومقاطع متتابعة مع صوت','حروف فقط','أرقام فقط'],a:0}],
+[{t:'sort',q:'صنّف الأجهزة:',b:['إدخال','إخراج'],i:[['الكاميرا',0],['جهاز العرض',1],['الماسح الضوئي',0],['السماعات',1],['الميكروفون',0],['الشاشة',1]]},
+{t:'match',q:'صل كل مرحلة بمثال عليها:',p:[['إدخال','أكتب بلوحة المفاتيح'],['معالجة','الحاسوب يحسب النتيجة'],['إخراج','تظهر النتيجة على الشاشة']]},
+{t:'sort',q:'مكوّن مادي أم برمجية؟',b:['مكون مادي','برمجية'],i:[['لوحة المفاتيح',0],['تطبيق الصور',1],['الفأرة',0],['محرر الفيديو',1],['الشاشة',0],['مسجل الصوت',1]]},
+{t:'match',q:'صل كل تأثير بنتيجته:',p:[['السطوع','الصورة أفتح أو أغمق'],['التباين','الفرق بين الألوان'],['المرشح','مظهر جديد للصورة كله'],['التدوير','تغيير اتجاه الصورة']]},
+{t:'mc',q:'صورتي مظلمة جدًا. ماذا أعدّل؟',o:['السطوع','حجم الملف','اسم الصورة'],a:0},
+{t:'mc',q:'في صورة القلعة شخص غريب على الطرف. أستخدم…',o:['القص','التدوير','الطباعة'],a:0},
+{t:'mc',q:'أريد إضافة عنوان على أول مشهد في الفيديو. أضيف…',o:['بطاقة عنوان (نص)','مرشحًا','سطوعًا'],a:0},
+{t:'tf',q:'يمكن إضافة موسيقى خلفية إلى الفيديو.',a:true},
+{t:'mc',q:'الحركة بين مشهد وآخر في الفيديو تسمى…',o:['انتقال','قص','سطوع'],a:0},
+{t:'tf',q:'بعد الانتهاء من الفيديو نصدّره لنحفظه ونشاركه.',a:true}],
+[{t:'order',q:'رتّب خطوات إنشاء فيديو:',s:['أفتح محرر الفيديو وأنشئ مشروعًا','أضيف الصور والمقاطع','أضيف النص والموسيقى والانتقالات','أصدّر الفيديو']},
+{t:'order',q:'رتّب خطوات تطبيق تأثير على صورة:',s:['أفتح الصورة في تطبيق الصور','أختار «تحرير»','أختار المرشح المناسب','أحفظ نسخة جديدة']},
+{t:'order',q:'رتّب مراحل عمل الحاسوب:',s:['إدخال','معالجة','إخراج']},
+{t:'mc',q:'سجلت صوتي لكن لا أسمعه عند التشغيل. أفحص أولًا…',o:['السماعات ومستوى الصوت','الطابعة','الماسح الضوئي'],a:0},
+{t:'mc',q:'أريد تعديل صورة صديقي وإرسالها للصف. التصرف الصحيح…',o:['أستأذنه أولًا','أرسلها فورًا','أضيف عليها رسومًا مضحكة'],a:0},
+{t:'mc',q:'أريد صنع فيديو عن تراثنا العماني. أفضل محتوى…',o:['صور القلاع والحرف التقليدية','مقاطع ألعاب إلكترونية','صور عشوائية'],a:0},
+{t:'mc',q:'حفظت التعديل فوق الصورة الأصلية وضاعت. الأفضل كان…',o:['حفظ نسخة جديدة','حذف الصورة','إطفاء الحاسوب'],a:0},
+{t:'tf',q:'يجوز استخدام أي موسيقى من الإنترنت في الفيديو دون التأكد من إذن استخدامها.',a:false},
+{t:'mc',q:'الفيديو طويل جدًا وممل. ماذا أفعل؟',o:['أقصّ المقاطع غير المهمة','أضيف صورًا أكثر','أبطئ الفيديو'],a:0},
+{t:'sort',q:'صنّف الخطوات: تحرير الصورة أم إنشاء الفيديو؟',b:['تحرير الصورة','إنشاء الفيديو'],i:[['القص',0],['إضافة انتقال',1],['المرشح',0],['إضافة موسيقى',1],['السطوع',0],['التصدير كفيديو',1]]}]
+]},
+{id:'u2',n:2,name:'لنعرض أفكارنا',ico:'📊',lessons:['العروض التقديمية','التعامل مع الصور','التأثيرات الانتقالية والحركية','المشروع'],
+sum:[['العروض التقديمية',['نخطط للعرض أولًا: الموضوع والأفكار وعدد الشرائح.','نضيف شرائح جديدة ونكتب العناوين والنصوص.']],['التعامل مع الصور',['نُدرج الصور من الحاسوب في الشريحة.','نغيّر حجم الصورة ونحركها ونقصها.']],['التأثيرات الانتقالية والحركية',['التأثير الانتقالي يظهر عند الانتقال بين الشرائح.','التأثير الحركي يحرك عنصرًا داخل الشريحة، ونبدأ العرض بمفتاح F5.']],['المشروع',['نعمل في مجموعة على عرض عن الغذاء الصحي.','نوزّع الأدوار ونقدّم العرض بثقة.']]],
+L:[
+[{t:'mc',q:'البرنامج الذي نصنع به العروض التقديمية…',o:['باوربوينت PowerPoint','الآلة الحاسبة','مسجل الصوت'],a:0},
+{t:'mc',q:'كل صفحة في العرض التقديمي تسمى…',o:['شريحة','ورقة','نافذة'],a:0},
+{t:'tf',q:'نخطط للعرض قبل أن نبدأ بإنشائه.',a:true},
+{t:'mc',q:'لإضافة صورة إلى الشريحة نختار…',o:['إدراج ← صور','حفظ','طباعة'],a:0},
+{t:'tf',q:'التأثير الانتقالي يظهر عند الانتقال من شريحة إلى أخرى.',a:true},
+{t:'mc',q:'التأثير الذي يحرّك صورة أو نصًا داخل الشريحة يسمى…',o:['تأثير حركي','تأثير انتقالي','تخطيط'],a:0},
+{t:'mc',q:'لبدء عرض الشرائح نضغط…',o:['F5','Enter','Delete'],a:0},
+{t:'tf',q:'يجب أن تكون الشريحة مزدحمة بالكلام الكثير.',a:false},
+{t:'mc',q:'شكل ترتيب العناصر في الشريحة يسمى…',o:['التخطيط','الانتقال','المرشح'],a:0},
+{t:'mc',q:'موضوع مشروع الوحدة هو…',o:['الغذاء الصحي','الفضاء','الألعاب'],a:0}],
+[{t:'match',q:'صل كل مصطلح بمعناه:',p:[['شريحة','صفحة في العرض'],['تأثير انتقالي','بين الشرائح'],['تأثير حركي','داخل الشريحة'],['تخطيط','ترتيب العناصر']]},
+{t:'sort',q:'انتقالي أم حركي؟',b:['انتقالي','حركي'],i:[['الشريحة تتلاشى لتظهر التالية',0],['العنوان يطير من اليسار',1],['الشريحة تُقلب كالصفحة',0],['الصورة تكبر وتدور',1]]},
+{t:'mc',q:'الصورة كبيرة وتغطي العنوان. ماذا أفعل؟',o:['أصغّرها من الزوايا','أحذف العنوان','أغيّر الخط'],a:0},
+{t:'mc',q:'أريد صورة واحدة بجانب النص. أختار تخطيط…',o:['عنوان ومحتوى','شريحة فارغة تمامًا','عنوان فقط'],a:0},
+{t:'mc',q:'وضعت صورة لزميلي في العرض. يجب أن…',o:['أستأذنه وأذكر اسمه','أقول إنني رسمتها','أخفيها'],a:0},
+{t:'tf',q:'يمكن تغيير سرعة التأثير الانتقالي.',a:true},
+{t:'match',q:'صل الدور بمهمته في المجموعة:',p:[['الباحث','يجمع المعلومات'],['المصمم','يختار الصور والألوان'],['المقدّم','يعرض أمام الصف'],['المنظّم','يراقب الوقت']]},
+{t:'mc',q:'نص الشريحة صغير ولا يُقرأ من آخر الصف. الحل…',o:['تكبير الخط','إضافة كلام أكثر','حذف العنوان'],a:0},
+{t:'mc',q:'أريد أن يظهر كل سطر بعد نقرة. أستخدم…',o:['تأثيرًا حركيًا لكل سطر','تأثيرًا انتقاليًا','حذف الأسطر'],a:0},
+{t:'tf',q:'كثرة التأثيرات الحركية تشتت انتباه الجمهور.',a:true}],
+[{t:'order',q:'رتّب خطوات إنشاء عرض تقديمي:',s:['أخطط للموضوع والأفكار','أنشئ الشرائح وأكتب العناوين','أضيف الصور والتأثيرات','أتدرب ثم أقدّم العرض']},
+{t:'order',q:'رتّب خطوات إضافة تأثير حركي:',s:['أحدد العنصر في الشريحة','أفتح تبويب «حركات»','أختار التأثير','أعاين الحركة']},
+{t:'order',q:'رتّب خطوات إدراج صورة وتعديلها:',s:['أختار «إدراج»','أختار «صور» وأحدد الصورة','أغيّر حجمها من الزوايا','أسحبها إلى المكان المناسب']},
+{t:'mc',q:'أخطأت أثناء تقديم العرض أمام الصف. التصرف الصحيح…',o:['أبتسم وأكمل بهدوء','أتوقف وأجلس','ألوم زملائي'],a:0},
+{t:'mc',q:'العرض فيه 25 شريحة لموضوع قصير. ماذا أفعل؟',o:['أختصر وأدمج الأفكار المتشابهة','أضيف شرائح أكثر','أصغّر الخط'],a:0},
+{t:'mc',q:'أريد شريحة عن معلم عُماني. الأنسب…',o:['صورة واضحة واسم المعلم ومكانه','صورة بلا عنوان','نص طويل بلا صور'],a:0},
+{t:'mc',q:'زميل في المجموعة لا يشارك. أفضل حل…',o:['نعطيه دورًا يناسبه ونشجعه','نتجاهله','نخبره أنه غير مفيد'],a:0},
+{t:'tf',q:'من الأفضل اختيار ألوان مريحة للعين ونصوص واضحة.',a:true},
+{t:'sort',q:'شريحة جيدة أم غير جيدة؟',b:['جيدة','غير جيدة'],i:[['عنوان واضح',0],['خط صغير جدًا',1],['صورة مناسبة للموضوع',0],['ألوان متعبة للعين',1],['أفكار قليلة ومرتبة',0]]},
+{t:'mc',q:'أين أكتب ملاحظاتي التي تساعدني أثناء التقديم؟',o:['في ملاحظات المتحدث أسفل الشريحة','على عنوان الشريحة','داخل الصورة'],a:0}]
+]},
+{id:'u3',n:3,name:'عالمي المتصل',ico:'📧',lessons:['البريد الإلكتروني','التواصل عبر البريد الإلكتروني'],
+sum:[['البريد الإلكتروني',['البريد الإلكتروني طريقة لإرسال الرسائل عبر الإنترنت.','العنوان يتكوّن من اسم المستخدم ثم @ ثم اسم المجال، مثل: ali@school.om.','نختار كلمة مرور قوية ولا نشاركها مع أحد.']],['التواصل عبر البريد الإلكتروني',['الرسالة فيها: إلى، والموضوع، ونص الرسالة.','نستطيع الرد والإعادة (التوجيه) وإرفاق الملفات.','نتواصل بأدب: نبدأ بالتحية ونختم بالشكر.']]],
+L:[
+[{t:'mc',q:'الرمز الموجود في كل عنوان بريد إلكتروني هو…',o:['@','#','%'],a:0},
+{t:'mc',q:'أي عنوان بريد إلكتروني صحيح؟',o:['sara@school.om','sara.school.om','sara school'],a:0},
+{t:'tf',q:'أشارك كلمة مرور بريدي مع أصدقائي.',a:false},
+{t:'mc',q:'المكان الذي تصل إليه الرسائل الجديدة…',o:['البريد الوارد','سلة المحذوفات','المسودات'],a:0},
+{t:'mc',q:'الخانة التي أكتب فيها عنوان المستلم…',o:['إلى','الموضوع','التوقيع'],a:0},
+{t:'tf',q:'الموضوع يوضح فكرة الرسالة باختصار.',a:true},
+{t:'mc',q:'لإرسال ملف مع الرسالة أستخدم…',o:['إرفاق 📎','حذف','طباعة'],a:0},
+{t:'mc',q:'للرد على رسالة وصلتني أضغط…',o:['رد','إعادة توجيه','حذف'],a:0},
+{t:'tf',q:'كلمة المرور القوية تحتوي على حروف وأرقام ورموز.',a:true},
+{t:'mc',q:'رسالة من شخص لا أعرفه فيها رابط غريب. أفعل…',o:['لا أفتحه وأخبر الكبار','أفتح الرابط فورًا','أرسل له بياناتي'],a:0}],
+[{t:'match',q:'صل كل جزء من الرسالة بمحتواه:',p:[['إلى','عنوان المستلم'],['الموضوع','فكرة الرسالة'],['النص','الكلام المكتوب'],['المرفق','ملف أو صورة']]},
+{t:'match',q:'صل كل زر بعمله:',p:[['رد','الإجابة على المرسل'],['إعادة توجيه','إرسال الرسالة لشخص آخر'],['إرسال','إرسال الرسالة'],['حذف','إزالة الرسالة']]},
+{t:'sort',q:'كلمة مرور قوية أم ضعيفة؟',b:['قوية','ضعيفة'],i:[['Om@n2040!',0],['123456',1],['Q4r#Sky9',0],['اسمي',1],['password',1]]},
+{t:'mc',q:'أريد سؤال معلمتي عن الواجب. أفضل موضوع للرسالة…',o:['سؤال عن واجب الرياضيات','مرحبا','بدون موضوع'],a:0},
+{t:'mc',q:'عنوان ali@school.om: الجزء «school.om» هو…',o:['اسم المجال','اسم المستخدم','كلمة المرور'],a:0},
+{t:'tf',q:'أبدأ رسالتي بالتحية وأختمها بالشكر.',a:true},
+{t:'mc',q:'وصلتني رسالة: «فزت بجائزة! أرسل عنوان بيتك». هذه…',o:['رسالة احتيال','رسالة من المدرسة','رسالة آمنة'],a:0},
+{t:'mc',q:'أريد إرسال صورة مشروعي لمعلمتي. أستخدم…',o:['إرفاق ملف','الرد فقط','حذف الرسالة'],a:0},
+{t:'sort',q:'تصرف آمن أم غير آمن؟',b:['آمن','غير آمن'],i:[['أسجل الخروج بعد الانتهاء',0],['أفتح مرفقًا من مجهول',1],['أخبر والديّ عن رسالة غريبة',0],['أكتب رقمي المدني لشخص لا أعرفه',1]]},
+{t:'tf',q:'الكتابة بالحروف الكبيرة كلها في الرسالة تعني الصراخ.',a:true}],
+[{t:'order',q:'رتّب خطوات إرسال رسالة:',s:['أضغط «رسالة جديدة»','أكتب عنوان المستلم في «إلى»','أكتب الموضوع ونص الرسالة','أضغط «إرسال»']},
+{t:'order',q:'رتّب خطوات إرسال رسالة مع مرفق:',s:['أنشئ رسالة جديدة','أكتب العنوان والموضوع والنص','أضغط زر الإرفاق وأختار الملف','أضغط «إرسال»']},
+{t:'order',q:'رتّب أجزاء نص رسالة مهذبة:',s:['التحية','الطلب أو الفكرة','الشكر','اسمي']},
+{t:'mc',q:'أرسلت رسالة لكنها لم تصل. أول شيء أتحقق منه…',o:['صحة عنوان المستلم','لون الخط','حجم الشاشة'],a:0},
+{t:'mc',q:'وصلتني رسالة مهمة وأريد أن يقرأها والدي أيضًا. أستخدم…',o:['إعادة التوجيه','الحذف','المسودة'],a:0},
+{t:'mc',q:'صديقي أرسل لي رسالة غاضبة. التصرف الأفضل…',o:['أرد بهدوء واحترام','أرد بكلام جارح','أنشر رسالته للجميع'],a:0},
+{t:'mc',q:'نسيت تسجيل الخروج من بريدي في حاسوب المختبر. الخطر…',o:['قد يقرأ غيري رسائلي','الحاسوب يتعطل','تتغير الخلفية'],a:0},
+{t:'tf',q:'من الأمانة ألا أقرأ بريد غيري دون إذنه.',a:true},
+{t:'mc',q:'أي كلمة مرور الأقوى؟',o:['Ri@dh#2026','riyadh','11111111'],a:0},
+{t:'sort',q:'رسالة مهذبة أم غير مهذبة؟',b:['مهذبة','غير مهذبة'],i:[['السلام عليكم معلمتي',0],['أرسلي الواجب الآن!!!',1],['شكرًا لمساعدتك',0],['رسالة بلا تحية ولا موضوع',1]]}]
+]}
+]}
+};
+
+</script>
+<script>
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const P='ekhtabir:';
+const store={get(k,d){try{const v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}};
+const LV=[{n:'المستكشف',md:'🥉',mn:'الوسام البرونزي',d:'أسئلة بسيطة لقياس الفهم والاستيعاب',c:'l1'},
+          {n:'المبدع',md:'🥈',mn:'الوسام الفضي',d:'أسئلة تطبيقية وأنشطة تفاعلية',c:'l2'},
+          {n:'المحترف',md:'🥇',mn:'الوسام الذهبي',d:'تحديات التفكير وحل المشكلات',c:'l3'}];
+const TYPES={mc:'اختيار من متعدد',tf:'صواب أم خطأ',match:'مطابقة',sort:'سحب وإفلات',order:'ترتيب الخطوات'};
+let ST=store.get('student',null);          // {name,sem}
+let PR=store.get('progress',{});           // {'g2-u1':[{best,stars,pass},…]}
+let PTS=store.get('points',0);
+let SND=store.get('sound',true);
+const unitOf=(g,u)=>BANK[g].units.find(x=>x.id===u);
+const key=(g,u)=>g+'-'+u;
+const lvState=(g,u)=>PR[key(g,u)]||[{},{},{}];
+function savePR(){store.set('progress',PR)}
+function addPts(n){PTS+=n;store.set('points',PTS);$('#pts').textContent='⭐ '+PTS}
+/* ---------- sound ---------- */
+let AC;function tone(f,t,d=.18,type='sine',v=.18){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+t;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={ok(){tone(660,0);tone(880,.12);tone(1175,.24,.25)},bad(){tone(220,0,.25,'triangle');tone(180,.18,.3,'triangle')},win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.13,.3))},tap(){tone(500,0,.06,'sine',.08)}};
+function setSnd(){$('#snd').textContent=SND?'🔊':'🔇';$('#snd').classList.toggle('off',!SND)}
+$('#snd').onclick=()=>{SND=!SND;store.set('sound',SND);setSnd();sfx.tap()};
+/* ---------- confetti ---------- */
+function confetti(ms=3200){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#f97316','#fbbf24','#7c3aed','#06b6d4','#16a34a','#ec4899'];
+ const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6,s:Math.random()<.3}));
+ const t0=performance.now();(function f(t){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;if(p.s){x.font=p.r*3+'px serif';x.fillText('⭐',0,0)}else x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});if(t-t0<ms)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})(t0)}
+/* ---------- student modal ---------- */
+function askStudent(g,done){
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="wave">👋</div><h2 id="mt">أهلًا بك يا بطل التقنية!</h2><p>اكتب اسمك لتظهر على شهادتك، بدون إنشاء حساب.</p>
+ <div class="fld"><label for="nm">اسمك الثلاثي</label><input id="nm" autocomplete="off" placeholder="مثال: سارة أحمد سالم" value="${esc(ST?ST.name:'')}"></div>
+ <div class="fld"><label for="sm">الفصل الدراسي</label><select id="sm"><option value="الأول">الفصل الدراسي الأول</option><option value="الثاني">الفصل الدراسي الثاني</option></select></div>
+ <div class="err" id="er"></div><button class="btn" id="ok" style="width:100%">🚀 ابدأ رحلة التحدي</button>${ST?'':''}</div>`;
+ document.body.appendChild(m);if(ST)$('#sm',m).value=ST.sem;setTimeout(()=>$('#nm',m).focus(),50);
+ const go=()=>{const n=$('#nm',m).value.trim().replace(/\s+/g,' ');if(n.split(' ').length<3){$('#er',m).textContent='✍️ اكتب اسمك الثلاثي (ثلاث كلمات) من فضلك';sfx.bad();return}
+  ST={name:n,sem:$('#sm',m).value};store.set('student',ST);m.remove();sfx.ok();done&&done()};
+ $('#ok',m).onclick=go;$('#nm',m).onkeydown=e=>{if(e.key==='Enter')go()};
+ m.addEventListener('click',e=>{if(e.target===m&&ST){m.remove()}});
+}
+/* ---------- views ---------- */
+const app=$('#app');
+function view(h){app.innerHTML=h;scrollTo({top:0,behavior:'instant'});}
+function home(){document.title='اختبر نفسك – مبادرة نحو جيل ذكي';
+ view(`<section class="hero"><div class="k"><img src="../jeel/girl.jpg" alt=""></div><div class="c"><span class="tagini">مبادرة نحو جيل ذكي</span><h1>اختبر نفسك</h1><p class="slogan">اختبر مهاراتك… <span>طوّر قدراتك…</span> وارتقِ بتميزك</p></div><div class="k"><img src="../jeel/boy.jpg" alt=""></div></section>
+ <div class="gates">
+  <a class="gate g2" href="#g2"><span class="n">2</span><div><h2>بوابة الصف الثاني</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
+  <a class="gate g4" href="#g4"><span class="n">4</span><div><h2>بوابة الصف الرابع</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
+ </div>
+ <div class="tools">
+  <a class="tool" href="#lib"><i>📚</i><div><h3>المكتبة الرقمية</h3><p>الكتاب المدرسي والدليل وملخصات الدروس</p></div></a>
+  <a class="tool" href="#contact"><i>💬</i><div><h3>نافذة التواصل</h3><p>للطالب ولولي الأمر</p></div></a>
+ </div>
+ <div class="how"><div><b>✍️</b>اكتب اسمك واختر الصف</div><div><b>📘</b>اختر الوحدة</div><div><b>🥉🥈🥇</b>اجتز 3 مستويات بنسبة ${CONFIG.passPercent}%</div><div><b>🏆</b>احصل على شهادتك</div></div>
+ ${ST?`<p class="credit"><span>👤 ${esc(ST.name)} · الفصل ${ST.sem}</span> <button class="chip" id="chg">✏️ تغيير الاسم</button></p>`:''}
+ <p class="credit"><span>تصميم: أ. بدرية بنت ناصر المشايخية</span> <span>مديرة المدرسة: أ. منى الراسبية</span></p>`);
+ const c=$('#chg');if(c)c.onclick=()=>askStudent(null,home);
+}
+function grade(g){const G=BANK[g];if(!ST){askStudent(g,()=>grade(g));}
+ document.title='اختبر نفسك – '+G.name;
+ view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>${G.name}</h1>${ST?`<span class="who">👤 ${esc(ST.name)}</span>`:''}</div>
+ <p style="margin:-6px 0 16px;font-weight:700;color:#475569">اختر الوحدة التي تريد أن تختبر نفسك فيها 👇</p>
+ <div class="units">${G.units.map((u,i)=>{const s=lvState(g,u.id);const pal=[['#fbbf24','#f97316'],['#c084fc','#7c3aed'],['#22d3ee','#0e7490']][i];return `<div class="unit" style="--a:${pal[0]};--b:${pal[1]}"><div class="top"><span class="ic">${u.ico}</span><div><small>الوحدة ${u.n}</small><h2>${u.name}</h2></div></div>
+  <div class="ls">${u.lessons.map(l=>'• '+l).join('<br>')}</div>
+  <div class="medals">${LV.map((l,k)=>`<div class="medal ${s[k]&&s[k].pass?'on':''}"><b>${l.md}</b>${l.n}</div>`).join('')}</div>
+  <a class="btn" href="#${g}/${u.id}">${s.every(x=>x&&x.pass)?'🏆 الشهادة والمستويات':s[0]&&s[0].best!=null?'▶️ أكمل التحدي':'🚀 ابدأ التحدي'}</a></div>`}).join('')}</div>
+ <p style="text-align:center;margin-top:18px"><a class="btn alt" href="${CONFIG.lessonsSite[g]}">📖 راجع دروس ${G.name} أولًا</a></p>`);
+}
+function unit(g,uid){const G=BANK[g],U=unitOf(g,uid);if(!U)return grade(g);if(!ST){askStudent(g,()=>unit(g,uid));}
+ const s=lvState(g,uid);document.title='اختبر نفسك – '+U.name;
+ const all=s.every(x=>x&&x.pass);
+ view(`<div class="sh"><a class="back" href="#${g}">→ ${G.name}</a><h1>${U.ico} ${U.name}</h1>${ST?`<span class="who">👤 ${esc(ST.name)}</span>`:''}</div>
+ <div class="lvls">${LV.map((l,k)=>{const lock=k>0&&!(s[k-1]&&s[k-1].pass);const st=s[k]||{};return `<div class="lvl ${l.c} ${lock?'lock':''}"><div class="md">${l.md}</div><small style="font-weight:800;color:#64748b">المستوى ${k+1}</small><h2>${l.n}</h2><p>${l.d}</p>
+  ${st.best!=null?`<div class="stars">${'⭐'.repeat(st.stars||0)}${'☆'.repeat(3-(st.stars||0))}</div><div class="best">أفضل نتيجة: ${st.best}%${st.pass?' ✅ '+l.mn:''}</div>`:`<div class="best" style="color:#94a3b8">${CONFIG.questionsPerLevel} أسئلة · الاجتياز ${CONFIG.passPercent}%</div>`}
+  <button class="btn ${k==1?'pur':k==2?'grn':''}" data-k="${k}" ${lock?'disabled':''} style="width:100%">${lock?'🔒 اجتز المستوى السابق':st.best!=null?'🔁 أعد المحاولة':'▶️ ابدأ'}</button></div>`}).join('')}</div>
+ <div class="certbox">${all?`🏆 جمعت الأوسمة الثلاثة! <br><button class="btn" id="cert" style="margin-top:8px">🎓 افتح شهادة الإنجاز</button>`:`🎓 اجمع الأوسمة الثلاثة 🥉🥈🥇 لتُفتح <b>شهادة الإنجاز</b> باسمك تلقائيًا.`}</div>`);
+ $$('.lvl .btn').forEach(b=>b.onclick=()=>{location.hash=`${g}/${uid}/${b.dataset.k}`});
+ const c=$('#cert');if(c)c.onclick=()=>location.hash=`${g}/${uid}/cert`;
+}
+/* ---------- quiz engine ---------- */
+let QZ=null;
+function startQuiz(g,uid,k){const U=unitOf(g,uid);if(!U)return grade(g);const s=lvState(g,uid);
+ if(k>0&&!(s[k-1]&&s[k-1].pass)){location.hash=`${g}/${uid}`;return}
+ if(!ST){askStudent(g,()=>startQuiz(g,uid,k));return}
+ const qs=shuffle(U.L[k]).slice(0,CONFIG.questionsPerLevel);
+ QZ={g,uid,k,qs,i:0,score:0,answered:false};renderQ();}
+function renderQ(){const {g,uid,k,qs,i}=QZ;const U=unitOf(g,uid),q=qs[i];QZ.answered=false;
+ view(`<div class="qwrap"><div class="qhead"><a class="back" href="#${g}/${uid}">✕ خروج</a><span class="lv">${LV[k].md} ${LV[k].n} · ${U.name}</span><span class="sc">✅ ${QZ.score} صحيحة</span></div>
+ <div class="prog"><i style="width:${i/qs.length*100}%"></i></div><div class="pn">السؤال ${i+1} من ${qs.length}</div>
+ <div class="qcard"><span class="qtype">${TYPES[q.t]}</span><p class="q">${esc(q.q)}</p><div id="qb"></div><div id="fb"></div><div class="qnav" id="qn"></div></div></div>`);
+ ({mc:qMC,tf:qTF,match:qMatch,sort:qSort,order:qOrder})[q.t](q,$('#qb'));}
+function result(ok,msg){if(QZ.answered)return;QZ.answered=true;if(ok){QZ.score++;addPts(10);sfx.ok()}else sfx.bad();
+ const praise=['أحسنت! 🌟','رائع! 👏','ممتاز يا بطل! 🏅','إجابة صحيحة! 🎯','عبقري! 🧠'];
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?praise[Math.floor(Math.random()*praise.length)]:'❌ إجابة غير صحيحة.'} ${msg?esc(msg):''}</div>`;
+ $('#qn').innerHTML=`<button class="btn" id="nx">${QZ.i<QZ.qs.length-1?'السؤال التالي ←':'🏁 أظهر النتيجة'}</button>`;
+ $('.sc').textContent='✅ '+QZ.score+' صحيحة';
+ $('#nx').onclick=()=>{QZ.i++;QZ.i<QZ.qs.length?renderQ():finish()};$('#nx').focus();}
+function qMC(q,el){const o=shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));const L='أبجد';
+ el.innerHTML=`<div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}"><span class="lt">${L[i]||i+1}</span>${esc(x.t)}</button>`).join('')}</div>`;
+ $$('.opt',el).forEach(b=>b.onclick=()=>{if(QZ.answered)return;const x=o[b.dataset.i];$$('.opt',el).forEach((y,j)=>{y.disabled=true;if(o[j].ok)y.classList.add('ok')});if(!x.ok)b.classList.add('bad');result(x.ok,x.ok?'':'الإجابة الصحيحة: '+o.find(z=>z.ok).t)})}
+function qTF(q,el){el.innerHTML=`<div class="tfrow"><button class="opt" data-v="1">✔️ صواب</button><button class="opt" data-v="0">✖️ خطأ</button></div>`;
+ $$('.opt',el).forEach(b=>b.onclick=()=>{if(QZ.answered)return;const v=b.dataset.v==='1',ok=v===q.a;$$('.opt',el).forEach(y=>{y.disabled=true;if((y.dataset.v==='1')===q.a)y.classList.add('ok')});if(!ok)b.classList.add('bad');result(ok,ok?'':'العبارة '+(q.a?'صحيحة.':'خاطئة.'))})}
+function qMatch(q,el){const cols=['#f97316','#7c3aed','#0891b2','#16a34a','#db2777'];const R=shuffle(q.p.map((p,i)=>({t:p[1],i})));let sel=null,pairs={},ci=0;
+ el.innerHTML=`<p class="hint">👆 اضغط على عنصر من اليمين ثم على ما يناسبه من اليسار</p><div class="mgrid"><div class="mcol">${q.p.map((p,i)=>`<button class="mi" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${R.map(r=>`<button class="mi" data-r="${r.i}">${esc(r.t)}</button>`).join('')}</div></div>`;
+ const paint=()=>{$$('[data-l]',el).forEach(b=>{const l=+b.dataset.l;b.classList.toggle('sel',sel===l);if(pairs[l]!=null){b.classList.add('done');b.style.background=cols[pairs[l].c]}else{b.classList.remove('done');b.style.background=''}});
+  $$('[data-r]',el).forEach(b=>{const r=+b.dataset.r;const l=Object.keys(pairs).find(k=>pairs[k].r===r);if(l!=null){b.classList.add('done');b.style.background=cols[pairs[l].c]}else{b.classList.remove('done');b.style.background=''}})};
+ el.addEventListener('click',e=>{if(QZ.answered)return;const b=e.target.closest('.mi');if(!b)return;sfx.tap();
+  if(b.dataset.l!=null){const l=+b.dataset.l;if(pairs[l]!=null){delete pairs[l]}sel=l}
+  else if(sel!=null){const r=+b.dataset.r;for(const k in pairs)if(pairs[k].r===r)delete pairs[k];pairs[sel]={r,c:ci++%cols.length};sel=null}
+  paint();check()});
+ const check=()=>{if(Object.keys(pairs).length<q.p.length){$('#qn').innerHTML='';return}
+  $('#qn').innerHTML=`<button class="btn" id="ck">✔️ تحقق من إجابتي</button>`;$('#ck').onclick=()=>{let all=true;
+   $$('[data-l]',el).forEach(b=>{const l=+b.dataset.l,ok=pairs[l].r===l;if(!ok){all=false;b.classList.add('wrong')}else b.classList.add('right')});
+   result(all,all?'':'الصحيح: '+q.p.map(p=>p[0]+' ← '+p[1]).join(' ، '))}}}
+function qSort(q,el){const items=shuffle(q.i.map((x,i)=>({t:x[0],b:x[1],i})));let place={},sel=null;
+ el.innerHTML=`<p class="hint">👆 اسحب كل بطاقة إلى مكانها، أو اضغط عليها ثم اضغط على المكان</p><div class="pool" id="pool"></div><div class="bins">${q.b.map((b,i)=>`<div class="bin" data-b="${i}"><h4>${esc(b)}</h4><div class="in"></div></div>`).join('')}</div>`;
+ const draw=()=>{const pool=$('#pool',el);pool.innerHTML='';$$('.bin .in',el).forEach(x=>x.innerHTML='');
+  items.forEach(it=>{const b=document.createElement('button');b.className='it'+(sel===it.i?' sel':'');b.textContent=it.t;b.dataset.i=it.i;b.draggable=true;
+   (place[it.i]==null?pool:$(`.bin[data-b="${place[it.i]}"] .in`,el)).appendChild(b)});
+  if(!pool.children.length)pool.innerHTML='<span style="color:#94a3b8;font-weight:700;margin:auto">✔️ وزّعت كل البطاقات</span>';
+  $$('.bin',el).forEach(x=>x.classList.toggle('can',sel!=null));
+  $('#qn').innerHTML=Object.keys(place).length===items.length?`<button class="btn" id="ck">✔️ تحقق من إجابتي</button>`:'';
+  const ck=$('#ck');if(ck)ck.onclick=()=>{let all=true;items.forEach(it=>{const ok=place[it.i]===it.b;if(!ok)all=false;const b=$(`.it[data-i="${it.i}"]`,el);b.classList.add(ok?'ok':'bad')});result(all,all?'':'البطاقات الحمراء في المكان الخطأ.')}};
+ el.addEventListener('click',e=>{if(QZ.answered)return;const it=e.target.closest('.it');if(it){sel=sel===+it.dataset.i?null:+it.dataset.i;sfx.tap();draw();return}
+  const bin=e.target.closest('.bin');if(bin&&sel!=null){place[sel]=+bin.dataset.b;sel=null;sfx.tap();draw();return}
+  if(e.target.closest('#pool')&&sel!=null){delete place[sel];sel=null;draw()}});
+ el.addEventListener('dragstart',e=>{const it=e.target.closest('.it');if(it){e.dataTransfer.setData('text',it.dataset.i);sel=null}});
+ el.addEventListener('dragover',e=>{const b=e.target.closest('.bin,#pool');if(b){e.preventDefault();b.classList.add('over')}});
+ el.addEventListener('dragleave',e=>{const b=e.target.closest('.bin,#pool');if(b)b.classList.remove('over')});
+ el.addEventListener('drop',e=>{if(QZ.answered)return;e.preventDefault();const i=+e.dataTransfer.getData('text');const b=e.target.closest('.bin');if(b)place[i]=+b.dataset.b;else delete place[i];sfx.tap();draw()});
+ draw()}
+function qOrder(q,el){let cur;do{cur=shuffle(q.s.map((t,i)=>({t,i})))}while(cur.every((x,j)=>x.i===j)&&q.s.length>1);
+ const draw=()=>{el.innerHTML=`<p class="hint">↕️ رتّب الخطوات باستخدام الأسهم ▲ ▼</p><div class="ord">${cur.map((x,j)=>`<div class="or" data-j="${j}"><span class="num">${j+1}</span><span class="tx">${esc(x.t)}</span><span class="mv"><button data-u="${j}" aria-label="أعلى" ${j===0?'disabled':''}>▲</button><button data-d="${j}" aria-label="أسفل" ${j===cur.length-1?'disabled':''}>▼</button></span></div>`).join('')}</div>`;
+  $('#qn').innerHTML=QZ.answered?$('#qn').innerHTML:`<button class="btn" id="ck">✔️ تحقق من الترتيب</button>`;
+  const ck=$('#ck');if(ck)ck.onclick=()=>{const all=cur.every((x,j)=>x.i===j);$$('.or',el).forEach((r,j)=>{r.classList.add(cur[j].i===j?'ok':'bad');$$('button',r).forEach(b=>b.disabled=true)});result(all,all?'':'الترتيب الصحيح: '+q.s.map((s,j)=>(j+1)+'. '+s).join(' ← '))}};
+ el.addEventListener('click',e=>{if(QZ.answered)return;const b=e.target.closest('button');if(!b)return;sfx.tap();
+  if(b.dataset.u!=null){const j=+b.dataset.u;[cur[j-1],cur[j]]=[cur[j],cur[j-1]]}else if(b.dataset.d!=null){const j=+b.dataset.d;[cur[j+1],cur[j]]=[cur[j],cur[j+1]]}draw()});
+ draw()}
+function finish(){const {g,uid,k,qs,score}=QZ;const pct=Math.round(score/qs.length*100);const pass=pct>=CONFIG.passPercent;
+ const stars=pct===100?3:pct>=90?2:pass?1:0;
+ const s=PR[key(g,uid)]||[{},{},{}];const old=s[k]||{};const firstPass=pass&&!old.pass;
+ s[k]={best:Math.max(old.best||0,pct),stars:Math.max(old.stars||0,stars),pass:old.pass||pass};PR[key(g,uid)]=s;savePR();
+ const all=s.every(x=>x&&x.pass);
+ if(pass){sfx.win();confetti()}else sfx.bad();
+ view(`<div class="qwrap"><div class="qcard res">
+  <div class="big" style="color:${pass?'#16a34a':'#dc2626'}">${pct}%</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+  <p class="msg">${pass?`أحسنت يا ${esc(ST.name.split(' ')[0])}! اجتزت مستوى «${LV[k].n}» 🎉`:`أجبت ${score} من ${qs.length}. تحتاج ${CONFIG.passPercent}% للاجتياز… لا بأس، حاول مرة أخرى! 💪`}</p>
+  ${firstPass?`<div class="badgeNew">${LV[k].md}</div><p class="msg" style="color:#9a3412">حصلت على ${LV[k].mn} – ${LV[k].n}!</p>`:''}
+  <p style="font-weight:700;color:#64748b">+${score*10} نقطة ⭐</p>
+  <div class="row">${all?`<a class="btn" href="#${g}/${uid}/cert">🎓 افتح شهادة الإنجاز</a>`:pass&&k<2?`<a class="btn pur" href="#${g}/${uid}/${k+1}">▶️ المستوى التالي: ${LV[k+1].n}</a>`:''}
+  <a class="btn alt" href="#${g}/${uid}/${k}">🔁 أعد المحاولة</a><a class="btn alt" href="#${g}/${uid}">↩ المستويات</a></div></div></div>`);
+ if(all&&firstPass)setTimeout(()=>{location.hash=`${g}/${uid}/cert`},2600);}
+/* ---------- certificate ---------- */
+function cert(g,uid){const G=BANK[g],U=unitOf(g,uid),s=lvState(g,uid);if(!U||!s.every(x=>x&&x.pass)){location.hash=`${g}/${uid}`;return}
+ if(!ST){askStudent(g,()=>cert(g,uid));return}
+ const pct=Math.round(s.reduce((a,x)=>a+x.best,0)/3);
+ const d=new Date();const date=d.toLocaleDateString('ar-OM',{year:'numeric',month:'long',day:'numeric'});
+ view(`<div class="sh"><a class="back" href="#${g}/${uid}">→ المستويات</a><h1>🎓 شهادة الإنجاز</h1></div>
+ <div class="celebrate"><div class="cup">🏆</div><h2>أحسنت يا بطل التقنية! لقد أتممت جميع المستويات بنجاح، واستحققت شهادة الإنجاز</h2><div style="font-size:40px">🥉🥈🥇</div></div>
+ <canvas id="certCanvas" width="1600" height="1131" aria-label="شهادة إنجاز باسم ${esc(ST.name)}"></canvas>
+ <div class="certbtns"><button class="btn" id="pdf">📄 تحميل PDF</button><button class="btn pur" id="png">🖼️ حفظ كصورة</button><button class="btn grn" id="prt">🖨️ طباعة</button></div>
+ <p style="text-align:center;font-weight:700;color:#64748b;margin-top:10px">الاسم خطأ؟ <button class="chip" id="chg">✏️ تعديل الاسم</button></p>`);
+ sfx.win();confetti(4000);
+ const data={name:ST.name,grade:G.name,unit:'الوحدة '+U.n+': '+U.name,pct:pct+'%',date,sem:ST.sem};
+ drawCert($('#certCanvas'),data);
+ const fname='شهادة-'+ST.name.replace(/\s+/g,'-');
+ $('#png').onclick=()=>{const a=document.createElement('a');a.download=fname+'.png';a.href=$('#certCanvas').toDataURL('image/png');a.click()};
+ $('#prt').onclick=()=>printCert();
+ $('#pdf').onclick=()=>makePDF(fname);
+ $('#chg').onclick=()=>askStudent(g,()=>cert(g,uid));
+}
+async function drawCert(c,D){const x=c.getContext('2d'),W=c.width,H=c.height;
+ try{await document.fonts.load('800 40px "Baloo Bhaijaan 2"');await document.fonts.load('700 40px "Tajawal"');await document.fonts.load('700 40px "Aref Ruqaa"')}catch(e){}
+ x.direction='rtl';x.textAlign='center';
+ // background
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#fff3e0');x.fillStyle=g;x.fillRect(0,0,W,H);
+ // corner waves
+ const wave=(y0,c1,c2,flip)=>{x.save();if(flip){x.translate(W,H);x.rotate(Math.PI)}let gg=x.createLinearGradient(0,0,W,0);gg.addColorStop(0,c1);gg.addColorStop(1,c2);x.fillStyle=gg;x.beginPath();x.moveTo(0,0);x.lineTo(W*.42,0);x.bezierCurveTo(W*.3,70,W*.15,40,0,y0);x.closePath();x.fill();x.restore()};
+ wave(190,'#7c3aed','#a855f7',false);wave(190,'#06b6d4','#22d3ee',true);
+ // borders
+ x.lineWidth=14;let bg=x.createLinearGradient(0,0,W,0);bg.addColorStop(0,'#f97316');bg.addColorStop(.5,'#fbbf24');bg.addColorStop(1,'#f97316');x.strokeStyle=bg;x.strokeRect(40,40,W-80,H-80);
+ x.lineWidth=3;x.strokeStyle='#fdba74';x.strokeRect(64,64,W-128,H-128);
+ // header
+ x.fillStyle='#9a3412';x.font='700 26px Tajawal, sans-serif';x.fillText('مبادرة نحو جيل ذكي · مدرسة رياض الشرقية للتعليم الأساسي (1–4)',W/2,118);
+ x.font='800 104px "Baloo Bhaijaan 2", Tajawal, sans-serif';let tg=x.createLinearGradient(0,170,0,280);tg.addColorStop(0,'#f97316');tg.addColorStop(1,'#c2410c');x.fillStyle=tg;x.fillText('شهادة إنجاز',W/2,262);
+ x.fillStyle='#7c3aed';x.font='800 42px "Baloo Bhaijaan 2", Tajawal, sans-serif';x.fillText('مبادرة «اختبر نفسك»',W/2,328);
+ // medals
+ x.font='64px serif';x.fillText('🥉',W/2+110,418);x.fillText('🥈',W/2,418);x.fillText('🥇',W/2-110,418);
+ x.fillStyle='#334155';x.font='700 34px Tajawal, sans-serif';x.fillText('تُمنح هذه الشهادة للطالب/الطالبة:',W/2,488);
+ // name
+ let fs=92;x.font=`700 ${fs}px "Aref Ruqaa", "Baloo Bhaijaan 2", serif`;while(x.measureText(D.name).width>W-360&&fs>50){fs-=4;x.font=`700 ${fs}px "Aref Ruqaa", "Baloo Bhaijaan 2", serif`}
+ x.fillStyle='#1e1b4b';x.fillText(D.name,W/2,590);
+ x.strokeStyle='#fbbf24';x.lineWidth=4;x.beginPath();x.moveTo(W/2-380,616);x.lineTo(W/2+380,616);x.stroke();
+ x.fillStyle='#334155';x.font='600 30px Tajawal, sans-serif';
+ x.fillText('تقديرًا لاجتيازه جميع مستويات مبادرة «اختبر نفسك» في مادة تقنية المعلومات،',W/2,676);
+ x.fillText('وإظهاره التميز والإبداع في المهارات الرقمية. مع تمنياتنا بدوام النجاح والتميز.',W/2,722);
+ // info boxes
+ const info=[['الصف',D.grade+' · الفصل '+D.sem],['الوحدة',D.unit],['نسبة الإنجاز',D.pct],['تاريخ الإنجاز',D.date]];
+ const bw=320,gap=26,tot=info.length*bw+(info.length-1)*gap;let bx=W/2+tot/2;
+ info.forEach(([k,v])=>{const x0=bx-bw;x.fillStyle='#ffffff';x.strokeStyle='#fed7aa';x.lineWidth=3;rr(x,x0,770,bw,104,22);x.fill();x.stroke();
+  x.fillStyle='#c2410c';x.font='800 24px Tajawal, sans-serif';x.fillText(k,x0+bw/2,808);
+  let f=30;x.font=`800 ${f}px Tajawal, sans-serif`;while(x.measureText(v).width>bw-24&&f>18){f-=2;x.font=`800 ${f}px Tajawal, sans-serif`}x.fillStyle='#1e1b4b';x.fillText(v,x0+bw/2,852);bx-=bw+gap});
+ // signatures
+ x.fillStyle='#1e1b4b';x.font='800 28px Tajawal, sans-serif';
+ x.fillText('تصميم: أ. بدرية بنت ناصر المشايخية',W*0.72,960);x.fillText('مديرة المدرسة: أ. منى الراسبية',W*0.28,960);
+ x.strokeStyle='#cbd5e1';x.lineWidth=2;[W*0.72,W*0.28].forEach(cx=>{x.beginPath();x.moveTo(cx-200,995);x.lineTo(cx+200,995);x.stroke()});
+ // seal
+ x.save();x.translate(W/2,985);let sg=x.createRadialGradient(0,0,10,0,0,78);sg.addColorStop(0,'#fde68a');sg.addColorStop(1,'#f59e0b');x.fillStyle=sg;x.beginPath();for(let i=0;i<32;i++){const r=i%2?70:82,a=i*Math.PI/16;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();
+ x.fillStyle='#fff';x.beginPath();x.arc(0,0,54,0,7);x.fill();x.fillStyle='#c2410c';x.font='800 22px Tajawal, sans-serif';x.fillText('بطل',0,-6);x.fillText('التقنية',0,24);x.restore();
+ 
+}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function printCert(){const url=$('#certCanvas').toDataURL('image/png');const w=window.open('','_blank');
+ if(!w){window.print();return}
+ w.document.write(`<!DOCTYPE html><html dir="rtl"><head><title>شهادة إنجاز</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0;height:100%}img{width:100%;height:100%;object-fit:contain;display:block}</style></head><body><img src="${url}" onload="setTimeout(()=>{print()},300)"></body></html>`);w.document.close()}
+function loadJsPDF(){return new Promise((res,rej)=>{if(window.jspdf)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>res();s.onerror=rej;document.head.appendChild(s)})}
+async function makePDF(fname){const b=$('#pdf');const t=b.textContent;b.textContent='⏳ جارٍ التجهيز…';b.disabled=true;
+ try{await loadJsPDF();const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});doc.addImage($('#certCanvas').toDataURL('image/jpeg',.95),'JPEG',0,0,297,210);doc.save(fname+'.pdf')}
+ catch(e){alert('تعذّر تحميل PDF الآن. سنفتح نافذة الطباعة، اختاري منها «حفظ بصيغة PDF».');printCert()}
+ b.textContent=t;b.disabled=false}
+/* ---------- library ---------- */
+function lib(tab){tab=tab||'g2';const G=BANK[tab],L=CONFIG.library[tab];document.title='المكتبة الرقمية – اختبر نفسك';
+ const item=(ic,t,d,url)=>`<div class="lib"><i>${ic}</i><h3>${t}</h3><p>${d}</p>${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">📖 تصفّح وتحميل</a>`:`<div class="soon">⏳ سيُضاف الرابط قريبًا</div>`}</div>`;
+ view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>📚 المكتبة الرقمية</h1></div>
+ <div class="tabs" role="tablist"><button class="tab ${tab==='g2'?'on':''}" data-t="g2" role="tab">الصف الثاني</button><button class="tab ${tab==='g4'?'on':''}" data-t="g4" role="tab">الصف الرابع</button></div>
+ <div class="libgrid">${item('📕','الكتاب المدرسي','كتاب الطالب «عالمي الرقمي» – '+G.name,L.book)}${item('📗','الدليل الإرشادي للطالب','دليل يساعدك على التعلم الذاتي خطوة بخطوة',L.guide)}
+ <div class="lib"><i>🎮</i><h3>الدروس التفاعلية</h3><p>دروس ${G.name} بمراحلها الثلاث عشرة وأنشطتها</p><a class="btn pur" href="${CONFIG.lessonsSite[tab]}">🚀 افتح الدروس</a></div></div>
+ <h2 style="margin:4px 0 10px">📝 ملخصات الدروس</h2>
+ ${G.units.map(u=>`<details class="sumu"><summary>${u.ico} الوحدة ${u.n}: ${u.name}</summary>${u.sum.map(([t,pts])=>`<h4>${t}</h4><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}<p style="margin:12px 0 0"><a class="btn" href="#${tab}/${u.id}">⭐ اختبر نفسك في هذه الوحدة</a></p></details>`).join('')}`);
+ $$('.tab').forEach(b=>b.onclick=()=>{location.hash='lib/'+b.dataset.t});}
+/* ---------- contact ---------- */
+function contact(tab){tab=tab||'st';document.title='نافذة التواصل – اختبر نفسك';
+ const T={st:{ic:'🧒',t:'نافذة الطالب',d:'هل عندك سؤال أو فكرة؟ معلمتك تسعد بسماعك!',li:['إرسال استفسار عن درس أو سؤال','طلب المساعدة في مستوى صعب','مشاركة مقترح أو فكرة جديدة'],url:CONFIG.forms.student},
+          pa:{ic:'👨‍👩‍👧',t:'نافذة ولي الأمر',d:'نرحب بتواصلكم ومتابعتكم لتعلم أبنائكم.',li:['التواصل مع معلمة تقنية المعلومات','الاستفسار عن تعلم الأبناء وتقدمهم','إرسال الملاحظات والمقترحات'],url:CONFIG.forms.parent}}[tab];
+ view(`<div class="sh"><a class="back" href="#">→ رجوع</a><h1>💬 نافذة التواصل</h1></div>
+ <div class="tabs" role="tablist"><button class="tab ${tab==='st'?'on':''}" data-t="st" role="tab">🧒 الطالب</button><button class="tab ${tab==='pa'?'on':''}" data-t="pa" role="tab">👨‍👩‍👧 ولي الأمر</button></div>
+ <div class="ct"><div style="font-size:54px;line-height:1.3">${T.ic}</div><h2>${T.t}</h2><p style="font-weight:700;color:#475569;margin:0">${T.d}</p><ul>${T.li.map(l=>`<li>${l}</li>`).join('')}</ul>
+ ${T.url?`<a class="btn" href="${esc(T.url)}" target="_blank" rel="noopener" style="width:100%">✉️ افتح النموذج وأرسل رسالتك</a>`:`<div class="soon">⏳ سيتم تفعيل نموذج التواصل قريبًا</div>`}
+ <p style="font-weight:700;color:#64748b;margin:12px 0 0;font-size:14px">معلمة المادة: أ. بدرية بنت ناصر المشايخية</p></div>`);
+ $$('.tab').forEach(b=>b.onclick=()=>{location.hash='contact/'+b.dataset.t});}
+/* ---------- router ---------- */
+function route(){const h=decodeURIComponent(location.hash.slice(1));const p=h.split('/');
+ $$('.modal').forEach(m=>{if(ST)m.remove()});
+ if(!h)return home();
+ if(p[0]==='lib')return lib(p[1]);
+ if(p[0]==='contact')return contact(p[1]);
+ if(BANK[p[0]]){if(!p[1])return grade(p[0]);if(p[2]==='cert')return cert(p[0],p[1]);if(p[2]!=null)return startQuiz(p[0],p[1],+p[2]);return unit(p[0],p[1])}
+ home()}
+addEventListener('hashchange',route);
+$('#pts').textContent='⭐ '+PTS;setSnd();route();
+</script>
+</body>
+</html>
