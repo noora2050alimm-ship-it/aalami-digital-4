@@ -29,7 +29,7 @@ a{color:inherit}.hide{display:none!important}
 /* ---------- hub ---------- */
 .hubtop{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:20}
 .hubtop .in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
-.hubtop b{font-family:"Baloo Bhaijaan 2";font-size:22px;margin-inline-end:auto}
+.hubtop b{font-family:"Baloo Bhaijaan 2";font-size:clamp(16px,4.4vw,22px);margin-inline-end:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero{max-width:1180px;margin:22px auto 0;padding:0 18px}
 .hero .box{background:#fff;border:2px solid var(--mint);border-radius:28px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;box-shadow:0 10px 30px #0f8f8014}
 @media(max-width:760px){.hero .box{grid-template-columns:1fr}}
@@ -386,6 +386,38 @@ kbd{background:#fff;border:2px solid #cbd5e1;border-bottom-width:4px;border-radi
 .cert .ce{font-size:60px;line-height:1}.cert h2{font-size:34px;color:#7c3aed}.cert p{margin:0;font-weight:700}.cert b{font-size:28px;font-family:"Baloo Bhaijaan 2";color:var(--ac);border-bottom:2px dashed #d4a017;padding:0 20px}
 .cert .cs{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:10px;font-size:13px;font-weight:800;color:var(--mute);flex-wrap:wrap}
 </style>
+<style>
+.hero2b{background:linear-gradient(135deg,#0b6f66 0%,#0f8f80 55%,#14a597 100%);color:#fff;overflow:hidden;position:relative}
+.hero2b::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.hero2b .in{max-width:1180px;margin:auto;padding:30px 18px 80px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;position:relative;z-index:1}
+.hero2b .chip{display:inline-block;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.hero2b h1{font-size:clamp(44px,8vw,72px);color:#fff;margin:10px 0 4px;text-shadow:0 4px 14px #0003}
+.hero2b p{margin:0 0 12px;font-size:18px;opacity:.95;max-width:30em}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{background:#ffffff1f;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.by2{margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;box-shadow:0 8px 20px #0003}
+.by2 b{color:#6d28d9;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;max-width:460px}
+.stats div{background:#ffffff1f;border:1px solid #ffffff33;border-radius:18px;padding:8px;text-align:center;display:grid}
+.stats b{font-family:"Baloo Bhaijaan 2";font-size:30px;line-height:1.1;color:#fde68a}.stats span{font-size:13px;font-weight:700}
+.hb{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.hb .big{text-decoration:none;display:inline-flex;align-items:center}
+.hw{background:var(--sun);color:#92400e;border:2px solid var(--sunb);border-radius:999px;padding:8px 20px;font-weight:800}
+.fan{position:relative;height:360px}
+.fan img{position:absolute;top:20px;width:46%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:22px;border:5px solid #fff;box-shadow:0 16px 34px #0005}
+.fan img:nth-child(1){right:0;transform:rotate(6deg)}.fan img:nth-child(2){right:27%;top:0;z-index:2}.fan img:nth-child(3){right:54%;transform:rotate(-6deg)}
+@media(max-width:760px){.hero2b .in{grid-template-columns:1fr;text-align:center;justify-items:center;padding-bottom:70px}.hero2b p{margin-inline:auto}.tags,.hb{justify-content:center}.stats{margin-inline:auto;width:100%}.fan{height:230px;width:100%;max-width:380px}}
+.ujump{max-width:1180px;margin:-30px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:2}
+.ujump a{background:#fff;border:2px solid var(--mint);border-radius:18px;padding:10px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:8px;justify-content:center;box-shadow:0 8px 20px #0f8f8014;font-size:15px}
+.ujump a b{background:var(--ac);color:#fff;border-radius:10px;width:30px;height:30px;display:grid;place-items:center;flex:none}
+@media(max-width:560px){.ujump a{flex-direction:column;gap:2px;font-size:13px;padding:8px 4px}}
+.units section{scroll-margin-top:76px}
+.hfoot{background:#1b2540;color:#e2e8f0;margin-top:10px}
+.hfoot .in{max-width:1180px;margin:auto;padding:22px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hfoot .fs{font-size:36px}.hfoot b{color:#fff}.hfoot span{display:block;font-size:14px}
+.hfoot .fl{margin-inline-start:auto;display:grid;gap:2px;text-align:end}
+.hfoot .fl b{color:#fde68a}
+@media(max-width:600px){.hfoot .in{justify-content:center;text-align:center}.hfoot .fl{margin:0;text-align:center}}
+</style>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -606,16 +638,22 @@ function guide(d){const x=$('#drawers');x.innerHTML=`<div class="dr"><div class=
 
 /* ---------- hub ---------- */
 function hub(){document.title='عالمي الرقمي – الصف الرابع';
- $('#app').innerHTML=`<header class="hubtop"><div class="in"><b>💻 موقع تقنية المعلومات — الصف الرابع</b><button class="rwd" id="rb">⭐ لوحة التعزيز</button></div></header>
- <section class="hero"><div class="box"><div><span class="pill">الفصل الدراسي الأول</span><h1 style="margin-top:10px">عالمي <span>الرقمي</span></h1><p>دروس تفاعلية لمنهج تقنية المعلومات للصف الرابع: نتعلّم، نجرّب، ونتنافس في مجموعات لنصبح أبطال التقنية.</p>
- <div class="pills"><span class="pill">👩🏻‍🏫 إعداد: ${BY}</span><span class="pill y">مديرة المدرسة: أ. منى الراسبية</span><span class="pill g">مدرسة رياض الشرقية للصفوف 1-4</span></div></div>
- <div class="mosaic">${UNITS.map(u=>`<img src="${u.cover}" alt="غلاف الوحدة ${u.n}: ${u.name}">`).join('')}</div></div></section>
- <div class="units">${UNITS.map(u=>`<section class="${u.t}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length} دروس</small></div><div class="grid">${u.lessons.map(l=>{
+ $('#app').innerHTML=`<header class="hubtop"><div class="in"><b>💻 تقنية المعلومات · الصف الرابع</b><button class="rwd" id="rb">⭐ لوحة التعزيز</button></div></header>
+ <section class="hero2b"><div class="in">
+ <div class="ht"><span class="chip">🏫 مدرسة رياض الشرقية للصفوف 1-4 · جنوب الشرقية</span>
+  <h1>عالمي الرقمي</h1><p>دروس تفاعلية لمنهج تقنية المعلومات: نتعلّم، نجرّب، ونتنافس في مجموعات لنصبح أبطال التقنية.</p>
+  <div class="tags"><span>📘 الصف الرابع</span><span>🗓️ الفصل الدراسي الأول</span></div>
+  <div class="by2">👩🏻‍🏫 إعداد: <b>${BY}</b></div>
+  <div class="stats"><div><b>3</b><span>وحدات</span></div><div><b>11</b><span>درسًا</span></div><div><b>6</b><span>دروس تفاعلية جديدة</span></div></div>
+  <div class="hb"><a class="big g" href="#u1" id="sl">🚀 ابدأ التعلّم</a><button class="hw" id="rb2">⭐ لوحة التعزيز</button></div></div>
+ <div class="fan">${UNITS.map(u=>`<img src="${u.cover}" alt="غلاف الوحدة ${u.n}: ${u.name}">`).join('')}</div></div></section>
+ <nav class="ujump">${UNITS.map(u=>`<a class="${u.t}" href="#u${u.n}" data-u="${u.n}"><b>${u.n}</b>${u.name}</a>`).join('')}</nav>
+ <div class="units">${UNITS.map(u=>`<section class="${u.t}" id="unit${u.n}"><div class="uh"><span class="n">الوحدة ${u.n}</span><h2>${u.name}</h2><small>${u.lessons.length} دروس</small></div><div class="grid">${u.lessons.map(l=>{
   const im=`<div class="im" style="background-image:url(${u.cover})"><span>الدرس ${l.n}</span>${l.id?'<em class="new">جديد ✨</em>':''}</div>`;
   if(l.id)return `<a class="lc" href="#${l.id}">${im}<div class="tx"><h3>${l.t}</h3><p>${L[l.id].goals.length} أهداف · ${L[l.id].stations.length} محطات · سباق وتحدٍّ</p><span class="go">🚀 ابدأ الدرس</span></div></a>`;
   return `<div class="lc">${im}<div class="tx"><h3>${l.t}</h3><p>${l.d}</p><div class="links">${l.links.length?l.links.map(k=>`<a class="go" href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join(''):'<span class="go alt">يُنفَّذ في الحصة</span>'}</div></div></div>`}).join('')}</div></section>`).join('')}</div>
- <p class="credit">إعداد: ${BY} · مديرة المدرسة: أ. منى الراسبية · مدرسة رياض الشرقية للصفوف 1-4 – جنوب الشرقية</p>`;
- $$('.lc em').forEach(e=>e.style.fontStyle='normal');$('#rb').onclick=board;scrollTo(0,0)}
+ <footer class="hfoot"><div class="in"><div class="fs">🏫</div><div><b>مدرسة رياض الشرقية للصفوف 1-4</b><span>محافظة جنوب الشرقية</span></div><div class="fl"><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span><span>إعداد وتصميم: <b>${BY}</b></span></div></div></footer>`;
+ $$('.lc em').forEach(e=>e.style.fontStyle='normal');$('#rb').onclick=board;$('#rb2').onclick=board;$$('.ujump a,#sl').forEach(a=>a.onclick=e=>{e.preventDefault();const n=a.dataset.u||1;$('#unit'+n).scrollIntoView({behavior:'smooth'})});scrollTo(0,0)}
 
 /* ---------- lesson ---------- */
 let D,K,sec=0;
@@ -634,7 +672,7 @@ function go(i){if(i<0||i>12)return;sec=i;$$('#nav button').forEach((b,j)=>b.clas
 const R=[],I=[];
 /* 0 cover */
 R[0]=()=>{const u=UNITS[D.u-1];return `<div class="cover"><div class="frame"><img src="${u.cover}" alt=""><div class="ttl"><span class="num">الدرس ${D.n}</span><h1>${D.title}</h1></div></div>
- <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مديرة المدرسة: أ. منى الراسبية</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span></div>
+ <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span><span class="s">مديرة المدرسة: أ. منى الراسبية</span></div>
  <button class="big g" id="st">🚀 ابدأ رحلة التعلم</button><a class="ghost" href="#" style="text-decoration:none;display:inline-flex;align-items:center">↩ العودة إلى كل الدروس</a></div>`};
 I[0]=m=>$('#st',m).onclick=()=>go(1);
 /* 1 prior: memory game */
