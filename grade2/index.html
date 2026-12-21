@@ -792,7 +792,7 @@ function go(i){if(i<0||i>12)return;sec=i;$$('#nav button').forEach((b,j)=>b.clas
 const R=[],I=[];
 /* 0 cover */
 R[0]=()=>{const u=UNITS[D.u-1];return `<div class="cover"><div class="frame"><img src="${u.cover}" alt=""><div class="ttl"><span class="num">الدرس ${D.n}</span><h1>${D.title}</h1></div></div>
- <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span><span class="s">مديرة المدرسة: أ. منى الراسبية</span></div>
+ <div class="who"><span>👩🏻‍🏫 ${BY}</span><span class="s">الوحدة ${D.u}: ${u.name}</span><span class="s">مدرسة رياض الشرقية للصفوف 1-4</span></div>
  <button class="big g" id="st">🚀 ابدأ رحلة التعلم</button><a class="ghost" href="#" style="text-decoration:none;display:inline-flex;align-items:center">↩ العودة إلى كل الدروس</a></div>`};
 I[0]=m=>$('#st',m).onclick=()=>go(1);
 /* 1 prior: memory game */
