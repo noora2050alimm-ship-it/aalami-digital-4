@@ -3,146 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نحو جيل ذكي – تقنية المعلومات</title>
-<meta name="description" content="مبادرة نحو جيل ذكي: دروس تفاعلية لمنهج تقنية المعلومات للصفين الثاني والرابع – مدرسة رياض الشرقية للصفوف 1-4">
+<title>مبادرة نحو جيل ذكي – تقنية المعلومات</title>
+<meta name="description" content="مبادرة نحو جيل ذكي: نتعلم اليوم… لنبدع في المستقبل. دروس تفاعلية لتقنية المعلومات للصفين الثاني والرابع – مدرسة رياض الشرقية للتعليم الأساسي (1-4)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#0f172a;--mute:#64748b;--g2:#2563eb;--g4:#0f8f80;--gold:#f6c343}
-body{margin:0;font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);background:#f4f7fb;min-height:100vh}
-h1,h2,h3,.bb{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif}
-a{color:inherit}
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,#3b82f6 0%,#1e3a8a 45%,#0b1638 100%);color:#fff;padding:26px 18px 90px;text-align:center}
-.hero:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-60px;height:120px;background:#f4f7fb;border-radius:50% 50% 0 0}
-.dots i{position:absolute;border-radius:50%;opacity:.35;animation:fl 7s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-14px)}}
-.school{display:inline-flex;align-items:center;gap:8px;background:#ffffff1c;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
-.logo{width:96px;height:96px;margin:18px auto 6px;border-radius:28px;background:linear-gradient(135deg,#fff,#dbeafe);display:grid;place-items:center;font-size:52px;box-shadow:0 18px 40px #0006;transform:rotate(-6deg)}
-.hero h1{font-size:clamp(40px,9vw,72px);margin:6px 0 0;line-height:1.2;text-shadow:0 6px 24px #0007}
-.hero h1 span{background:linear-gradient(90deg,#fde68a,#f6c343,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{font-size:clamp(16px,3.8vw,20px);opacity:.92;margin:6px auto 16px;max-width:560px;line-height:1.7}
-.credit{position:relative;z-index:2;display:inline-flex;flex-direction:column;gap:4px;background:#fff;color:var(--ink);border-radius:20px;padding:10px 22px;box-shadow:0 12px 30px #0004;font-weight:700;font-size:15px}
-.credit b{color:#6d28d9;font-weight:800}
-.credit small{color:var(--mute);font-weight:700;font-size:14px}
-.credit small b{color:#334155}
-main{max-width:1000px;margin:-40px auto 0;padding:0 16px 40px;position:relative;z-index:3}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;padding:8px;border-radius:24px;box-shadow:0 14px 34px #0f172a1a;margin-bottom:18px}
-.tab{border:0;cursor:pointer;border-radius:18px;padding:14px 8px;font:800 19px "Baloo Bhaijaan 2","Tajawal",sans-serif;background:transparent;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
-.tab .n{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#eef2f7;font-size:18px}
-.tab[aria-selected=true]{color:#fff;box-shadow:0 10px 22px #0003}
-.tab.g2[aria-selected=true]{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
-.tab.g4[aria-selected=true]{background:linear-gradient(135deg,#14b8a6,#0f766e)}
-.tab[aria-selected=true] .n{background:#ffffff33}
-.panel{display:none;background:#fff;border-radius:28px;box-shadow:0 18px 44px #0f172a1a;overflow:hidden;animation:in .35s}
-.panel.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}
-.pv{--ac:var(--g2);display:grid;grid-template-columns:1.05fr 1fr}
-.pv.g4{--ac:var(--g4)}
-.pics{position:relative;min-height:300px;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 85%,#000),var(--ac));display:grid;place-items:center;overflow:hidden}
-.pics img{position:absolute;width:44%;max-width:200px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:5px solid #fff;box-shadow:0 16px 30px #0005}
-.pics img:nth-of-type(1){transform:translateX(-58%) rotate(-10deg) scale(.9)}
-.pics img:nth-of-type(2){transform:translateX(58%) rotate(10deg) scale(.9)}
-.pics img:nth-of-type(3){z-index:2;transform:translateY(-4px)}
-.pics .badge{position:absolute;top:14px;right:14px;z-index:3;background:var(--gold);color:#3b2600;font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px;box-shadow:0 6px 14px #0003}
-.info{padding:24px 22px}
-.info h2{margin:0;font-size:32px;color:var(--ac)}
-.info p.d{color:#334155;line-height:1.8;font-size:17px;margin:6px 0 14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.stats div{background:color-mix(in srgb,var(--ac) 9%,#fff);border-radius:16px;padding:10px 4px;text-align:center}
-.stats b{display:block;font:800 28px "Baloo Bhaijaan 2",sans-serif;color:var(--ac);line-height:1.1}
-.stats span{font-size:13px;font-weight:700;color:#475569}
-.units{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
-.units li{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:9px 12px;font-weight:700}
-.units li i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:800;flex:none}
-.units li small{margin-inline-start:auto;color:var(--mute);font-weight:700;font-size:13px;white-space:nowrap}
-.go{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:var(--ac);color:#fff;border-radius:18px;padding:16px;font:800 21px "Baloo Bhaijaan 2","Tajawal",sans-serif;box-shadow:0 12px 26px color-mix(in srgb,var(--ac) 45%,transparent);transition:.2s}
-.go:hover{transform:translateY(-2px)}
-.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
-.feat div{background:#fff;border-radius:20px;padding:16px 10px;text-align:center;box-shadow:0 8px 22px #0f172a12;font-weight:700;font-size:14px;color:#334155;line-height:1.5}
-.feat div span{display:block;font-size:30px;margin-bottom:4px}
-.feat div b{display:block;font-size:16px;color:var(--ink)}
-footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:22px 16px;font-size:14px;line-height:1.9}
-footer b{color:var(--gold)}
-@media(max-width:760px){.pv{grid-template-columns:1fr}.pics{min-height:250px}.feat{grid-template-columns:1fr 1fr}.info{padding:20px 16px}.info h2{font-size:28px}}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;color:#1e1b4b;min-height:100vh;
+ background:radial-gradient(80% 60% at 100% 0%,#c7f0ff 0%,transparent 60%),radial-gradient(80% 60% at 0% 100%,#e9d5ff 0%,transparent 60%),#f3f6fd;
+ display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding:18px 14px 10px;flex:1}
+.stage{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px #4c1d9533,0 4px 14px #0f172a1a;background:#fff;animation:up .6s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(16px) scale(.99)}}
+.stage img{display:block;width:100%;height:auto}
+.hot{position:absolute;display:block;border-radius:5% / 9%;outline:none;transition:transform .2s,box-shadow .2s}
+.hot:hover,.hot:focus-visible{transform:translateY(-3px) scale(1.015);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--c),0 18px 40px #0003}
+.hot:active{transform:scale(.98)}
+.hot.g4{--c:#9333ea;left:18.3%;top:52.8%;width:30.4%;height:27.4%}
+.hot.g2{--c:#06b6d4;left:51%;top:52.8%;width:30.4%;height:27.4%}
+.hot span{position:absolute;inset:0;border-radius:inherit;animation:pulse 2.6s ease-in-out infinite}
+.hot.g2 span{animation-delay:1.3s}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent)}}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px auto 0;max-width:760px}
+.btn{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;border-radius:22px;padding:14px 16px;font:800 20px "Baloo Bhaijaan 2","Tajawal",sans-serif;box-shadow:0 12px 26px #0002;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn i{font-style:normal;width:46px;height:46px;border-radius:14px;background:#ffffff33;display:grid;place-items:center;font-size:24px;flex:none}
+.btn small{display:block;font:700 13px "Tajawal",sans-serif;opacity:.92}
+.btn b{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-size:18px}
+.btn.g2{--c:#0891b2;background:linear-gradient(135deg,#22d3ee,#0891b2)}
+.btn.g4{--c:#7e22ce;background:linear-gradient(135deg,#a855f7,#7e22ce)}
+.hint{text-align:center;color:#6b7280;font-weight:700;font-size:14px;margin:12px 0 0}
+footer{text-align:center;padding:16px 12px 22px;color:#4c1d95;font-weight:700;font-size:14px;line-height:1.9}
+footer span{display:inline-block;background:#fff;border-radius:999px;padding:6px 16px;box-shadow:0 6px 16px #4c1d951a;margin:3px}
+@media(min-width:901px){.btns{display:none}}@media(max-width:700px){.wrap{padding:10px 8px}.stage{border-radius:16px}.btns{grid-template-columns:1fr}.btn{font-size:19px}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="dots"><i style="width:90px;height:90px;background:#60a5fa;top:10%;left:6%"></i><i style="width:46px;height:46px;background:#f6c343;top:60%;left:14%;animation-delay:1s"></i><i style="width:60px;height:60px;background:#34d399;top:18%;right:8%;animation-delay:2s"></i><i style="width:30px;height:30px;background:#f472b6;top:58%;right:16%;animation-delay:3s"></i></div>
-  <div class="school">🏫 مدرسة رياض الشرقية للصفوف 1-4 · جنوب الشرقية</div>
-  <div class="logo">🤖</div>
-  <h1>نحو <span>جيل ذكي</span></h1>
-  <p class="tag">دروس تفاعلية لمنهج تقنية المعلومات «عالمي الرقمي»: نتعلّم، نجرّب، ونبدع لنصنع جيلًا رقميًا واعيًا.</p>
-  <div class="credit">
-    <span>👩🏻‍🏫 تصميم: <b>أ. بدرية المشايخية</b></span>
-    <small>مديرة المدرسة: <b>أ. منى الراسبية</b></small>
+<div class="wrap">
+  <div class="stage">
+    <picture>
+      <source media="(max-width:900px)" srcset="cover-s.jpg">
+      <img src="cover.jpg" width="1672" height="941" alt="مبادرة نحو جيل ذكي – نتعلم اليوم… لنبدع في المستقبل">
+    </picture>
+    <a class="hot g2" href="../grade2/" aria-label="دروس الصف الثاني"><span></span></a>
+    <a class="hot g4" href="../" aria-label="دروس الصف الرابع"><span></span></a>
   </div>
-</header>
-
-<main>
-  <div class="tabs" role="tablist" aria-label="اختر الصف">
-    <button class="tab g2" role="tab" id="t2" aria-controls="p2" aria-selected="true"><span class="n">2</span> الصف الثاني</button>
-    <button class="tab g4" role="tab" id="t4" aria-controls="p4" aria-selected="false"><span class="n">4</span> الصف الرابع</button>
+  <div class="btns">
+    <a class="btn g2" href="../grade2/"><i>▶️</i><span>دروس الصف الثاني<small>3 وحدات · 16 درسًا</small></span><b>«</b></a>
+    <a class="btn g4" href="../"><i>📊</i><span>دروس الصف الرابع<small>3 وحدات · 11 درسًا</small></span><b>«</b></a>
   </div>
-
-  <section class="panel on" id="p2" role="tabpanel" aria-labelledby="t2">
-    <div class="pv g2">
-      <div class="pics"><span class="badge">✨ 15 درسًا تفاعليًا</span>
-        <img src="../grade2/img/cover-u1.jpg" alt=""><img src="../grade2/img/cover-u3.jpg" alt=""><img src="../grade2/img/cover-u2.jpg" alt="">
-      </div>
-      <div class="info">
-        <h2>الصف الثاني</h2>
-        <p class="d">نتعرّف على أجزاء الحاسوب، ونصمّم أشكالًا ثلاثية الأبعاد، ونكتب وننسّق نصوصنا الأولى.</p>
-        <div class="stats"><div><b>3</b><span>وحدات</span></div><div><b>16</b><span>درسًا</span></div><div><b>13</b><span>مرحلة لكل درس</span></div></div>
-        <ul class="units">
-          <li><i>1</i>حاسوبي<small>درسان</small></li>
-          <li><i>2</i>هيا نصمم<small>6 دروس</small></li>
-          <li><i>3</i>هيا نكتب<small>8 دروس</small></li>
-        </ul>
-        <a class="go" href="../grade2/">🚀 ادخل دروس الصف الثاني</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
-    <div class="pv g4">
-      <div class="pics"><span class="badge">✨ 11 درسًا</span>
-        <img src="../img/cover-u1.jpg" alt=""><img src="../img/cover-u3.jpg" alt=""><img src="../img/cover-u2.jpg" alt="">
-      </div>
-      <div class="info">
-        <h2>الصف الرابع</h2>
-        <p class="d">نتعامل مع الوسائط المتعددة ونصنع الفيديو، ونعرض أفكارنا بعروض تقديمية، ونتواصل بالبريد الإلكتروني بأمان.</p>
-        <div class="stats"><div><b>3</b><span>وحدات</span></div><div><b>11</b><span>درسًا</span></div><div><b>13</b><span>مرحلة لكل درس</span></div></div>
-        <ul class="units">
-          <li><i>1</i>حاسوبي<small>5 دروس</small></li>
-          <li><i>2</i>لنعرض أفكارنا<small>4 دروس</small></li>
-          <li><i>3</i>عالمي المتصل<small>درسان</small></li>
-        </ul>
-        <a class="go" href="../">🚀 ادخل دروس الصف الرابع</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="feat">
-    <div><span>🎨</span><b>تعلّم بالتمايز</b>ثلاثة مستويات تناسب كل طالب</div>
-    <div><span>🤝</span><b>فردي وتعاوني</b>مهام وأدوار للمجموعات</div>
-    <div><span>🇴🇲</span><b>قيم ومواطنة</b>قيمة وهوية في كل درس</div>
-    <div><span>🧠</span><b>تحدي العباقرة</b>تعلّم ذاتي وشهادة</div>
-  </div>
-</main>
-
+  <p class="hint">👆 اضغط على بطاقة الصف للدخول إلى الدروس</p>
+</div>
 <footer>
-  🏫 مدرسة رياض الشرقية للصفوف 1-4 – محافظة جنوب الشرقية<br>
-  تصميم: <b>أ. بدرية المشايخية</b> · مديرة المدرسة: <b>أ. منى الراسبية</b>
+  <span>🏫 مدرسة رياض الشرقية للتعليم الأساسي (1-4) – جنوب الشرقية</span><br>
+  <span>تصميم: أ. بدرية بنت ناصر المشايخية</span> <span>مديرة المدرسة: أ. منى الراسبية</span>
 </footer>
-
-<script>
-const tabs=[...document.querySelectorAll('.tab')];
-function sel(t,push){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on)});
- try{if(push)history.replaceState(null,'',t.id==='t4'?'#g4':'#g2')}catch(e){}}
-tabs.forEach(t=>t.onclick=()=>sel(t,1));
-if(location.hash==='#g4')sel(document.getElementById('t4'));
-</script>
 </body>
 </html>
