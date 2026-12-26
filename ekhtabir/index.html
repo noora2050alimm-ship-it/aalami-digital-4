@@ -53,6 +53,7 @@ main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .how b{display:block;font-size:30px;line-height:1.3}
 .credit{margin-top:18px;text-align:center;font-weight:800;color:#4c1d95;line-height:2.1}
 .credit span{display:inline-block;background:#fff;border-radius:999px;padding:4px 16px;margin:3px;box-shadow:0 6px 16px #4c1d9512}
+.slg{background:#fff;border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 22px #0000000d;text-align:center}.slg img{width:min(560px,100%);height:auto}
 /* section header */
 .sh{display:flex;align-items:center;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
 .sh h1{margin:0;font-size:clamp(26px,4vw,36px)}
@@ -495,7 +496,7 @@ function askStudent(g,done){
 const app=$('#app');
 function view(h){app.innerHTML=h;scrollTo({top:0,behavior:'instant'});}
 function home(){document.title='اختبر نفسك – مبادرة نحو جيل ذكي';
- view(`<section class="hero"><div class="k"><img src="../jeel/girl.jpg" alt=""></div><div class="c"><span class="tagini">مبادرة نحو جيل ذكي</span><h1>اختبر نفسك</h1><p class="slogan">اختبر مهاراتك… <span>طوّر قدراتك…</span> وارتقِ بتميزك</p></div><div class="k"><img src="../jeel/boy.jpg" alt=""></div></section>
+ view(`<div class="slg"><img src="../jeel/logo.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)"></div><section class="hero"><div class="k"><img src="../jeel/girl.jpg" alt=""></div><div class="c"><span class="tagini">مبادرة نحو جيل ذكي</span><h1>اختبر نفسك</h1><p class="slogan">اختبر مهاراتك… <span>طوّر قدراتك…</span> وارتقِ بتميزك</p></div><div class="k"><img src="../jeel/boy.jpg" alt=""></div></section>
  <div class="gates">
   <a class="gate g2" href="#g2"><span class="n">2</span><div><h2>بوابة الصف الثاني</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
   <a class="gate g4" href="#g4"><span class="n">4</span><div><h2>بوابة الصف الرابع</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
@@ -634,8 +635,8 @@ async function drawCert(c,D){const x=c.getContext('2d'),W=c.width,H=c.height;
  x.lineWidth=14;let bg=x.createLinearGradient(0,0,W,0);bg.addColorStop(0,'#f97316');bg.addColorStop(.5,'#fbbf24');bg.addColorStop(1,'#f97316');x.strokeStyle=bg;x.strokeRect(40,40,W-80,H-80);
  x.lineWidth=3;x.strokeStyle='#fdba74';x.strokeRect(64,64,W-128,H-128);
  // header
- x.fillStyle='#9a3412';x.font='700 26px Tajawal, sans-serif';x.fillText('مبادرة نحو جيل ذكي · مدرسة رياض الشرقية للتعليم الأساسي (1–4)',W/2,118);
- x.font='800 104px "Baloo Bhaijaan 2", Tajawal, sans-serif';let tg=x.createLinearGradient(0,170,0,280);tg.addColorStop(0,'#f97316');tg.addColorStop(1,'#c2410c');x.fillStyle=tg;x.fillText('شهادة إنجاز',W/2,262);
+ await new Promise(r=>{const im=new Image();im.onload=()=>{const w=560,h=im.height*w/im.width;x.drawImage(im,W/2-w/2,78,w,h);r()};im.onerror=r;im.src='../jeel/logo.png'});
+ x.font='800 104px "Baloo Bhaijaan 2", Tajawal, sans-serif';let tg=x.createLinearGradient(0,170,0,280);tg.addColorStop(0,'#f97316');tg.addColorStop(1,'#c2410c');x.fillStyle=tg;x.fillText('شهادة إنجاز',W/2,272);
  x.fillStyle='#7c3aed';x.font='800 42px "Baloo Bhaijaan 2", Tajawal, sans-serif';x.fillText('مبادرة «اختبر نفسك»',W/2,328);
  // medals
  x.font='64px serif';x.fillText('🥉',W/2+110,418);x.fillText('🥈',W/2,418);x.fillText('🥇',W/2-110,418);
