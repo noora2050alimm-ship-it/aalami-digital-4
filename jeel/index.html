@@ -3,130 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مبادرة نحو جيل ذكي – تقنية المعلومات</title>
-<meta name="description" content="مبادرة نحو جيل ذكي: نتعلم اليوم… لنبدع في المستقبل. دروس تفاعلية لتقنية المعلومات للصفين الثاني والرابع.">
+<title>مبادرة نحو جيل ذكي | مدرسة رياض الشرقية للصفوف (1-4)</title>
+<meta name="description" content="مبادرة نحو جيل ذكي – منصة تعليمية رقمية لمادة تقنية المعلومات للصفين الثاني والرابع، مدرسة رياض الشرقية للصفوف (1-4)، محافظة جنوب الشرقية.">
+<meta name="theme-color" content="#0b2f5e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box}
+:root{--navy:#0b2f5e;--navy2:#14558f;--pur:#6d28d9;--cy:#0891b2;--or:#ea580c;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#f6f8fc}
+html{scroll-behavior:smooth}
 html,body{margin:0;overflow-x:hidden}
-body{font-family:"Tajawal",system-ui,sans-serif;color:#123a6b;overflow-x:hidden;background:#eef4ff;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-body:before{content:"";position:fixed;inset:-40px;background:url(bg.jpg) center/cover;filter:blur(22px) saturate(1.1);opacity:.55;z-index:-2}
-body:after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#ffffffb3 0%,#f5f3ffcc 60%,#ecfeffcc 100%);z-index:-1}
-.wave{position:fixed;left:0;right:0;bottom:0;height:13vw;z-index:-1;pointer-events:none}
-/* everything scales with the screen width, so the layout stays wide (landscape) on every device */
-.page{--u:min(1vw,13.66px);width:100%;max-width:1366px;margin:0 auto}
-.top{background:#ffffffe8;backdrop-filter:blur(8px);border-radius:0 0 50% 50% / 0 0 calc(var(--u)*3) calc(var(--u)*3);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.4) #1e3a8a14}
-.top .in{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*.9) calc(var(--u)*3) calc(var(--u)*1.3)}
-.top img{display:block}
-.lg{display:flex;align-items:center;gap:calc(var(--u)*1.4)}
-.sep{width:2px;height:calc(var(--u)*4.4);background:#1e3a8a;opacity:.55;border-radius:2px}
-.dir{font-weight:800;font-size:calc(var(--u)*1.35);line-height:1.7;text-align:center;color:#1e2a5a}
-.sch{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:calc(var(--u)*1.3);line-height:1.6;text-align:center;color:#1e2a5a}
-.slogo{height:calc(var(--u)*7.2);width:auto}.min{height:calc(var(--u)*6)}.v2040{height:calc(var(--u)*4.6)}.schl{height:calc(var(--u)*3)}
-.hero{display:grid;grid-template-columns:22fr 56fr 22fr;align-items:center;padding:calc(var(--u)*1.2) calc(var(--u)*2) 0}
-.kid{animation:fl 5s ease-in-out infinite;margin-top:calc(var(--u)*8)}
-.kid.b{animation-delay:1.5s}
-.kid img{width:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
-@keyframes fl{50%{transform:translateY(calc(var(--u)*-.8))}}
-.mid{text-align:center}
-.pill{display:inline-block;background:linear-gradient(135deg,#9333ea,#7c3aed);color:#fff;font:800 calc(var(--u)*2.5)/1.5 "Baloo Bhaijaan 2","Tajawal",sans-serif;padding:0 calc(var(--u)*4);border-radius:999px;letter-spacing:calc(var(--u)*.5);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2) #7c3aed55}
-.title{position:relative;display:inline-block;margin-top:calc(var(--u)*.6)}
-.title h1{margin:0;font:800 calc(var(--u)*8.2)/1.25 "Baloo Bhaijaan 2","Tajawal",sans-serif;background:linear-gradient(180deg,#14558f,#0b2f5e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 8px 14px #1e3a8a33)}
-.title .swoosh{display:block;width:92%;margin:calc(var(--u)*-1) auto 0;height:calc(var(--u)*2.6)}
-.title .px{position:absolute;top:6%;right:-11%;width:calc(var(--u)*6)}
-.title .cur{position:absolute;bottom:0;left:-7%;width:calc(var(--u)*4.2);transform:rotate(-8deg)}
-.tag{display:inline-block;margin-top:calc(var(--u)*1.4);background:#fff;border:2px solid #e0e7ff;border-radius:999px;padding:calc(var(--u)*.7) calc(var(--u)*3);font:800 calc(var(--u)*2.1)/1.6 "Tajawal",sans-serif;color:#0f2a55;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2) #1e3a8a1a}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*2.6)}
-.card{--a:#22d3ee;--b:#0891b2;--c:#0e7490;position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#0f2a55;background:linear-gradient(180deg,#e0fbff,#c9f3fb);border:calc(var(--u)*.4) solid #fff;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*1.6) calc(var(--u)*1.2) calc(var(--u)*6.6);overflow:hidden;box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*3) #0891b233;transition:transform .25s,box-shadow .25s}
-.card.g4{--a:#c084fc;--b:#9333ea;--c:#6d28d9;background:linear-gradient(180deg,#f3e8ff,#e9d5ff);box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*3) #9333ea33}
-.card.ek{--a:#fbbf24;--b:#f97316;--c:#c2410c;background:linear-gradient(180deg,#fff7e6,#ffe8c7);box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*3) #f9731633}
-.card:hover{transform:translateY(-6px) scale(1.02)}
-.card svg.lap{width:calc(var(--u)*8.5);position:relative;z-index:2}
-.card h2{position:relative;z-index:2;margin:calc(var(--u)*.6) 0 0;font:800 calc(var(--u)*2.3)/1.5 "Baloo Bhaijaan 2","Tajawal",sans-serif;text-align:center;white-space:nowrap}
-.card h2 small{display:block;font-size:.7em;line-height:1.5;opacity:.85}
-.card h2 em{display:block;font:800 calc(var(--u)*1.1)/1.8 "Tajawal",sans-serif;color:var(--c);margin-top:calc(var(--u)*.3)}
-.card .wv{position:absolute;left:0;right:0;bottom:0;height:40%;z-index:1}
-.card .go{position:absolute;bottom:calc(var(--u)*1.3);left:50%;transform:translateX(-50%);z-index:2;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;font-size:calc(var(--u)*2.4);font-weight:800;border:2px solid #ffffff99;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.4) color-mix(in srgb,var(--b) 50%,transparent)}
-.credit{margin:calc(var(--u)*2.6) auto 0;max-width:94%;background:#fff;border-radius:999px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.1) calc(var(--u)*2.6);box-shadow:0 calc(var(--u)*1) calc(var(--u)*2.6) #1e3a8a1f;font:800 calc(var(--u)*1.55)/1.7 "Tajawal",sans-serif;color:#0f2a55;text-align:center;white-space:nowrap}
-.credit i{width:2px;height:calc(var(--u)*2.8);background:#1e3a8a;opacity:.5}
-.sq{position:fixed;pointer-events:none;opacity:.8;width:calc(var(--u)*6)}
-.sq.r{right:1.5%;bottom:18%}.sq.l{left:1.5%;bottom:24%}
-.note{text-align:center;font-weight:700;color:#64748b;font-size:calc(var(--u)*1.2);margin:calc(var(--u)*1.6) 0 calc(var(--u)*2)}
-/* very narrow phones held upright: keep it wide but let the text breathe a bit */
-@media(max-width:600px) and (orientation:portrait){
- body{justify-content:flex-start}
- .page{--u:2vw}
- .top .in{padding:8px 10px 12px}.slogo{height:auto;width:72vw}.v2040{height:9vw}.dir{font-size:9.5px}.sch{font-size:9.5px}
- .hero{grid-template-columns:1fr;position:relative;padding:10px 8px 0}
- .kid{position:absolute;top:calc(var(--u)*19.5);width:21vw;margin:0;z-index:1}
- .kid.g{right:0}.kid.b{left:0}
- .mid{position:relative;z-index:2}
- .title h1{font-size:calc(var(--u)*6.6)}
- .title .px{right:-14%;width:calc(var(--u)*4.4)}.title .cur{left:-9%}
- .tag{font-size:calc(var(--u)*1.9);margin-top:calc(var(--u)*2.4);padding:6px 14px}
- .sch{max-width:30vw}
- .cards{gap:8px;margin-top:calc(var(--u)*3.6)}
- .card{padding:calc(var(--u)*1.6) 4px calc(var(--u)*7);border-radius:16px}
- .card svg.lap{width:calc(var(--u)*8)}
- .card h2{font-size:calc(var(--u)*2.15)}
- .card h2 em{font-size:calc(var(--u)*1.25);white-space:normal}
- .credit{font-size:calc(var(--u)*1.7);grid-template-columns:1fr;border-radius:20px;gap:2px;white-space:normal;padding:10px 14px}
- .credit i{display:none}
- .note{font-size:calc(var(--u)*1.55);line-height:1.8;padding:0 14px}
- .sq{display:none}
+body{font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px}
+h1,h2,h3,h4{font-family:"Cairo","Tajawal",sans-serif;line-height:1.5;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.topline{background:var(--navy);color:#cbd5e1;font-size:13px;font-weight:500}
+.topline .wrap{display:flex;justify-content:space-between;align-items:center;min-height:34px;gap:10px}
+.topline b{color:#fff;font-weight:700}
+header{position:sticky;top:0;z-index:50;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 2px 14px #0f172a0a}
+header .wrap{position:relative;display:flex;align-items:center;gap:20px;min-height:78px}
+.logo img{height:52px;width:auto;display:block}
+nav{margin-inline-start:auto;display:flex;gap:4px}
+nav a{font-weight:700;font-size:15px;color:#334155;padding:8px 14px;border-radius:10px;transition:.2s;white-space:nowrap}
+nav a:hover,nav a.on{background:#eef2ff;color:var(--navy)}
+.menu{display:none;margin-inline-start:auto;border:1px solid var(--line);background:#fff;border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2f5e 0%,#14558f 55%,#0e7490 100%);color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1.5px,transparent 1.5px);background-size:22px 22px}.hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(#38bdf855,transparent 65%);top:-160px;left:-120px}
+.hero .grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:30px;padding:56px 20px 76px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:5px 16px;font-weight:700;font-size:14px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px #34d39933}
+.hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:900;margin:14px 0 6px}
+.hero h1 span{color:#fcd34d}
+.hero .lead{font-size:clamp(17px,1.9vw,21px);color:#dbeafe;max-width:560px;margin:0 0 22px;line-height:1.9}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 22px;font:800 16px "Cairo",sans-serif;transition:.2s;border:2px solid transparent}
+.btn.pri{background:#fcd34d;color:#0b2f5e}
+.btn.pri:hover{background:#fde68a;transform:translateY(-2px)}
+.btn.ghost{border-color:#ffffff66;color:#fff}
+.btn.ghost:hover{background:#ffffff1a}
+.kids{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kids figure{margin:0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 20px 40px #0005;border:4px solid #ffffff33}
+.kids figure:nth-child(2){transform:translateY(34px)}
+.kids img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.hero .curve{position:absolute;bottom:-1px;left:0;right:0;height:50px;width:100%}
+.strip{position:relative;z-index:2;margin-top:-34px}
+.strip .box{background:#fff;border-radius:18px;box-shadow:0 14px 36px #0f172a14;display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .it{padding:18px 16px;text-align:center;border-inline-start:1px solid var(--line)}
+.strip .it:first-child{border:0}
+.strip b{display:block;font:900 30px/1.4 "Cairo",sans-serif;color:var(--navy)}
+.strip span{font-weight:700;color:var(--mute);font-size:14px}
+section.sec{padding:64px 0}
+.st{text-align:center;max-width:640px;margin:0 auto 34px}
+.st small{display:inline-block;font-weight:800;color:var(--cy);font-size:14px;margin-bottom:6px}
+.st h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;color:var(--navy)}
+.st p{color:var(--mute);margin:8px 0 0;font-size:17px}
+.st h2:after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--pur),var(--cy));margin:12px auto 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{--c:var(--cy);--l:#ecfeff;position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:12px;transition:.25s;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:var(--c)}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px #0f172a17;border-color:transparent}
+.card.g4{--c:var(--pur);--l:#f5f3ff}.card.ek{--c:var(--or);--l:#fff7ed}
+.card .ic{width:62px;height:62px;border-radius:16px;background:var(--l);display:grid;place-items:center}
+.card .ic svg{width:36px;height:36px}
+.card h3{font-size:23px;font-weight:800;color:var(--ink)}
+.card p{margin:0;color:#475569;font-size:15.5px;line-height:1.9}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.card li{background:var(--l);color:var(--c);font-weight:800;font-size:13px;border-radius:8px;padding:3px 10px}
+.card .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font:800 16px "Cairo",sans-serif;color:var(--c);border-top:1px solid var(--line);padding-top:14px}
+.card .go i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;transition:.25s}
+.card:hover .go i{transform:translateX(-4px)}
+.stats{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#fff,#fafbff)}
+.kpi .k{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
+.kpi b{display:block;font:900 28px/1.3 "Cairo",sans-serif;color:var(--ink)}
+.kpi span{color:var(--mute);font-weight:700;font-size:14px;line-height:1.6;display:block}
+.panels{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.panel h4{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel h4 small{font:700 12.5px Tajawal,sans-serif;color:var(--mute)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:170px;padding-top:10px}
+.bar{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#38bdf8,#1d4ed8);min-height:4px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.bar.today i{background:linear-gradient(180deg,#fcd34d,#ea580c)}
+.bar em{font-style:normal;font-weight:800;font-size:12.5px;color:var(--ink)}
+.bar small{font-weight:700;font-size:12px;color:var(--mute);white-space:nowrap}
+.split .row{margin-bottom:14px}
+.split .row div{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;margin-bottom:5px}
+.split .row div b{font-family:Cairo,sans-serif}
+.split .track{height:10px;border-radius:999px;background:#f1f5f9;overflow:hidden}
+.split .track i{display:block;height:100%;border-radius:999px;width:0;transition:width .9s}
+.gauge{display:grid;place-items:center;gap:6px;text-align:center}
+.gauge svg{width:170px;height:170px}
+.gauge .t{font-weight:700;color:var(--mute);font-size:14px;line-height:1.8}
+.live{display:inline-flex;align-items:center;gap:6px;font:700 13px Tajawal,sans-serif;color:#15803d}
+.live i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.3}}
+.note{color:var(--mute);font-size:13px;text-align:center;margin-top:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about h2{font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--navy);margin-bottom:10px}
+.about p{color:#475569;font-size:17px;line-height:2}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.goal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.goal b{display:block;font-size:26px;margin-bottom:4px}
+.goal h4{font-size:16px;font-weight:800;margin-bottom:2px}
+.goal p{margin:0;font-size:14px;color:var(--mute);line-height:1.8}
+footer{background:#0b1e3a;color:#cbd5e1;padding:44px 0 0}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer img{height:auto;width:min(300px,100%);display:block;margin-bottom:14px}
+footer h4{color:#fff;font-size:16px;font-weight:800;margin-bottom:10px}
+footer p,footer li{font-size:14.5px;line-height:2.1;margin:0}
+footer ul{list-style:none;padding:0;margin:0}
+footer a:hover{color:#fcd34d}
+footer .cred{border-top:1px solid #ffffff1a;margin-top:30px;padding:16px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+footer .cred b{color:#fff}
+@media(max-width:980px){
+ nav{display:none;position:absolute;top:100%;right:0;left:0;background:#fff;flex-direction:column;padding:10px 16px;border-bottom:1px solid var(--line);box-shadow:0 14px 30px #0f172a1a}
+ nav.open{display:flex}
+ .menu{display:block}
+ .hero .grid{grid-template-columns:1fr;padding:40px 20px 70px}
+ .kids{max-width:420px;margin:0 auto;width:100%}
+ .panels{grid-template-columns:1fr 1fr}.panels .panel:first-child{grid-column:1/-1}
+ .kpis{grid-template-columns:1fr 1fr}
+ .about{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .wrap,.hero .grid{padding-left:16px;padding-right:16px}
+ header .wrap{min-height:66px}
+ .logo img{height:36px}
+ .topline .hide-s{display:none}
+ .topline{font-size:12px}
+ .strip .box{grid-template-columns:1fr 1fr}.strip .it{border-inline-start:0;border-top:1px solid var(--line)}.strip .it:nth-child(-n+2){border-top:0}.strip .it:nth-child(even){border-inline-start:1px solid var(--line)}
+ .cards{grid-template-columns:1fr}
+ .panels{grid-template-columns:1fr}
+ .kpi{padding:12px;gap:10px}.kpi b{font-size:22px}.kpi .k{width:42px;height:42px;font-size:20px}.kpi span{font-size:12.5px}
+ .goals{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr}
+ section.sec{padding:48px 0}
+ .kids figure:nth-child(2){transform:translateY(20px)}
 }
 </style>
 </head>
 <body>
-<svg class="wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#c4b5fd"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M0 90 C300 10 520 170 820 100 S1240 30 1440 80 V180 H0Z" fill="url(#wg)" opacity=".55"/><path d="M0 130 C320 70 600 190 900 130 S1300 90 1440 120 V180 H0Z" fill="url(#wg)" opacity=".8"/></svg>
+<div class="topline"><div class="wrap"><span>وزارة التعليم · <b>المديرية العامة للتعليم بمحافظة جنوب الشرقية</b></span><span class="hide-s" id="today"></span></div></div>
 
-<div class="page">
-<header class="top"><div class="in">
-  <img class="slogo" src="logo.png" alt="وزارة التعليم – المديرية العامة للتعليم لمحافظة جنوب الشرقية – مدرسة رياض الشرقية للصفوف (1-4)">
-  <img class="v2040" src="l-2040.png" alt="رؤية عمان 2040">
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="الصفحة الرئيسية"><img src="logo-s.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)"></a>
+  <nav id="nav">
+    <a href="#top" class="on">الرئيسية</a>
+    <a href="#platforms">المنصات</a>
+    <a href="../grade2/">الصف الثاني</a>
+    <a href="../">الصف الرابع</a>
+    <a href="../ekhtabir/">اختبر نفسك</a>
+    <a href="#stats">الإحصائيات</a>
+    <a href="#about">عن المبادرة</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="القائمة" aria-expanded="false">☰</button>
 </div></header>
 
-<main class="hero">
-  <div class="kid g"><img src="girl.jpg" alt="طالبة تتعلم على الحاسوب"></div>
-  <section class="mid">
-    <span class="pill">مبادرة</span><br>
-    <div class="title">
-      <svg class="px" viewBox="0 0 60 60" aria-hidden="true"><g fill="#a855f7"><rect x="20" y="0" width="12" height="12" rx="2"/><rect x="40" y="10" width="14" height="14" rx="2"/><rect x="4" y="18" width="12" height="12" rx="2" fill="#c084fc"/><rect x="24" y="24" width="12" height="12" rx="2" fill="#c084fc"/><rect x="44" y="34" width="10" height="10" rx="2"/><rect x="10" y="40" width="10" height="10" rx="2" fill="#d8b4fe"/></g></svg>
-      <h1>نحو جيل ذكي</h1>
-      <svg class="swoosh" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c084fc" stop-opacity=".2"/></linearGradient></defs><path d="M10 26 Q300 -4 590 20" stroke="url(#sw)" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
-      <svg class="cur" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4 L32 22 L21 23 L27 35 L22 37 L16 25 L8 32Z" fill="#fff" stroke="#0e7490" stroke-width="3" stroke-linejoin="round"/></svg>
-    </div><br>
-    <span class="tag">نتعلم اليوم… لنبدع في المستقبل</span>
-
-    <div class="cards">
-      <a class="card g2" href="../grade2/">
-        <svg class="lap" viewBox="0 0 170 110" aria-hidden="true"><rect x="22" y="6" width="126" height="80" rx="10" fill="#fff" stroke="#0e7490" stroke-width="7"/><rect x="34" y="18" width="102" height="56" rx="4" fill="#cffafe"/><path d="M72 30 L102 46 L72 62Z" fill="#ec4899"/><path d="M6 92 H164 L156 104 H14Z" fill="#0e7490"/></svg>
-          <h2><small>دروس</small>الصف الثاني<em>3 وحدات · 16 درسًا</em></h2>
-        <svg class="wv" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C100 0 220 80 400 30 V100 H0Z" fill="#67e8f9" opacity=".55"/><path d="M0 60 C120 30 260 100 400 55 V100 H0Z" fill="#22d3ee"/></svg>
-        <span class="go">«</span>
-      </a>
-      <a class="card g4" href="../">
-        <svg class="lap" viewBox="0 0 170 110" aria-hidden="true"><rect x="22" y="6" width="126" height="80" rx="10" fill="#fff" stroke="#5b21b6" stroke-width="7"/><rect x="34" y="18" width="102" height="56" rx="4" fill="#ede9fe"/><rect x="58" y="48" width="12" height="18" rx="2" fill="#a855f7"/><rect x="76" y="38" width="12" height="28" rx="2" fill="#a855f7"/><rect x="94" y="28" width="12" height="38" rx="2" fill="#a855f7"/><path d="M6 92 H164 L156 104 H14Z" fill="#5b21b6"/><path d="M128 60 L156 80 L144 82 L150 96 L144 99 L138 85 L128 92Z" fill="#fff" stroke="#3b0764" stroke-width="3" stroke-linejoin="round"/></svg>
-          <h2><small>دروس</small>الصف الرابع<em>3 وحدات · 11 درسًا</em></h2>
-        <svg class="wv" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C100 0 220 80 400 30 V100 H0Z" fill="#d8b4fe" opacity=".6"/><path d="M0 60 C120 30 260 100 400 55 V100 H0Z" fill="#a855f7"/></svg>
-        <span class="go">«</span>
-      </a>
-      <a class="card ek" href="../ekhtabir/">
-        <svg class="lap" viewBox="0 0 170 110" aria-hidden="true"><rect x="22" y="6" width="126" height="80" rx="10" fill="#fff" stroke="#c2410c" stroke-width="7"/><rect x="34" y="18" width="102" height="56" rx="4" fill="#ffedd5"/><path d="M85 24 l7 14 15 2 -11 10 3 15 -14-7 -14 7 3-15 -11-10 15-2z" fill="#f59e0b"/><path d="M6 92 H164 L156 104 H14Z" fill="#c2410c"/></svg>
-        <h2><small>مبادرة</small>اختبر نفسك<em>اختبارات · أوسمة · شهادة</em></h2>
-        <svg class="wv" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C100 0 220 80 400 30 V100 H0Z" fill="#fed7aa" opacity=".7"/><path d="M0 60 C120 30 260 100 400 55 V100 H0Z" fill="#fb923c"/></svg>
-        <span class="go">«</span>
-      </a>
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker"><i></i> مبادرة تعليمية رقمية</span>
+      <h1>نحو <span>جيل ذكي</span></h1>
+      <p class="lead">نتعلم اليوم… لنبدع في المستقبل. منصة رقمية متكاملة لمادة تقنية المعلومات تجمع الدروس التفاعلية والتقويم الذاتي للصفين الثاني والرابع.</p>
+      <div class="ctas"><a class="btn pri" href="#platforms">ابدأ التعلم ←</a><a class="btn ghost" href="#stats">إحصائيات المنصة</a></div>
     </div>
+    <div class="kids">
+      <figure><img src="girl.jpg" alt="طالبة تتعلم على الحاسوب"></figure>
+      <figure><img src="boy.jpg" alt="طالب يتعلم على الحاسوب"></figure>
+    </div>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C360 0 1080 0 1440 50Z" fill="#f6f8fc"/></svg>
+</section>
 
-    <div class="credit"><span>تصميم: أ. بدرية بنت ناصر المشايخية</span><i></i><span>مديرة المدرسة: أ. منى الراسبية</span></div>
-  </section>
-  <div class="kid b"><img src="boy.jpg" alt="طالب يتعلم على الحاسوب"></div>
+<div class="wrap strip"><div class="box">
+  <div class="it"><b>2</b><span>صفّان دراسيان</span></div>
+  <div class="it"><b>27</b><span>درسًا تفاعليًا</span></div>
+  <div class="it"><b>180</b><span>سؤالًا للتقويم الذاتي</span></div>
+  <div class="it"><b data-k="visits">—</b><span>زيارة للمنصة</span></div>
+</div></div>
+
+<section class="sec" id="platforms"><div class="wrap">
+  <div class="st"><small>منصات المبادرة</small><h2>اختر وجهتك التعليمية</h2><p>ثلاث منصات مترابطة تخدم الطالب والمعلم وولي الأمر.</p></div>
+  <div class="cards">
+    <a class="card g2" href="../grade2/">
+      <span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="20" rx="3" fill="none" stroke="#0891b2" stroke-width="3"/><path d="M17 12l8 5-8 5z" fill="#0891b2"/><path d="M2 31h36l-3 3H5z" fill="#0891b2"/></svg></span>
+      <h3>دروس الصف الثاني</h3>
+      <p>أجزاء الحاسوب، والتصميم ثلاثي الأبعاد، والكتابة والتنسيق بأسلوب ممتع وتفاعلي.</p>
+      <ul><li>3 وحدات</li><li>16 درسًا</li><li>مختبرات تفاعلية</li></ul>
+      <span class="go">ادخل إلى الدروس <i>←</i></span>
+    </a>
+    <a class="card g4" href="../">
+      <span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="20" rx="3" fill="none" stroke="#6d28d9" stroke-width="3"/><rect x="12" y="17" width="4" height="6" fill="#6d28d9"/><rect x="18" y="13" width="4" height="10" fill="#6d28d9"/><rect x="24" y="10" width="4" height="13" fill="#6d28d9"/><path d="M2 31h36l-3 3H5z" fill="#6d28d9"/></svg></span>
+      <h3>دروس الصف الرابع</h3>
+      <p>الوسائط المتعددة وإنشاء الفيديو، والعروض التقديمية، والتواصل الآمن بالبريد الإلكتروني.</p>
+      <ul><li>3 وحدات</li><li>11 درسًا</li><li>تعلم بالتمايز</li></ul>
+      <span class="go">ادخل إلى الدروس <i>←</i></span>
+    </a>
+    <a class="card ek" href="../ekhtabir/">
+      <span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L20 27.6l-9.3 4.9 1.8-10.3L5 14.9l10.4-1.5z" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/></svg></span>
+      <h3>مبادرة اختبر نفسك</h3>
+      <p>اختبارات تفاعلية بثلاثة مستويات، وأوسمة، وشهادة إنجاز إلكترونية باسم الطالب.</p>
+      <ul><li>180 سؤالًا</li><li>3 أوسمة</li><li>شهادة إنجاز</li></ul>
+      <span class="go">ابدأ التحدي <i>←</i></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="sec stats" id="stats"><div class="wrap">
+  <div class="st"><small>لوحة المؤشرات</small><h2>إحصائيات المنصة</h2><p>بيانات مباشرة تُحدَّث تلقائيًا مع كل زيارة ونشاط على المنصة. <span class="live"><i></i> مباشر</span></p></div>
+  <div class="kpis">
+    <div class="kpi"><span class="k" style="background:#eff6ff">👥</span><div><b data-k="visits">—</b><span>إجمالي الزيارات</span></div></div>
+    <div class="kpi"><span class="k" style="background:#f0fdf4">🧑‍🎓</span><div><b data-k="visitors">—</b><span>زائر مختلف</span></div></div>
+    <div class="kpi"><span class="k" style="background:#fff7ed">📅</span><div><b data-k="today">—</b><span>زيارات اليوم</span></div></div>
+    <div class="kpi"><span class="k" style="background:#f5f3ff">📖</span><div><b data-k="lessons">—</b><span>مرة فُتح فيها درس</span></div></div>
+    <div class="kpi"><span class="k" style="background:#ecfeff">📝</span><div><b data-k="quiz">—</b><span>اختبارًا مكتملًا</span></div></div>
+    <div class="kpi"><span class="k" style="background:#fefce8">🏅</span><div><b data-k="pass">—</b><span>مستوى تم اجتيازه</span></div></div>
+    <div class="kpi"><span class="k" style="background:#fdf2f8">🎓</span><div><b data-k="certs">—</b><span>شهادة إنجاز صادرة</span></div></div>
+    <div class="kpi"><span class="k" style="background:#f1f5f9">⭐</span><div><b data-k="rate">—</b><span>نسبة النجاح في الاختبارات</span></div></div>
+  </div>
+  <div class="panels">
+    <div class="panel"><h4>الزيارات خلال آخر 7 أيام <small>زيارة / يوم</small></h4><div class="bars" id="bars"></div></div>
+    <div class="panel split"><h4>توزيع الزيارات <small>حسب المنصة</small></h4>
+      <div class="row"><div><span>الصف الثاني</span><b data-k="g2">—</b></div><div class="track"><i id="t-g2" style="background:#0891b2"></i></div></div>
+      <div class="row"><div><span>الصف الرابع</span><b data-k="g4">—</b></div><div class="track"><i id="t-g4" style="background:#6d28d9"></i></div></div>
+      <div class="row"><div><span>اختبر نفسك</span><b data-k="ekh">—</b></div><div class="track"><i id="t-ekh" style="background:#ea580c"></i></div></div>
+    </div>
+    <div class="panel gauge"><h4 style="width:100%">مؤشر الإنجاز</h4>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#f1f5f9" stroke-width="12"/><circle id="gArc" cx="60" cy="60" r="50" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1s"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><text id="gTxt" x="60" y="68" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="24" fill="#0f172a">—</text></svg>
+      <div class="t">نسبة المستويات المجتازة<br>من إجمالي الاختبارات المكتملة</div>
+    </div>
+  </div>
+  <p class="note" id="snote">تُحسب الزيارة مرة واحدة لكل جلسة تصفح، ولا تُجمع أي بيانات شخصية عن الزوار.</p>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap about">
+  <div>
+    <h2>عن المبادرة</h2>
+    <p>«نحو جيل ذكي» مبادرة تعليمية من مدرسة رياض الشرقية للصفوف (1-4) بمحافظة جنوب الشرقية، تهدف إلى توظيف التقنية في تعليم مادة تقنية المعلومات، وتنمية مهارات الطلبة الرقمية بأسلوب تفاعلي يراعي الفروق الفردية، ويعزز القيم والهوية والمواطنة.</p>
+  </div>
+  <div class="goals">
+    <div class="goal"><b>🎯</b><h4>تعلم تفاعلي</h4><p>دروس بثلاث عشرة مرحلة ومختبرات تحاكي البرامج.</p></div>
+    <div class="goal"><b>🎨</b><h4>مراعاة الفروق</h4><p>أنشطة بالتمايز، فردية وتعاونية.</p></div>
+    <div class="goal"><b>🇴🇲</b><h4>قيم ومواطنة</h4><p>قيمة وجدانية وهوية وطنية في كل درس.</p></div>
+    <div class="goal"><b>🏆</b><h4>تقويم ذاتي</h4><p>مستويات وأوسمة وشهادات إنجاز.</p></div>
+  </div>
+</div></section>
 </main>
-<svg class="sq r" width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><g fill="#c4b5fd"><rect x="50" y="0" width="16" height="16" rx="3"/><rect x="30" y="22" width="22" height="22" rx="3"/><rect x="66" y="30" width="14" height="14" rx="3" fill="#a78bfa"/><rect x="10" y="56" width="18" height="18" rx="3" fill="#ddd6fe"/></g></svg>
-<svg class="sq l" width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><g fill="#a5f3fc"><rect x="20" y="0" width="22" height="22" rx="3"/><rect x="50" y="10" width="18" height="18" rx="3" fill="#67e8f9"/><rect x="0" y="34" width="16" height="16" rx="3"/><rect x="30" y="50" width="20" height="20" rx="3" fill="#cffafe"/></g></svg>
-<p class="note">👆 اضغط على البطاقة للدخول · وللرجوع إلى هذه الواجهة اضغط زر «🏠 الواجهة الرئيسية» في أعلى أي صفحة</p>
-</div>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><img src="logo-ws.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)"><p>منصة رقمية لمادة تقنية المعلومات للصفين الثاني والرابع، ضمن مبادرة «نحو جيل ذكي».</p></div>
+    <div><h4>روابط سريعة</h4><ul><li><a href="../grade2/">دروس الصف الثاني</a></li><li><a href="../">دروس الصف الرابع</a></li><li><a href="../ekhtabir/">اختبر نفسك</a></li><li><a href="../ekhtabir/#lib">المكتبة الرقمية</a></li><li><a href="../ekhtabir/#contact">نافذة التواصل</a></li></ul></div>
+    <div><h4>المدرسة</h4><p>مدرسة رياض الشرقية للصفوف (1-4)<br>المديرية العامة للتعليم بمحافظة جنوب الشرقية<br>سلطنة عُمان</p></div>
+  </div>
+  <div class="cred"><span>تصميم: <b>أ. بدرية بنت ناصر المشايخية</b></span><span>مديرة المدرسة: <b>أ. منى الراسبية</b></span><span>© <span id="yr"></span> جميع الحقوق محفوظة</span></div>
+</div></footer>
+
+<script>
+const nav=document.getElementById('nav'),mb=document.getElementById('menu');
+mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+const now=new Date();
+document.getElementById('yr').textContent=now.getFullYear();
+try{document.getElementById('today').textContent=now.toLocaleDateString('ar-OM',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}catch(e){}
+
+/* ---------- الإحصائيات: عدّادات مخزّنة على خدمة عدّادات مجانية على الإنترنت ---------- */
+const API='https://abacus.jasoncameron.dev',NS='riyadh-jeelzaki';
+const dk=d=>'d'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+const get=k=>fetch(`${API}/get/${NS}/${k}`).then(r=>r.json()).then(j=>j.value||0).catch(()=>null);
+const hit=k=>fetch(`${API}/hit/${NS}/${k}`).then(r=>r.json()).then(j=>j.value||0).catch(()=>null);
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const fmt=n=>n==null?'—':Number(n).toLocaleString('ar-EG');
+function countUp(el,to){if(to==null){el.textContent='—';return}const t0=performance.now(),d=900;(function f(t){const p=Math.min(1,(t-t0)/d);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)}
+function put(k,v){document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>countUp(el,v))}
+async function load(){
+  const first=!ss('jz-v');let visits=null,today=null,vis=null;
+  if(first){ss('jz-v','1');const newU=!ls('jz-u');if(newU)ls('jz-u','1');
+    [visits,today,vis]=await Promise.all([hit('visits'),hit(dk(now)),newU?hit('visitors'):Promise.resolve(null)])}
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-(6-i));return d});
+  const keys=['visits','visitors','lessons','quiz','pass','certs','g2','g4','ekh'];
+  const [vals,dv]=await Promise.all([Promise.all(keys.map(get)),Promise.all(days.map(d=>get(dk(d))))]);
+  const V={};keys.forEach((k,i)=>V[k]=vals[i]);
+  if(visits!=null)V.visits=Math.max(V.visits||0,visits);
+  if(vis!=null)V.visitors=Math.max(V.visitors||0,vis);
+  if(today!=null)dv[6]=Math.max(dv[6]||0,today);
+  V.today=dv[6];
+  const rate=V.quiz?Math.round((V.pass||0)/V.quiz*100):null;
+  ['visits','visitors','today','lessons','quiz','pass','certs','g2','g4','ekh'].forEach(k=>put(k,V[k]));
+  document.querySelectorAll('[data-k="rate"]').forEach(el=>el.textContent=rate==null?'—':fmt(rate)+'٪');
+  const mx=Math.max(1,...dv.map(x=>x||0));
+  document.getElementById('bars').innerHTML=days.map((d,i)=>`<div class="bar ${i===6?'today':''}"><em>${fmt(dv[i]||0)}</em><i style="height:0"></i><small>${i===6?'اليوم':d.toLocaleDateString('ar-OM',{weekday:'short'})}</small></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach((b,i)=>b.style.height=Math.max(3,(dv[i]||0)/mx*100)+'%')));
+  const tot=(V.g2||0)+(V.g4||0)+(V.ekh||0)||1;
+  ['g2','g4','ekh'].forEach(k=>document.getElementById('t-'+k).style.width=((V[k]||0)/tot*100)+'%');
+  document.getElementById('gTxt').textContent=rate==null?'—':fmt(rate)+'٪';
+  document.getElementById('gArc').style.strokeDashoffset=314-314*(rate||0)/100;
+  if(vals.every(v=>v==null))document.getElementById('snote').textContent='تعذّر الاتصال بخدمة الإحصائيات الآن، حاول لاحقًا.';
+}
+load();
+</script>
 </body>
 </html>

@@ -53,7 +53,7 @@ main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .how b{display:block;font-size:30px;line-height:1.3}
 .credit{margin-top:18px;text-align:center;font-weight:800;color:#4c1d95;line-height:2.1}
 .credit span{display:inline-block;background:#fff;border-radius:999px;padding:4px 16px;margin:3px;box-shadow:0 6px 16px #4c1d9512}
-.slg{background:#fff;border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 22px #0000000d;text-align:center}.slg img{width:min(560px,100%);height:auto}
+.slg{background:#fff;border-radius:22px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 22px #0000000d;text-align:center}.slg img{width:min(420px,100%);height:auto}
 /* section header */
 .sh{display:flex;align-items:center;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
 .sh h1{margin:0;font-size:clamp(26px,4vw,36px)}
@@ -452,6 +452,8 @@ L:[
 </script>
 <script>
 /* ---------- helpers ---------- */
+const TRK=k=>{try{fetch('https://abacus.jasoncameron.dev/hit/riyadh-jeelzaki/'+k).catch(()=>{})}catch(e){}};
+try{if(!sessionStorage.getItem('jz-ekh')){sessionStorage.setItem('jz-ekh','1');TRK('ekh')}}catch(e){}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -496,7 +498,7 @@ function askStudent(g,done){
 const app=$('#app');
 function view(h){app.innerHTML=h;scrollTo({top:0,behavior:'instant'});}
 function home(){document.title='اختبر نفسك – مبادرة نحو جيل ذكي';
- view(`<div class="slg"><img src="../jeel/logo.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)"></div><section class="hero"><div class="k"><img src="../jeel/girl.jpg" alt=""></div><div class="c"><span class="tagini">مبادرة نحو جيل ذكي</span><h1>اختبر نفسك</h1><p class="slogan">اختبر مهاراتك… <span>طوّر قدراتك…</span> وارتقِ بتميزك</p></div><div class="k"><img src="../jeel/boy.jpg" alt=""></div></section>
+ view(`<div class="slg"><img src="../jeel/logo-s.png" alt="وزارة التعليم – مدرسة رياض الشرقية للصفوف (1-4)"></div><section class="hero"><div class="k"><img src="../jeel/girl.jpg" alt=""></div><div class="c"><span class="tagini">مبادرة نحو جيل ذكي</span><h1>اختبر نفسك</h1><p class="slogan">اختبر مهاراتك… <span>طوّر قدراتك…</span> وارتقِ بتميزك</p></div><div class="k"><img src="../jeel/boy.jpg" alt=""></div></section>
  <div class="gates">
   <a class="gate g2" href="#g2"><span class="n">2</span><div><h2>بوابة الصف الثاني</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
   <a class="gate g4" href="#g4"><span class="n">4</span><div><h2>بوابة الصف الرابع</h2><p>3 وحدات · 90 سؤالًا · 3 أوسمة لكل وحدة</p></div><b class="go">«</b></a>
@@ -595,6 +597,7 @@ function finish(){const {g,uid,k,qs,score}=QZ;const pct=Math.round(score/qs.leng
  const s=PR[key(g,uid)]||[{},{},{}];const old=s[k]||{};const firstPass=pass&&!old.pass;
  s[k]={best:Math.max(old.best||0,pct),stars:Math.max(old.stars||0,stars),pass:old.pass||pass};PR[key(g,uid)]=s;savePR();
  const all=s.every(x=>x&&x.pass);
+ TRK('quiz');if(pass)TRK('pass');
  if(pass){sfx.win();confetti()}else sfx.bad();
  view(`<div class="qwrap"><div class="qcard res">
   <div class="big" style="color:${pass?'#16a34a':'#dc2626'}">${pct}%</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
@@ -615,6 +618,7 @@ function cert(g,uid){const G=BANK[g],U=unitOf(g,uid),s=lvState(g,uid);if(!U||!s.
  <div class="certbtns"><button class="btn" id="pdf">📄 تحميل PDF</button><button class="btn pur" id="png">🖼️ حفظ كصورة</button><button class="btn grn" id="prt">🖨️ طباعة</button></div>
  <p style="text-align:center;font-weight:700;color:#64748b;margin-top:10px">الاسم خطأ؟ <button class="chip" id="chg">✏️ تعديل الاسم</button></p>`);
  sfx.win();confetti(4000);
+ if(!store.get('cert-'+g+uid,false)){store.set('cert-'+g+uid,true);TRK('certs')}
  const data={name:ST.name,grade:G.name,unit:'الوحدة '+U.n+': '+U.name,pct:pct+'%',date,sem:ST.sem};
  drawCert($('#certCanvas'),data);
  const fname='شهادة-'+ST.name.replace(/\s+/g,'-');
