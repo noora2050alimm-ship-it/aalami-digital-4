@@ -278,7 +278,7 @@ const get=k=>fetch(`${API}/get/${NS}/${k}`).then(r=>r.json()).then(j=>j.value||0
 const hit=k=>fetch(`${API}/hit/${NS}/${k}`).then(r=>r.json()).then(j=>j.value||0).catch(()=>null);
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-const fmt=n=>n==null?'—':Number(n).toLocaleString('ar-EG');
+const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
 function countUp(el,to){if(to==null){el.textContent='—';return}const t0=performance.now(),d=900;(function f(t){const p=Math.min(1,(t-t0)/d);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)}
 function put(k,v){document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>countUp(el,v))}
 async function load(){
@@ -295,13 +295,13 @@ async function load(){
   V.today=dv[6];
   const rate=V.quiz?Math.round((V.pass||0)/V.quiz*100):null;
   ['visits','visitors','today','lessons','quiz','pass','certs','g2','g4','ekh'].forEach(k=>put(k,V[k]));
-  document.querySelectorAll('[data-k="rate"]').forEach(el=>el.textContent=rate==null?'—':fmt(rate)+'٪');
+  document.querySelectorAll('[data-k="rate"]').forEach(el=>el.textContent=rate==null?'—':fmt(rate)+'%');
   const mx=Math.max(1,...dv.map(x=>x||0));
   document.getElementById('bars').innerHTML=days.map((d,i)=>`<div class="bar ${i===6?'today':''}"><em>${fmt(dv[i]||0)}</em><i style="height:0"></i><small>${i===6?'اليوم':d.toLocaleDateString('ar-OM',{weekday:'short'})}</small></div>`).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach((b,i)=>b.style.height=Math.max(3,(dv[i]||0)/mx*100)+'%')));
   const tot=(V.g2||0)+(V.g4||0)+(V.ekh||0)||1;
   ['g2','g4','ekh'].forEach(k=>document.getElementById('t-'+k).style.width=((V[k]||0)/tot*100)+'%');
-  document.getElementById('gTxt').textContent=rate==null?'—':fmt(rate)+'٪';
+  document.getElementById('gTxt').textContent=rate==null?'—':fmt(rate)+'%';
   document.getElementById('gArc').style.strokeDashoffset=314-314*(rate||0)/100;
   if(vals.every(v=>v==null))document.getElementById('snote').textContent='تعذّر الاتصال بخدمة الإحصائيات الآن، حاول لاحقًا.';
 }
